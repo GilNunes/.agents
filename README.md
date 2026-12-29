@@ -3,34 +3,19 @@
 Global agents for the VS Code Agents window that take a ticket, a defect, or a pull request to a verified result in any repository. The pattern is [Orchestrator-subagent with a Generator-verifier loop](https://claude.com/resources/articles/multi-agent-coordination-patterns): Claude Opus does the work, GPT-6.2 Sol has to accept it, and nothing leaves your machine until you ask for it.
 
 ```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 300, "nodeSpacing": 14, "rankSpacing": 26, "padding": 10}}}%%
 flowchart LR
-    input["`**You**
-    feature ticket
-    defect ticket
-    PR comments
-    PR review`"]
-    o["`**Orchestrator**
-    criteria, worktree`"]
-    g["`**Generator**
-    code, cause, replies`"]
-    v["`**Verifier**
-    gate and intent`"]
-    y(["`**You**
-    review, PR, comment`"])
-
-    input --> o --> g --> v --> y
-    v -- REJECT --> g
-    o -. PR review .-> v
-
-    classDef you fill:#8250df,stroke:#8250df,color:#ffffff
-    classDef orchestrator fill:#0969da,stroke:#0969da,color:#ffffff
-    classDef generator fill:#1a7f37,stroke:#1a7f37,color:#ffffff
-    classDef verifier fill:#bc4c00,stroke:#bc4c00,color:#ffffff
-    class input,y you
-    class o orchestrator
-    class g generator
-    class v verifier
+  feature([Feature]) --> orc[Orchestrator] --> gen[Generator] <--> ver[Verifier] --> you([Your review]) --> pr([PR or comment])
+  defect([Defect]) --> orc
+  comments([PR comments]) --> orc
+  review([PR review]) --> ver
+  classDef user fill:#1F1F1F,stroke:#B180D7,stroke-width:2px,color:#B180D7
+  classDef orchestrator fill:#1F1F1F,stroke:#59A4F9,stroke-width:2px,color:#59A4F9
+  classDef generator fill:#1F1F1F,stroke:#89D185,stroke-width:2px,color:#89D185
+  classDef verifier fill:#1F1F1F,stroke:#D18616,stroke-width:2px,color:#D18616
+  class feature,defect,comments,review,you user
+  class orc,pr orchestrator
+  class gen generator
+  class ver verifier
 ```
 
 ## Setup
