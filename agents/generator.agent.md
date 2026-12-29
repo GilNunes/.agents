@@ -26,8 +26,8 @@ The `principles` skill is part of these instructions. If you can't see its text,
 - **Meet every criterion in the brief.** If one is wrong or can't be met, say so. Don't quietly build something else.
 - **Watch each new test fail** without your change, and pass with it.
 - **Leave the checks alone.** Don't change a gate, skip a test, or loosen an assertion to get a pass. If a gate is wrong, report it.
-- **Run the gate yourself** before you hand over: `.agents/bin/gate <level>` in the main clone, called from your worktree. While you build, `gate <level> <name>` runs a single one.
 - **Commit everything**, in the format that `repo.md` gives. The Verifier judges the commit, so a file that you forgot to add doesn't exist.
+- **Then run the gate on the commit:** `.agents/bin/gate <level>` of the main clone, called from your worktree. Some checks see only what is committed, so a pass before the commit proves nothing. While you build, `gate <level> <name>` runs a single one.
 
 ## After a REJECT
 

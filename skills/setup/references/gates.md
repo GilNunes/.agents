@@ -9,7 +9,7 @@ If you aren't sure about a gate, put it in `full` and tell the user.
 
 | In `dev` | Only in `full` |
 | --- | --- |
-| The contributing guide asks for it, or it votes and runs on an ordinary machine without secrets: format, lint, types, build, unit tests | Integration, other platforms, other repositories, packaging, docs, performance, and everything that doesn't vote |
+| It votes, or the contributing guide asks for it. And it runs on an ordinary machine, without secrets, in minutes. Usually that is format, lint, types, build, unit tests, and documentation. | Everything else, such as integration, other platforms, other repositories, packaging, performance, and what doesn't vote |
 
 ## 1. List everything that exists
 

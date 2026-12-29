@@ -16,7 +16,9 @@ Keep every file short. In a study of repository context files, overviews didn't 
 - CI results: <where>. Read with <tool>.
 - Logs and traces for defects: <where>. Read with <tool or program>.
 - Run the product: <how to start it, how to use it from a script, how to stop it>
+- Branch on the server: the ticket ID, or <the pattern that the rules here ask for, with an example>
 - Commits: <format, with a real example>. <sign-off, if it is needed>
+- After a review: <add new commits, or amend the one commit>
 - A pull request needs: <template, changelog, labels, approvals>
 - Update a branch by: <merge or rebase>
 - Risk areas: <paths, and what a mistake there costs>
@@ -35,6 +37,7 @@ The Verifier holds every commit to these. One line is one check that can fail.
 - Every new or changed behaviour has a test that fails when the change is taken out.
 - No gate or test was removed, skipped, or loosened, unless the brief says so and why.
 - Every change in behaviour is one that the ticket asks for or needs.
+- Every page, requirement, and comment that the change makes wrong is corrected with it. <where the pages or requirements that describe behaviour are>
 - The diff has no secret, no token, and no path from somebody's machine.
 - <a rule from the contributing guide or the pull request template that no gate checks>
 ```
@@ -99,8 +102,9 @@ It finds the main clone as the first entry of `git worktree list`, and not from 
 | `worktree --remove <ID>` | Removes the worktree. It refuses if something in it isn't committed. The branch stays. |
 
 - **It refuses every other name.** An ID is a ticket ID in the spelling of `repo.md`, or a number.
-- **It is safe to run twice**, and gives the same answer each time. If a worktree with a branch exists, it doesn't touch the files, prints the path, and says so when the server has newer commits. If a worktree for a review has changes in it, it refuses.
+- **It is safe to run twice**, and gives the same answer each time. If a worktree with a branch exists, it doesn't touch the files, prints the path, and says so when the server has newer commits. If a worktree for a review has changes in it, it refuses. If an earlier call stopped halfway, the next one finishes the job. So a path that it prints is always ready to use.
 - **It prepares the checkout**, so that `gate dev` can run there: dependencies, submodules, and generated files. A new worktree has none of the ignored files. It never copies a secret.
+- **It can remove what it created.** Git refuses to remove a worktree that has submodules. So the script looks for changes itself, in the submodules too, and then removes the worktree with `--force`.
 - **The last line that it prints** is the full path of the worktree.
 - **It never pushes**, and never changes the main clone's branch or files.
 

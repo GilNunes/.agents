@@ -48,11 +48,11 @@ This is one unit of work. The record is `<main>/.agents/tickets/setup/`. In its 
 
 ## 3. Prove
 
-The Verifier judges the intent level with these criteria. It tries the scripts on the number of the last merged pull request, because that also proves that it can fetch one. Then it checks out the tip of the base in that worktree, without a branch, and removes the worktree at the end.
+The Verifier judges the intent level with these criteria. It tries the scripts on the number of the last merged pull request that has no worktree yet, because that also proves that it can fetch one. Then it checks out the tip of the base in that worktree, without a branch, and removes the worktree at the end.
 
 - `bin/worktree` gives the same folder when it runs twice, and refuses the name `my-feature`. When the worktree of a review is put on an older commit, `--review` brings it back to the newest state.
 - `bin/gate dev` passes on the untouched base, in that fresh worktree.
-- Each `dev` gate has been seen to fail, right after it passed. Break one thing for each, such as the format of a file or the expected value in a test, watch that gate go red, and undo it. A check that has never failed proves nothing, and one that still passes is reading a stale cache.
+- Each `dev` gate has been seen to fail, right after it passed. Break one thing for each, such as the format of a file or the expected value in a test, watch that gate go red, and undo it. A check that has never failed proves nothing. One that still passes reads a stale cache, or it sees only commits. Then commit the break, which is safe because the trial worktree is on no branch.
 - `bin/gate full` runs, and prints a line for every gate.
 - `bin/gate --list` has a row for every job that CI runs on a change. Count both.
 - Every fact in `repo.md` was looked up, and every command in it was run.

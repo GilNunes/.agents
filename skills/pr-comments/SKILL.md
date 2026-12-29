@@ -34,7 +34,7 @@ This is one unit. Each comment gets one decision:
 Use these criteria:
 
 - Every open comment has one decision, and it is based on the code as it is now, not as it was when the comment was written.
-- Each `fix` is its own commit. It settles the comment in every place of this pull request that has the same problem.
+- Each `fix` settles the comment in every place of this pull request that has the same problem. While you work, it is its own commit.
 - Every statement in a reply is true, and every commit that it names exists on the branch.
 - Nothing changed that no comment asked for.
 - "The ticket says so" is not a reason on its own. The reply gives the reason behind it.
@@ -47,7 +47,7 @@ The Generator delivers commits and `replies.md`, with the number, the decision, 
 
 Show the replies as a table with the number, the comment in a few words, the decision, the commit, and the exact text.
 
-1. **Push** the new commits. Add to the branch, and never rewrite commits that are already on the server.
+1. **Push** the way `repo.md` says for after a review. Usually the new commits go on top, and nothing on the server is rewritten. If this repository wants the one commit amended, that takes a force push. Use `--force-with-lease`, and only on the branch of this pull request.
 2. **Replies**, each in its own thread. They go out under the user's name, so write one to three sentences the way a colleague talks.
 
 Leave the threads open. Whoever raised a point decides whether it is settled.
