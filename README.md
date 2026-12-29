@@ -1,28 +1,90 @@
 # .agents
 
-Three agents that take a ticket to a verified change, in any repository, from the VS Code Agents window. One model does the work. A model from another vendor has to accept it. Nothing leaves your machine until you accept it too.
+Global agents for the VS Code Agents window that take a ticket, a defect, or a pull request to a verified result in any repository. The pattern is [Orchestrator-subagent with a Generator-verifier loop](https://claude.com/resources/articles/multi-agent-coordination-patterns): the model that verifies comes from another vendor than the model that did the work, and nothing leaves your machine before you accept it.
 
-![1. You type a command. 2. The Orchestrator reads the ticket and writes criteria that can fail. 3. The Generator does the work. 4. The Verifier runs the gate and compares the result with the ticket. REJECT goes back to step 3, three attempts at most. 5. After ACCEPT the Orchestrator shows every word that would be sent. 6. You accept it or ask for a change. 7. The Orchestrator pushes, opens the pull request, and replies.](docs/images/loop.svg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TB
+    subgraph setup["Once per repository"]
+        direction LR
+        s1(["`**You**
+        /setup`"]) --> s2["`**Orchestrator**
+        finds gates, templates,
+        logs, known issues`"]
+        s2 --> s3["`**Generator**
+        writes repo.md and
+        what it points to`"]
+        s3 --> s4["`**Verifier**
+        runs every
+        command in it`"]
+        s4 --> s5(["`**You**
+        correct it`"])
+    end
 
-This is **Orchestrator-subagent** with a **Generator-verifier** loop inside it. Both are coordination patterns from Anthropic, and [the design record](docs/design.md) says why these two.
+    repo["`**repo.md**
+    how this repository works`"]
 
-| Agent | What it does | Model |
-| --- | --- | --- |
-| 🔵&nbsp;**Orchestrator** | Leads the ticket: the intake, the criteria, the worktree, and everything that is sent | Claude Opus |
-| 🟢&nbsp;**Generator** | Does the work: the code with its tests, the cause of a defect, or drafts of replies | Claude Opus, or Sonnet for mechanical work |
-| 🟠&nbsp;**Verifier** | Judges it at two levels. **Gate:** does it pass what a contribution must pass? **Intent:** does it do what the ticket asked, and nothing else? | GPT-6.2 Sol, or Gemini 4 Neon |
+    subgraph work["Per ticket or pull request"]
+        direction TB
+        c1(["`**You**
+        /feature projdev-123`"]) --> o1
+        c2(["`**You**
+        /defect projdev-124`"]) --> o1
+        c3(["`**You**
+        /pr-comments 56`"]) --> o1
+        c4(["`**You**
+        /pr-review 56`"]) --> o1
+        o1["`**Orchestrator**
+        Claude Opus
+        reads ticket, PR, logs
+        creates the worktree
+        writes the criteria`"]
+        o1 -- "`/feature
+        /defect
+        /pr-comments`" --> g1["`**Generator**
+        Claude Opus
+        code and tests,
+        root cause, or replies`"]
+        o1 -- "/pr-review" --> v1["`**Verifier**
+        GPT-6.2 Sol
+        gate level: dev or full
+        intent level: the ticket`"]
+        g1 --> v1
+        v1 -- "`REJECT
+        3 attempts, then you`" --> g1
+        v1 -- "`ACCEPT, or the
+        findings of a review`" --> outbox
+        subgraph outbox["Outbox"]
+            direction LR
+            o2["`**Orchestrator**
+            fills in the templates`"] --> y1(["`**You**
+            send it`"]) --> o3["`**Orchestrator**
+            pushes, opens the PR,
+            comments, replies`"]
+        end
+    end
 
-A pull request review skips step 3, because the author of the pull request did the work.
+    setup --> repo --> work
+
+    classDef you fill:#6e7781,stroke:#57606a,color:#ffffff
+    classDef orchestrator fill:#0969da,stroke:#0550ae,color:#ffffff
+    classDef generator fill:#1a7f37,stroke:#116329,color:#ffffff
+    classDef verifier fill:#bc4c00,stroke:#953800,color:#ffffff
+    classDef file fill:#fff8c5,stroke:#bf8700,color:#24292f
+    classDef group fill:none,stroke:#8c959f
+    class s1,s5,c1,c2,c3,c4,y1 you
+    class s2,o1,o2,o3 orchestrator
+    class s3,g1 generator
+    class s4,v1 verifier
+    class repo file
+    class setup,work,outbox group
+```
 
 ## Setup
 
-This repository is generic. `/setup` adds what is specific to one of yours, in its main clone, and the work happens in worktrees beside it.
+Per machine:
 
-![1. You type /setup in the main clone. 2. The Orchestrator finds every gate. 3. The Generator writes the facts and scripts of this repository. 4. The Verifier proves them. 5. The Orchestrator shows the gates. 6. You correct them. The result is /home/mainrepo/.agents and /home/mainrepo.worktrees. With dry-run, the repository stays as it is and you get a report.](docs/images/setup.svg)
-
-**Once for each machine**, where the agents run:
-
-- Clone this repository and link its agents. The skills need no link.
+- Install the agents:
 
   ```bash
   git clone https://github.com/GilNunes/.agents ~/.agents
@@ -30,8 +92,8 @@ This repository is generic. `/setup` adds what is specific to one of yours, in i
   ln -sf ~/.agents/agents/*.agent.md ~/.copilot/agents/
   ```
 
-- Connect your tracker in VS Code with **MCP: Add Server**, and sign in to your code host, for example with `gh auth login`.
-- Add this to your user settings in VS Code. It makes VS Code ask as well before something is sent.
+- Connect Jira with **MCP: Add Server**, and your code host with its command line tool, such as `gh auth login`.
+- Make VS Code ask before a push or a post, in the user settings. **Allow all** in a session overrides it:
 
   ```json
   "chat.tools.terminal.autoApprove": {
@@ -42,49 +104,34 @@ This repository is generic. `/setup` adds what is specific to one of yours, in i
     "Ask me before every push, pull request, comment, reply, and ticket change."
   ```
 
-**Once for each repository:**
+Per repository, in a session on the main clone with **Branch** and the **orchestrator** agent, like every later session:
 
-- Open the main clone, such as `/home/mainrepo`, in the Agents window. Choose **Branch** and the **orchestrator** agent.
-- To try it first, type `/setup dry-run`. It leaves the repository as it is, and ends with a report on where this baseline doesn't fit. The report leaves out the names of your project, so that you can paste it into a chat to improve the baseline. Read it before you do.
-- Type `/setup`.
-- Check the gates that it shows you. Is `dev` what a contributor has to pass there?
+- `/setup` writes `/home/mainrepo/.agents/repo.md`. What else it creates depends on the repository, and `repo.md` points to it.
+- `/setup dry-run` leaves the repository as it is, and ends with a report without project names for improving this baseline.
 
 ### Daily usage
 
-Start one session for each ticket, in the main clone, with **Branch** and the **orchestrator** agent. The Orchestrator creates the worktree and calls it by the ticket ID, while **New Worktree** would make up a name. Any permission level works except **Allow all**, which stops VS Code from asking.
-
-| To | Type |
-| --- | --- |
-| Develop a ticket | `/feature projdev-123` |
-| Find the cause of a defect, and triage it against the known issues | `/defect projdev-124` |
-| Do that, and fix it | `/defect projdev-124 fix` |
-| Answer the comments on your pull request | `/pr-comments 56` |
-| Review a pull request, at the gate level and the intent level | `/pr-review 56` |
-| Run every gate, and not only the `dev` ones | the same command with `full` at the end |
-| Send what it shows you | `send it`, or `send 1 and 3` |
-| Check that it understood you | `/in-your-own-words` |
-| Learn how code works, or why it is that way | `/how` or `/why`, and your question |
-| Write or review docs | `/technical-writing`, and the file |
-| Use the principles in any other chat | `/principles` |
-
-Every reply ends with a table like this one, so that you can see at a glance which session needs you. The mark on the current state says whose turn it is: 🔵 Orchestrator, 🟢 Generator, 🟠 Verifier, ✋ you, ✅ finished.
-
-| projdev-123 | `/feature`, gate `dev` |
-| --- | --- |
-| State | intake → generating ⇄ verifying → ✋ **ready** → sent |
-| Now | The outbox has 2 items: a push and a pull request |
-| Last result | ACCEPT by GPT-6.2 Sol on attempt 2 of 3, gate passed |
-| Needs you | Yes. Type `send it`, or say what to change |
-
-To update, run `git -C ~/.agents pull`.
+| Activity | Type | Agent responsible | Uses |
+| --- | --- | --- | --- |
+| Develop a feature from a ticket | `/feature projdev-123` | Generator, Verifier | Jira ticket, worktree, `dev` gate, commit and PR templates |
+| Find the root cause of a defect and triage it | `/defect projdev-124` | Generator, Verifier | Jira ticket, DLT log pattern, `known-issues.md`, Git history, defect comment template |
+| Triage a defect and fix it | `/defect projdev-124 fix` | Generator, Verifier | The same, plus the reproduction as a test, `dev` gate, commit and PR templates |
+| Answer the comments on your PR | `/pr-comments 56` | Generator, Verifier | Open threads, original ticket, worktree, `dev` gate, reply template |
+| Review a PR at gate and intent level | `/pr-review 56` | One Verifier per level | Gate: PR merged into its base, `dev` gate. Intent: original ticket |
+| Run every gate, not only `dev` | any of these with `full` | Verifier | All CI jobs that can run here, such as Zuul `check` and `gate` |
+| Send the result | `send it` or `send 1 and 3` | Orchestrator | Outbox, `git push`, code host, Jira |
+| Confirm a known issue with low confidence | `add it` | Orchestrator | `known-issues.md`, confidence and threshold in percent |
+| Ask how code works | `/how <question>` | Orchestrator, `explore` | Code |
+| Ask why it is that way | `/why <question>` | Orchestrator | Git history, PRs, tickets |
+| Check what it understood | `/in-your-own-words` | Orchestrator | This chat |
+| Write or review documentation | `/technical-writing <file>` | Orchestrator | Diátaxis, Google style, Simplified Technical English |
 
 ## References
 
-- **This setup:** [design record](docs/design.md), [Orchestrator](agents/orchestrator.agent.md), [Generator](agents/generator.agent.md), [Verifier](agents/verifier.agent.md), [what /setup writes](skills/setup/references/contract.md), [how it finds gates](skills/setup/references/gates.md), [the report of a dry run](skills/setup/references/report.md)
 - **Patterns:** [Multi-agent coordination patterns](https://claude.com/resources/articles/multi-agent-coordination-patterns), [Building multi-agent systems: when and how to use them](https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them)
-- **Principles, autonomy, and the skills `how`, `why`, `in-your-own-words`, and `technical-writing`:** [poteto-mode](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md) from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, [MIT license](LICENSE-pstack.txt)
-- **VS Code:** [Agents window](https://code.visualstudio.com/docs/agents/run/agents-window), [custom agents](https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference), [subagents](https://code.visualstudio.com/docs/agents/run/subagents), [skills](https://code.visualstudio.com/docs/agent-customization/agent-skills), [worktrees](https://code.visualstudio.com/docs/agents/run/worktrees), [approvals](https://code.visualstudio.com/docs/agents/run/approvals), [automations](https://code.visualstudio.com/docs/agents/run/automations), [MCP servers](https://code.visualstudio.com/docs/agent-customization/mcp-servers)
+- **Principles, autonomy, `/how`, `/why`, `/in-your-own-words`, `/technical-writing`:** [poteto-mode](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md) from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, [MIT license](LICENSE-pstack.txt)
+- **VS Code:** [Agents window](https://code.visualstudio.com/docs/agents/run/agents-window), [custom agents](https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference), [subagents](https://code.visualstudio.com/docs/agents/run/subagents), [skills](https://code.visualstudio.com/docs/agent-customization/agent-skills), [worktrees](https://code.visualstudio.com/docs/agents/run/worktrees), [approvals](https://code.visualstudio.com/docs/agents/run/approvals), [MCP servers](https://code.visualstudio.com/docs/agent-customization/mcp-servers)
 - **Gates:** Zuul's [project](https://zuul-ci.org/docs/zuul/latest/config/project.html), [job](https://zuul-ci.org/docs/zuul/latest/config/job.html), and [gating](https://zuul-ci.org/docs/zuul/latest/gating.html) documentation
-- **Tickets:** [Atlassian's MCP server](https://github.com/atlassian/atlassian-mcp-server) for Jira Cloud
-- **Standards:** [Agent Skills](https://agentskills.io)
-- **Research:** listed with its results in the [design record](docs/design.md#evidence)
+- **Verification by another model:** [Three Agents Are Not Three Verifiers](https://neurips.cc/virtual/2026/171491), [When Does a Second Model Help?](https://arxiv.org/pdf/2610.01471), [What Do Explanations and Fixes Add to LLM Code Review?](https://arxiv.org/pdf/2611.39209), [Is Agentic Code Review Helpful?](https://arxiv.org/abs/2607.03316)
+- **Root cause and context files:** [LLM reasoning failures in cloud root cause analysis](https://uwaterloo.ca/waterloo-intelligent-systems-engineering-lab/projects/llm-reasoning-failures-cloud-root-cause-analysis), [Evaluating AGENTS.md](https://arxiv.org/abs/2602.11988)
+- **Jira and skills:** [Atlassian's MCP server](https://github.com/atlassian/atlassian-mcp-server), [Agent Skills](https://agentskills.io)
