@@ -25,6 +25,7 @@ This file is for agents that change this repository. It is installed at `~/.agen
 The reader is a software engineer. Leave out what they know, such as how to update a clone.
 
 - One diagram, a short setup, the daily usage as a table without text around it, and the references. No images, no other documentation, and no `docs/` folder.
+- The `ux-` skills are not in it.
 - The diagram is a Mermaid flowchart from left to right, with one or two words in each box: the types of input, the three agents, the user's review, and what is sent. No sentences, no labels on the arrows, and no `/setup`.
 - The colour of a box says who acts. The user is purple, the Orchestrator is blue, the Generator is green, and the Verifier is orange. These are the `charts.*` colours of VS Code on its editor background, `#1F1F1F`. Look at a change in light and in dark mode.
 - Paths are `{repo path}/<repo>` and `{repo path}/<repo>.worktrees`. A ticket is `<ticket>`, and a pull request is `<PR>`. Don't make up names for them.
