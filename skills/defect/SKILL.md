@@ -45,8 +45,8 @@ The diagnosis starts with one result. Each result needs its own evidence, as a c
 These are the five proofs of a cause:
 
 - **It names the origin.** The cause is the first place where the system did something wrong, with file and line, and with the chain from there to the symptom. The part that reports the error is named separately from the part that causes it. Without this proof there is no cause.
-- **It reproduces.** One command fails with the reported log pattern on the reported version. Its test or script is a commit on the ticket's branch, so that the user can run it too.
-- **It flips.** Without the cause the symptom is gone. With the cause back, the symptom is back.
+- **It reproduces.** One command fails with the reported log pattern on the reported version. It runs without the retries of the gate, because they hide a defect that comes and goes. For such a defect, give the rate, such as 1 in 20 runs. Its test or script is a commit on the ticket's branch, so that the user can run it too.
+- **It flips.** Without the cause the symptom is gone. With the cause back, the symptom is back. If it came once in 20 runs, "gone" takes 60 runs without it.
 - **It ruled something out.** At least one other explanation fitted the symptom. An experiment that could have confirmed it is shown with its output.
 - **It knows the extent:** the commit that introduced it, the versions that have it, and other places with the same fault.
 

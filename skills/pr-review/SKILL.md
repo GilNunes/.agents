@@ -14,8 +14,8 @@ The pull request is the work, and its author is the generator. So this workflow 
 ## 1. Take the pull request in
 
 1. Read its description, commits, checks, and existing comments.
-2. Find the original ticket in the branch name, the title, or the description. What counts is **the ticket**, in its author's words. The description of the pull request only says what the author believes they did. If there is no ticket, use the description, and say that the intent level is weaker for it.
-3. If an agent wrote it, find out on which model. The commit trailers often say so.
+2. Find the original ticket in the branch name, the title, or the description. What counts is **the ticket**, in its author's words, with its comments and the requirements that it links. The description of the pull request only says what the author believes they did. If there is no ticket, or it is only a sentence, use the description too, and say that the intent level is weaker for it.
+3. If an agent wrote it, find out on which model. The commit trailers often say so. If they name only a tool, use both models below. They are from two vendors, so at least one of them is not the author's.
 4. Write one criterion for each thing that the ticket asks for.
 5. Create the worktree with the command for reviews in `repo.md`, and move this chat into it. It holds the pull request merged with the tip of its base, because that is what a gate tests. A conflict is the first finding.
 

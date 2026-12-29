@@ -17,6 +17,9 @@ Then give the text its template:
 - **A file that can be filled in as it is** stays where it is. `repo.md` points to it, because a copy goes out of date.
 - **Rules become a file** in `templates/`, with every one of them in it: the order, the required fields, the lengths, and the wording that is prescribed. If a check exists, a text that is written from the template has to pass it.
 - **A default becomes a file** in `templates/` too.
+- **Several files for one text**, such as one for each kind of pull request, all stay. `repo.md` says when each of them applies.
+
+Where pull requests are merged by squash, their title and text become the commit message. So they follow the rules for commit messages as well.
 
 Write the comment on a defect in the markup of the tracker. An existing comment shows which one that is.
 

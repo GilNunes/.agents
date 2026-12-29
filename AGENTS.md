@@ -15,6 +15,7 @@ This file is for agents that change this repository. It is installed at `~/.agen
 - **A confidence is counted from proofs, never estimated.** The proofs are in `skills/defect/SKILL.md`. Below the threshold, a known issue needs the user's yes.
 - **The Orchestrator ends every reply with its status table.**
 - **A report from `/setup dry-run` is the input for changes here.** The user pastes it. Change a shared file only for what holds for a kind of repository. What holds for one repository belongs in its own `.agents/`. Knowledge about one stack goes into its own file in `skills/setup/references/`, which `/setup` opens only when it finds that stack. Never copy a name from somebody's project into this repository.
+- **A dry run stays under 45 minutes.** One took over two hours in a C++ repository with dozens of CI jobs, and the user had to stop it. What you add to it has to fit.
 - **The `ux-` skills are guides for HTML, CSS, and SVG that other people wrote.** The Orchestrator names one in the brief, and the Generator reads it. The commit that added them is the source with the headers, links, and notes that this repository needs, and without scripts. Corrections come in commits of their own. Run an example before you correct it, and write into the commit what failed.
 - **Every skill has `disable-model-invocation: true`**, so that none of them starts by itself in another chat.
 - **Quote a `description` that contains a colon.** Copilot drops a file with a broken header and says nothing.
@@ -43,7 +44,7 @@ The reader is a software engineer. Leave out what they know, such as how to upda
 
 Measured on 29 December 2026 on the Copilot runtime 1.0.129, and read in the source of VS Code 1.152:
 
-- When no model of an agent file is available, a subagent runs on the model of the session, and nobody is told. A model that is named in the call is used, or the call fails. So the Orchestrator names it in every call.
+- When no model of an agent file is available, a subagent runs on the model of the session, and nobody is told. A model that is named in the call is used, or the call fails. So the Orchestrator names it in every call. The models on offer differ between machines: one had Claude Opus 5.5 and not 5.6.
 - A subagent sees neither the chat nor the repository's `AGENTS.md`.
 - A subagent's reply of 20,000 characters arrives complete. The runtime saves a much longer one to a temporary file and tells the Orchestrator where.
 - `tools:` leaves out everything that it doesn't name, MCP tools included. So the Generator, the Verifier, and `explore` can't reach the tracker. `general-purpose` can, so nobody starts it.

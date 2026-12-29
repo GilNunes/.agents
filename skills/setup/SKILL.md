@@ -1,7 +1,7 @@
 ---
 name: setup
 description: Prepare one repository for the Orchestrator, the Generator, and the Verifier. Run it once, in the main clone. Finds the gates, templates, and sources, writes repo.md with everything it points to, and proves that it works. With dry-run it changes nothing there and writes a report without project names, for improving these shared agents. Use for /setup.
-argument-hint: "[dry-run] [what to focus on]"
+argument-hint: "[dry-run] [full] [what to focus on]"
 disable-model-invocation: true
 ---
 
@@ -30,26 +30,26 @@ You do this part. Give wide searches to `explore` subagents. When two sources di
 - **Gates.** Follow `references/gates.md` and list every check that exists, with its level.
 - **Contribution.** The base branch, the ticket IDs, branch names, sign-off, the changelog, and who approves.
 - **Templates.** Follow `references/templates.md` for the commit message, the pull request, the comment on a defect, and the reply to a review comment.
-- **Sources.** Where the tickets, pull requests, CI results, and logs are, and which tool in this chat reads each. Read one real item from each, and change nothing. A connection that you haven't tried is not confirmed. For a missing one, name the MCP server or the command line tool that the user has to add. Never open, print, or write down a token.
-- **Known issues.** Tickets with a label for them, skipped and quarantined tests with their reasons, release notes, and troubleshooting pages.
+- **Sources.** Where the tickets, pull requests, CI results, and logs are, and which tool in this chat reads each. Read one real item from each, and change nothing. A connection that you haven't tried is not confirmed. No subagent can call these tools, so put into the brief what worked, and one comment on a defect and one reply to a review comment word for word, to show the markup. For a missing connection, name the MCP server or the command line tool that the user has to add. Never open, print, or write down a token.
+- **Known issues.** Tickets with a label for them, skipped and quarantined tests with their reasons, release notes, and troubleshooting pages. Search the file names yourself, whatever a subagent says: `git ls-files | grep -iE 'known|issue|limitation|troubleshoot|errata|release.?notes'`.
 - **Logs.** What a defect comes with, such as a DLT trace, which tool here reads it, and what its messages have in common that a search can use.
 - **Language for the scripts.** The one that this repository or its CI already needs. Add no dependency.
 
 ## 2. Write
 
-This is one unit of work. In the brief, `Ticket` is the full path of `references/contract.md` and `references/templates.md` with everything that you found, `Worktree` is the main clone, and `Deliver` is "files in `.agents/`, without a commit". The Generator changes nothing else there.
+This is one unit of work. In the brief, `Ticket` is the full path of `references/contract.md` and `references/templates.md` with everything that you found, `Worktree` is the main clone, and `Deliver` is "files in `.agents/`, without a commit". The Generator changes nothing else there. Tell it to run each `dev` gate once and to leave the rest of the proof to step 3, so that nothing slow runs twice.
 
 ## 3. Prove
 
-The Verifier judges the intent level with these criteria. It tries the scripts on the number of the last merged pull request that has no worktree yet, because that also proves that it can fetch one. Then it checks out the tip of the base in that worktree, without a branch, and removes the worktree at the end.
+The Verifier judges the intent level with these criteria. It tries the command for reviews on the number of the last merged pull request that has no worktree yet, because that also proves that it can fetch one. Then it checks out the tip of the base in that worktree, without a branch. At the end it removes every worktree and local branch of the trial.
 
-- Creating a worktree gives the same folder when it runs twice, and refuses the name `my-feature`. When the worktree of a review is put on an older commit, the command brings it back to the newest state.
+- Creating a worktree gives the same folder when it runs twice, and refuses the name `my-feature`. When the worktree of a review is put on an older commit, the command brings it back to the newest state. For the ID of a ticket that has a branch on the server, it starts from that branch.
 - The `dev` gate passes on the untouched base, in that fresh worktree.
-- Each `dev` gate has been seen to fail, right after it passed. Break one thing for each, such as the format of a file or the expected value in a test, watch that gate go red, and undo it. A check that has never failed proves nothing. One that still passes reads a stale cache, or it sees only commits. Then commit the break, which is safe because the trial worktree is on no branch.
-- The `full` gate runs, and prints a line for every gate.
+- Each `dev` gate has been seen to fail, right after it passed. Break one thing for each, such as the format of a file or the expected value in a test, watch that gate go red, and undo it. A check that has never failed proves nothing. One that still passes reads a stale cache, or it sees only commits. Then commit the break, which is safe because the trial worktree is on no branch. If a gate takes over ten minutes, run its command on the broken part only, such as one test.
+- If the user typed `full`, the `full` gate runs, and prints a line for every gate. That can take hours, so otherwise it doesn't run.
 - The list of gates has a row for every job that CI runs on a change. Count both.
 - Every template has each rule that its source asks for. Read the source for that, and not the notes about it.
-- Every fact in `repo.md` was looked up, every command in it was run, and every file that it points to exists.
+- Every fact in `repo.md` was looked up, every command in it was run, and every file that it points to exists. Two things are exempt: a `full` gate that didn't run, and the tools for the tracker and the pull requests, which no subagent can call.
 
 When the untouched base fails a gate, the repository has a known issue. Record it, and leave out only the failing test, by name and with the date. A gate that is always red teaches everybody to ignore it.
 
@@ -57,7 +57,7 @@ When the untouched base fails a gate, the repository has a known issue. Record i
 
 Tell the user, in this order:
 
-1. The list of gates, and how long `dev` and `full` took. Ask one question: is `dev` what a contributor has to pass here? Say where they can move a gate to the other level.
+1. The list of gates, how long `dev` took, and which gate took most of it. Say that the gates in `full` haven't run yet, if that is so. Ask one question: is `dev` what a contributor has to pass here? Say where they can move a gate to the other level.
 2. The four templates: the path of each, and whether it comes from this repository's own rules or is a default. They can edit all of them.
 3. The known issues that are below the threshold, for them to confirm or drop.
 4. Each source: connected, or missing and what to add.
@@ -66,16 +66,19 @@ Tell the user, in this order:
 
 ## Dry run
 
-A dry run goes through the same steps and leaves the repository as it is. It ends with a report on where these shared files didn't fit. The user can paste that report into a chat to improve them, so it has no names from the project in it. `references/report.md`, in this skill's folder, has its areas, its privacy rules, its format, and its criteria. Read it before you start.
+A dry run looks for the places where these shared files don't fit, and leaves the repository as it is. It ends with a report that the user can paste into a chat to improve them, so it has no names from the project in it. `references/report.md`, in this skill's folder, has its areas, its privacy rules, its format, and its criteria. Read it before you start.
+
+**It takes 45 minutes at most.** It looks for gaps and proves nothing. Note the time when you start, and look at the clock after each step. When the time is up, tell a subagent that is still working to hand over what it has, and write the report. What you didn't get to is `not checked`.
 
 These things are different from a normal run:
 
 1. **Write somewhere else.** Create a scratch folder with `mktemp -d`. Everything that this file puts into `<main>/.agents/` goes to `<scratch>/.agents/`. In `repo.md` and in the brief of each subagent, use the paths of that folder. Leave `<main>/.agents/`, `.git/info/exclude`, and the project's files alone. If `<main>/.agents/` exists, it is one more source to read. Before you start, save what `git status --porcelain`, `git worktree list`, and `git branch` print.
 2. **Look further.** In step 1, go through every area in `references/report.md`, and walk through the four workflows on finished work.
-3. **Take notes.** Whenever a shared file is missing something, or is wrong, unclear, or impossible to follow here, note it in the chat at once: the file and section, what is true here, and what you did instead. In the brief of each subagent, ask for the same in its reply.
-4. **Don't stop.** Take the most likely answer to a question, and note that you had to guess. A REJECT, a gate that takes over 30 minutes, and a third failed attempt are findings. Note them and go on.
-5. **Write the report** instead of step 4. It is a second unit of work: the Generator writes the report from your notes as its reply, and the Verifier judges it by the criteria in `references/report.md`. Give both of them the full path of that file and all your notes.
-6. **Clean up.** Remove the worktree of the trial, and check that the three commands from the first point print the same as before. Keep the scratch folder.
+3. **Try things once** instead of step 3. The Generator gets 20 minutes, and its brief says so. It tries one worktree for a ticket and one for a review, and then each `dev` gate. It stops a gate after five minutes and notes how far it came. It breaks only what a gate finds in under a minute. The gates that are only in `full` are listed and don't run. There is no Verifier for this unit, and no second attempt.
+4. **Take notes.** Whenever a shared file is missing something, or is wrong, unclear, or impossible to follow here, note it in the chat at once: the file and section, what is true here, and what you did instead. In the brief of each subagent, ask for the same in its reply.
+5. **Don't wait for the user.** Take the most likely answer to a question, and note that you had to guess.
+6. **Write the report** instead of step 4. Write it yourself, because the notes are in this chat. A Verifier then judges it by the criteria in `references/report.md`. Give it the full path of that file and all your notes.
+7. **Clean up.** Remove the worktrees of the trial, and check that the three commands from the first point print the same as before. Keep the scratch folder.
 
 Show the user, in this order:
 

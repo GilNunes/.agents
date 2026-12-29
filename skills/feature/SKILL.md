@@ -13,7 +13,7 @@ The Orchestrator runs this workflow. If you aren't the Orchestrator, read `~/.ag
 
 Many runs are wasted on a ticket that is vague, already done, or waiting for something. Find that out first.
 
-1. Read all of it with the tool that `repo.md` names: the text, the acceptance criteria, the comments, the attachments, the parent, and the linked tickets. Quote what was asked in every brief, in its author's words. When a later comment changes the request, add it with its author and date.
+1. Read all of it with the tool that `repo.md` names: the text, the acceptance criteria, the comments, the attachments, the parent, and the linked tickets. Quote what was asked in every brief, in its author's words. When a comment adds to the request or changes it, quote it too, with its author and date.
 2. Check that it is still needed. Search the branches, the pull requests, and the history for the ID and for the change itself. Check that everything it depends on is merged.
 3. Compare it with the code. Look for cases that it doesn't mention, claims that the code contradicts, and words that two people would read differently.
 4. Keep a gap only if its answer would change the work. When you can undo the choice later, make it, and list it as an assumption. Ask the user only about product direction, with all questions in one message and your recommendation for each.

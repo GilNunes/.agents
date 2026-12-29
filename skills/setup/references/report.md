@@ -21,7 +21,7 @@ For each area, ask what the shared files assume, and whether it is true here. Gi
 | Documentation, such as Sphinx | Is it in one folder, beside the code, or in comments? What builds it, and are warnings errors? What do its extensions need? Does it hold requirements or links that a change has to keep up to date? What notices that a code change made a page wrong? |
 | Contribution | How does a review work: pull requests, merge requests, or changes whose one commit is amended? Which rules are there for branch names, commits, sign-off, release notes, owners, and size? Can a change span repositories? Are there release branches? Where do the contributing guide, the template, and CI contradict each other, or the shared files? |
 | Templates | Where does it specify the commit message, the pull request, the comment on a defect, and the reply to a review comment: a check, a page, only habit, or nowhere? Which rule has no place in a template? |
-| Gates | How many jobs did you find, and how many could you resolve? Which can't run here, and why? How long do `dev` and `full` take? Is `dev` what people here really run before a review? |
+| Gates | How many jobs did you find, and how many could you resolve? Which can't run here, and why? Which command can't fail, whatever it finds? How long does `dev` take, and which gate takes most of it? Is `dev` what people here really run before a review? |
 | Worktrees | What doesn't work in a worktree, or in two at once: tools, caches, ports, paths, disk space? What is missing in a fresh one? |
 | Sources | Which of the tracker, the pull requests, the CI results, and the logs could you read, and with what? Where are the known issues? What does a defect report contain that no tool here can open? What would a log pattern need in order to find the same defect again? |
 | Other agent files | Which ones exist, and where do they contradict the shared files? |
@@ -64,7 +64,7 @@ Findings come first by weight, and then by area. One finding is one problem. Wri
 
 - Shared files: commit <short hash of ~/.agents>, <date>
 - Runtime: VS Code <version>, models <the ones that ran>
-- Run: <duration>, <attempts for the files>, <attempts for the report>
+- Run: <duration>, <what the time limit cut off>
 
 ## Profile
 
@@ -75,11 +75,11 @@ Findings come first by weight, and then by area. One finding is one problem. Wri
 | Step | Result | Reason |
 | --- | --- | --- |
 | Look | <n jobs found, m resolved> | |
-| Gate `dev` | <PASS, FAIL or not possible, and the time> | |
-| Gate `full` | <how many ran, and how many only CI can run, by reason> | |
+| Gate `dev` | <PASS, FAIL or not possible, with the time of each gate, and which ones were stopped> | |
+| Gate `full` | <not run. How many can run here, and how many only CI can run, by reason> | |
 | Worktree | <PASS, FAIL or not possible, and the time to prepare one> | |
 | Templates | <how many of the four this repository specifies, and where> | |
-| Each `dev` gate can fail | <n of m> | |
+| Each `dev` gate can fail | <n of m tried, and the ones that can't by their command> | |
 | Workflows on paper | <which of the four would have worked> | |
 
 ## Findings
@@ -134,7 +134,7 @@ Read the report first, before the notes and before the repository, and as an out
 
 - An outsider can't tell from it whose repository this is, what the product does, or what a component, a person, or a team is called.
 - Every hit of the two searches above is an ordinary word or a public name. The hash of the shared files is allowed.
-- Every finding has a note with evidence, and repeating that evidence shows the same.
+- Every finding has a note with evidence. Repeat it where that takes under a minute, and see the same.
 - Every finding names the file and section of the shared files that it is about, or says `missing`. The proposed change says what to write there.
 - Every area has a result. `not checked` has a reason.
 - Every note is in the report, or it isn't a finding.

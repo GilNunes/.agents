@@ -30,27 +30,27 @@ What you create gets these names, so that the user finds the same things in ever
 - Gate `full`: `<command>`. It passed when <what it prints or returns then>.
 - One gate, while building: `<command>`
 - Every gate with its level, and what only CI can run: `<command>`
-- Create or find a worktree: `<command>`. It prints <the path>.
-- Create or update a worktree for a review: `<command>`. It prints <the path>.
+- Create or find a worktree: `<command, with the branch for a pull request>`. It prints <the path>.
+- Create or update a worktree for a review: `<command, with the base of the pull request>`. It prints <the path>.
 - Remove a worktree: `<command>`
 
 ## Templates
 
 - Commit message: `<file>`, from <the page or check that asks for it, what people do here, or the default>
-- Pull request: `<file>`, from <…>
+- Pull request: `<file>`, from <…>. <One line for each kind, if there are several.>
 - Comment on a defect: `<file>`, from <…>
 - Reply to a review comment: `<file>`, from <…>
 
 ## Facts
 
 - Base branch: `main`
-- Ticket IDs: `projdev-<number>`. Worktrees and branches use exactly this spelling.
+- Ticket IDs: `projdev-<number>`. Worktrees and local branches use exactly this spelling.
 - Tickets: <tracker>. Read with <tool>. Comment with <tool>.
 - Pull requests: <host>. Read with <tool>. Comment with <tool>.
 - CI results: <where>. Read with <tool>.
 - Logs for defects: <format, such as DLT>, <where>. Read with <tool>.
 - Run the product: <how to start it, how to use it from a script, how to stop it>
-- Branch on the server: the ticket ID, or <the pattern that the rules here ask for, with an example>
+- Branch on the server: the ticket ID, or <the pattern that people here follow, with an example>
 - After a review: <add new commits, or amend the one commit>
 - A pull request also needs: <changelog, labels, sign-off, approvals>
 - Update a branch by: <merge or rebase>
@@ -112,7 +112,7 @@ PASS    format           3s
 FAIL    unit            41s
         tests/test_users.py:88: expected 400, got 500
         1 failed, 213 passed
-SKIP    docs                 no matching files changed
+SKIP    format-diff          no C++ file changed
 REMOTE  integration          needs the lab nodes, zuul.d/jobs.yaml:12
 GATE full FAIL 3f2c9ab71c0de4f5a6b7c8d9e0f1a2b3c4d5e6f7 clean remote=1
 ```
@@ -123,24 +123,28 @@ GATE full FAIL 3f2c9ab71c0de4f5a6b7c8d9e0f1a2b3c4d5e6f7 clean remote=1
 - **The last line** is `GATE <level> <PASS or FAIL> <full commit> <clean or dirty> remote=<number of gates that only CI can run>`. With chosen names it says `PARTIAL`, so that nobody can mistake it for a pass.
 - **The exit code** is 0 for a pass, 1 when a gate failed, and 2 when a gate couldn't run, such as for a missing tool. A 2 is about the machine and not about the commit. The last line then says `ERROR`.
 - **A gate that finds nothing to check fails**, such as a test run that collects no tests. A gate that looks only at the change is different: it prints `SKIP` when the change has nothing for it.
-- **A gate never passes on old work.** It may start from an earlier result, such as an incremental build, only if it notices every change. Some caches don't. In a trial of this setup, `python -m compileall` passed a broken file, because the file had changed within a second of the last run. `compileall -f` caught it.
+- **A gate never passes on old work.** It may start from an earlier result, such as an incremental build, only if it notices every change. Some caches don't. `python -m compileall` passes a file that broke within a second of the last run, unless it gets `-f`. Sphinx misses a reference that broke in a page that didn't change itself, unless it gets `-E`. A report file of the last run looks like a pass, so delete it first.
 - **`REMOTE` never counts as passed.** A gate that doesn't vote in CI prints `FAIL (not voting)`, and doesn't change the last line.
 - **It only checks.** It never formats or fixes, and it changes no file that Git tracks. Build output goes where the project puts it.
-- **It uses what CI uses:** the same commands, the same versions, and the same container if there is one. If you can't find out which version that is, `--list` says so.
+- **It uses what CI uses:** the same commands, the same versions, and the same container if there is one. If you can't find out which version that is, `--list` says so. If this repository has its own way for a developer's machine, `dev` uses that one.
+- **In a container, it needs more than the worktree.** The `.git` of a worktree only points to the main clone. So mount the folder that `git rev-parse --git-common-dir` prints as well, at the same path. Fetch what the gate needs from a server before the container starts, so that no login goes into it.
 - **It prints what a failed gate printed**, from its first error on and at most 50 lines, and only one line for a gate that passed. It writes no log files.
+- **Replace a script with `mv`, and never edit it in place.** Bash reads a script as it goes, so an edit breaks a gate that is running.
 
 ## The worktree commands
 
 | Call | What it does |
 | --- | --- |
-| `projdev-123` | Creates `<main>.worktrees/projdev-123` on the branch `projdev-123`, from the tip of the base on the server. If the branch exists here, or on the server under the name that `repo.md` gives, it uses that one. |
-| `56` | Creates `<main>.worktrees/56` on the branch of pull request 56 |
-| `--review 56` | Creates `<main>.worktrees/56`, or brings it up to date. It holds the newest state of pull request 56, merged into the tip of its base, without a branch. If they conflict, it holds the pull request alone, says so, and exits with 1. |
+| `projdev-123` | Creates `<main>.worktrees/projdev-123` on the branch `projdev-123`, from the tip of the base on the server. If the branch exists here, it uses that one. If the server has a branch for this ID, it starts from that one, with it as the upstream. |
+| `56 [<branch>]` | Creates `<main>.worktrees/56` on the branch of pull request 56 |
+| `--review 56 [<base>]` | Creates `<main>.worktrees/56`, or brings it up to date. It holds the newest state of pull request 56, merged into the tip of its base, without a branch. If they conflict, it holds the pull request alone, says so, and exits with 1. |
 | `--remove <ID>` | Removes the worktree. It refuses if something in it isn't committed. The branch stays. |
 
 - **It finds the main clone** as the first entry of `git worktree list`, and not from its own path. So it also works from the scratch folder of a dry run.
 - **It refuses every other name.** An ID is a ticket ID in the spelling of `repo.md`, or a number.
-- **It is safe to run twice**, and gives the same answer each time. If a worktree with a branch exists, it doesn't touch the files, prints the path, and says so when the server has newer commits. If a worktree for a review has changes in it, it refuses. If an earlier call stopped halfway, the next one finishes the job. So a path that it prints is always ready to use.
+- **It finds a branch on the server by the ID in its name**, because people write more around it, such as `ab/projdev-123_short-text`. The number has to end there: `projdev-12` is not in `projdev-123`. If two branches fit, it refuses and lists them.
+- **It takes the branch and the base of a pull request as arguments**, because Git knows only its commit. The Orchestrator reads both from the host. Without them, it uses the one branch on the server that has this commit, and the default branch as the base.
+- **It is safe to run twice**, and gives the same answer each time. If a worktree with a branch exists, it doesn't touch the files, prints the path, and says so when the server has newer commits. If a worktree for a review has changes in it, it refuses. If neither the pull request nor its base has moved, the merge in it stays, because the same merge again is another commit. If the folder holds the other kind, work or review, it refuses. If an earlier call stopped halfway, the next one finishes the job. So a path that it prints is always ready to use.
 - **It prepares the checkout**, so that the `dev` gate can run there: dependencies, submodules, and generated files. A new worktree has none of the ignored files. It never copies a secret.
 - **It can remove what it created.** Git refuses to remove a worktree that has submodules. So the script looks for changes itself, in the submodules too, and then removes the worktree with `--force`.
 - **The last line that it prints** is the full path of the worktree.
