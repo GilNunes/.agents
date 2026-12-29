@@ -1,50 +1,65 @@
 # .agents
 
-Global agents for the VS Code Agents window that take a ticket, a defect, or a pull request to a verified result in any repository. The pattern is [Orchestrator-subagent with a Generator-verifier loop](https://claude.com/resources/articles/multi-agent-coordination-patterns): Claude Opus does the work, GPT-6.2 Sol has to accept it, and nothing leaves your machine before you accept it too.
+Global agents for the VS Code Agents window that take a ticket, a defect, or a pull request to a verified result in any repository. The pattern is [Orchestrator-subagent with a Generator-verifier loop](https://claude.com/resources/articles/multi-agent-coordination-patterns): Claude Opus does the work, GPT-6.2 Sol has to accept it, and nothing leaves your machine until you ask for it.
 
-![You give one of four inputs: a feature ticket, a defect ticket, the comments on your pull request, or a pull request to review. The Orchestrator writes the criteria and creates the worktree. The Generator does the work: code, root cause, or replies. The Verifier checks gate and intent: REJECT goes back to the Generator, three attempts at most, and ACCEPT goes on. You check the outbox, and the Orchestrator sends it. A review of a pull request skips the Generator.](images/process.svg)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 300, "nodeSpacing": 14, "rankSpacing": 26, "padding": 10}}}%%
+flowchart LR
+    input["`**You**
+    feature ticket
+    defect ticket
+    PR comments
+    PR review`"]
+    o["`**Orchestrator**
+    criteria, worktree`"]
+    g["`**Generator**
+    code, cause, replies`"]
+    v["`**Verifier**
+    gate and intent`"]
+    y(["`**You**
+    review, PR, comment`"])
+
+    input --> o --> g --> v --> y
+    v -- REJECT --> g
+    o -. PR review .-> v
+
+    classDef you fill:#8250df,stroke:#8250df,color:#ffffff
+    classDef orchestrator fill:#0969da,stroke:#0969da,color:#ffffff
+    classDef generator fill:#1a7f37,stroke:#1a7f37,color:#ffffff
+    classDef verifier fill:#bc4c00,stroke:#bc4c00,color:#ffffff
+    class input,y you
+    class o orchestrator
+    class g generator
+    class v verifier
+```
 
 ## Setup
 
-Per machine:
+For VS Code:
 
-- Install the agents:
-
-  ```bash
-  git clone https://github.com/GilNunes/.agents ~/.agents
-  mkdir -p ~/.copilot/agents
-  ln -sf ~/.agents/agents/*.agent.md ~/.copilot/agents/
-  ```
-
-- Connect Jira with **MCP: Add Server**, and your code host with its command line tool, such as `gh auth login`.
-- Make VS Code ask before a push or a post, in the user settings. **Allow all** in a session overrides it:
-
-  ```json
-  "chat.tools.terminal.autoApprove": {
-    "/^git\\b.*\\bpush\\b/": false,
-    "/^(gh|glab)\\b.*\\b(api|close|comment|create|edit|merge|note|review)\\b/": false
-  },
-  "chat.permissions.assisted.instructions":
-    "Ask me before every push, pull request, comment, reply, and ticket change."
-  ```
+```bash
+ln -sf ~/.agents/agents/*.agent.md ~/.copilot/agents/
+```
 
 Per repository, in a session on `{repo path}/<repo>` with **Branch** and the **orchestrator** agent, like every later session:
 
 - `/setup` writes `{repo path}/<repo>/.agents/`, with `repo.md` as the entry point. Then you correct what is wrong.
 - `/setup dry-run` leaves the repository as it is, and ends with a report without project names for improving this baseline.
-- Each ticket or PR gets its own worktree in `{repo path}/<repo>.worktrees/`.
+- Each ticket or PR gets its own worktree in `{repo path}/<repo>.worktrees/`, and the session moves there.
 
 ### Daily usage
 
 | Activity | Type | Agent responsible | Uses |
 | --- | --- | --- | --- |
-| Develop a feature from a ticket | `/feature <ticket>` | Generator, Verifier | Jira ticket, worktree, `dev` gate, commit and PR templates |
-| Find the root cause of a defect and triage it | `/defect <ticket>` | Generator, Verifier | Jira ticket, DLT log pattern, `known-issues.md`, Git history, defect comment template |
-| Triage a defect and fix it | `/defect <ticket> fix` | Generator, Verifier | The same, plus the reproduction as a test, `dev` gate, commit and PR templates |
+| Develop a feature from a ticket | `/feature <ticket>` | Generator, Verifier | Jira ticket, worktree, `dev` gate, commit template |
+| Find the root cause of a defect and triage it | `/defect <ticket>` | Generator, Verifier | Jira ticket, DLT log pattern, `known-issues.md`, Git history |
+| Triage a defect and fix it | `/defect <ticket> fix` | Generator, Verifier | The same, plus the reproduction as a test, `dev` gate, commit template |
 | Answer the comments on your PR | `/pr-comments <PR>` | Generator, Verifier | Open threads, original ticket, worktree, `dev` gate, reply template |
 | Review a PR at gate and intent level | `/pr-review <PR>` | One Verifier per level | Gate: PR merged into its base, `dev` gate. Intent: original ticket |
 | Run every gate, not only `dev` | any of these with `full` | Verifier | All CI jobs that can run here, such as Zuul `check` and `gate` |
-| Send the result | `send it` or `send 1 and 3` | Orchestrator | Outbox, `git push`, code host, Jira |
+| Ask for a change | feedback on a line in **Changes**, or a message | Generator, Verifier | Your words, the same worktree |
+| Create the PR | `create the PR` | Orchestrator | PR template, `git push`, code host |
+| Comment on the ticket or answer on the PR | `comment on the ticket`, `reply to 1 and 3` | Orchestrator | Defect comment and reply templates, Jira, code host |
 | Confirm a known issue with low confidence | `add it` | Orchestrator | `known-issues.md`, confidence and threshold in percent |
 | Ask how code works | `/how <question>` | Orchestrator, `explore` | Code |
 | Ask why it is that way | `/why <question>` | Orchestrator | Git history, PRs, tickets |

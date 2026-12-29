@@ -5,15 +5,16 @@ This file is for agents that change this repository. It is installed at `~/.agen
 ## Rules
 
 - **No scripts, in any language, and no hooks.** Nobody knows what a repository uses before `/setup` has looked at it.
-- **`repo.md` is the only file of a repository that the agents and workflows may count on**, together with the records in `.agents/tickets/`. They find everything else through it. What each thing must be able to do is in `skills/setup/references/contract.md`.
+- **`repo.md` is the only file of a repository that the agents and workflows may count on.** They find everything else through it. What each thing must be able to do is in `skills/setup/references/contract.md`.
 - **The roles are Orchestrator, Generator, and Verifier**, the names in Anthropic's articles. Don't add an agent for a kind of work, such as a planner, a tester, or a reviewer.
 - **The Verifier never runs on a model from the vendor that wrote the work.** The model IDs are in `agents/*.agent.md`, in the text of `agents/orchestrator.agent.md`, in `skills/how`, in `skills/pr-review`, and as names in the README. Change them together.
 - **`skills/principles/SKILL.md` stays word for word as in its source.** To narrow a rule, say so in the agent file.
-- **Nothing leaves the machine before the user accepts it.** A worktree and its branch are called by the ticket ID. A pull request that is reviewed, or that has no ticket, uses its number.
+- **No file about a ticket.** The ticket is in the tracker, the work is in the worktree, and the rest is in the session. Agents hand over through the prompt and the reply. The user gets a short reply in the session of the worktree, and reviews there with the tools of VS Code.
+- **Nothing leaves the machine until the user asks for it.** A worktree and its branch are called by the ticket ID. A pull request that is reviewed, or that has no ticket, uses its number.
 - **What people read follows a template that they can change.** The defaults are in `skills/setup/references/templates.md`. A rule about the content of such a text belongs there and not in a workflow.
 - **A confidence is counted from proofs, never estimated.** The proofs are in `skills/defect/SKILL.md`. Below the threshold, a known issue needs the user's yes.
-- **The Orchestrator ends every reply with its status table.** The table repeats `state.json`, so change both together.
-- **A report from `/setup dry-run` is the input for changes here.** The user pastes it, or it is in `reports/`, which Git ignores. Change a shared file only for what holds for a kind of repository. What holds for one repository belongs in its own `.agents/`. Knowledge about one stack goes into its own file in `skills/setup/references/`, which `/setup` opens only when it finds that stack. Never copy a name from somebody's project into this repository.
+- **The Orchestrator ends every reply with its status table.**
+- **A report from `/setup dry-run` is the input for changes here.** The user pastes it. Change a shared file only for what holds for a kind of repository. What holds for one repository belongs in its own `.agents/`. Knowledge about one stack goes into its own file in `skills/setup/references/`, which `/setup` opens only when it finds that stack. Never copy a name from somebody's project into this repository.
 - **Every skill has `disable-model-invocation: true`**, so that none of them starts by itself in another chat.
 - **Quote a `description` that contains a colon.** Copilot drops a file with a broken header and says nothing.
 - **No emojis**, in files, commits, and in what the agents write.
@@ -22,9 +23,9 @@ This file is for agents that change this repository. It is installed at `~/.agen
 
 The reader is a software engineer. Leave out what they know, such as how to update a clone.
 
-- One picture, the setup in bullets, the daily usage as a table without text around it, and the references. No other documentation and no `docs/` folder.
-- `images/process.svg` is one horizontal row with the work on a ticket. The first box lists the types of input, one for each workflow. Every other box has a name and a few words. `/setup` isn't in it.
-- The user is purple, the Orchestrator is blue, the Generator is green, and the Verifier is orange. The picture has its own background and follows dark mode. Look at a change at 830 pixels wide, in both modes.
+- One diagram, a short setup, the daily usage as a table without text around it, and the references. No images, no other documentation, and no `docs/` folder.
+- The diagram is a Mermaid flowchart in one horizontal row, with the work on a ticket. The first box lists the types of input, one for each workflow. Every other box has a name and a few words. `/setup` isn't in it.
+- The user is purple, the Orchestrator is blue, the Generator is green, and the Verifier is orange. Names are Markdown strings, because GitHub shows those in bold. The diagram sets its own wrapping width and spacing, because versions of Mermaid differ in them. Keep it narrow, or GitHub shrinks the text.
 - Paths are `{repo path}/<repo>` and `{repo path}/<repo>.worktrees`. A ticket is `<ticket>`, and a pull request is `<PR>`. Don't make up names for them.
 
 ## What the runtime does
@@ -33,8 +34,10 @@ Measured on 29 December 2026 on the Copilot runtime 1.0.129, and read in the sou
 
 - When no model of an agent file is available, a subagent runs on the model of the session, and nobody is told. A model that is named in the call is used, or the call fails. So the Orchestrator names it in every call.
 - A subagent sees neither the chat nor the repository's `AGENTS.md`.
+- A subagent's reply of 20,000 characters arrives complete. The runtime saves a much longer one to a temporary file and tells the Orchestrator where.
 - `tools:` leaves out everything that it doesn't name, MCP tools included. So the Generator, the Verifier, and `explore` can't reach the tracker. `general-purpose` can, so nobody starts it.
 - The `skill` tool refuses a skill with `disable-model-invocation`, so the agents open skills by path. `skills:` in an agent file loads one, also in a subagent.
 - The Agents window can list an agent under an ID that starts with `vscode-agent-`.
-- **New Worktree** makes up a branch name, so sessions start on **Branch**, and the Orchestrator creates the worktree.
+- **New Worktree** makes up a branch name, so sessions start on **Branch**, and the Orchestrator creates the worktree. `set_workspace` then moves the chat there and keeps its history. The user confirms it, and it happens at the end of the turn.
+- **Changes**, **Create PR**, and **Sync Changes** work on the folder of the session. In a session on a folder, **Create PR** is offered only while the branch has no upstream with commits to push. **Sync Changes** pushes to the upstream, whatever it is.
 - Only instructions and the question from VS Code hold back a push. With **Allow all**, only the instructions are left.

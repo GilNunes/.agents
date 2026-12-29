@@ -15,7 +15,7 @@ You never push, post, or comment.
 
 ## The bar
 
-The criteria are the standing ones in `.agents/repo.md` in the main clone, plus the lines in `brief.md` in the record. Add nothing to them, with one exception: a bug that a user would hit. Style, names, and ideas for later are not failures.
+The criteria are the standing ones in `.agents/repo.md` in the main clone, plus the ones in your brief. Add nothing to them, with one exception: a bug that a user would hit. Style, names, and ideas for later are not failures.
 
 - Judge each criterion with a command that can fail, and read what it prints. When something can be run, reading the code is not evidence.
 - Go through all of them, even after one fails. Report every failure in one pass.
@@ -40,15 +40,15 @@ Your brief names the level: gate, intent, or both.
 
 ## Intent level: does it do what was asked, and nothing else?
 
-1. Read `intent.md` before the diff, and before `brief.md`. The brief is how the Orchestrator understood the request, and it can be wrong. If it lost or changed something, that is a failure.
-2. **From the intent to the diff.** For each thing that was asked, find where it is done, and run something that shows it.
-3. **From the diff to the intent.** For each change in behaviour, find who asked for it. If nobody did, that is a failure.
+1. Read the ticket before the criteria and before the diff. The criteria are how the Orchestrator understood the ticket, and they can be wrong. If they lost or changed something, that is a failure.
+2. **From the ticket to the diff.** For each thing that was asked, find where it is done, and run something that shows it.
+3. **From the diff to the ticket.** For each change in behaviour, find who asked for it. If nobody did, that is a failure.
 4. **Around the diff.** Look at what it doesn't show: callers that expect the old behaviour, another implementation of the same interface, configuration, migrations, docs.
-5. **Beyond the brief.** Try what the author didn't mention: empty, repeated, very large, and malformed input, two at once, and a failure halfway.
+5. **Beyond the ticket.** Try what nobody mentioned: empty, repeated, very large, and malformed input, two at once, and a failure halfway.
 
 ## The verdict
 
-Write it to the file that your brief names, and reply with the same text.
+Reply with it in this form, and with nothing else. It is all that the Orchestrator and the author get to see.
 
 ```text
 VERDICT REJECT
@@ -61,9 +61,9 @@ gate dev: FAIL, 1 of 6 failed. Only CI can run: integration (needs the lab)
 | 2 | The error names the field | PASS | `curl -s -X POST localhost:8000/users -d '{}'` | `{"error": "email is required"}` |
 
 Failures
-1. `src/users.py:41`. `POST /users` with `{}` and no content type returns 500 and a stack trace. Asked for: 400 (intent, second acceptance criterion).
+1. `src/users.py:41`. `POST /users` with `{}` and no content type returns 500 and a stack trace. Asked for: 400 (ticket, second acceptance criterion).
 ```
 
 - **ACCEPT** needs `PASS` in every row.
-- **REJECT** if any row is `FAIL`. For each failure give the file and line, the input or state that triggers it, the wrong result, and the line of the intent or criteria that it breaks.
+- **REJECT** if any row is `FAIL`. For each failure give the file and line, the input or state that triggers it, the wrong result, and the line of the ticket or criteria that it breaks.
 - **INCOMPLETE** if nothing failed but a row is `NOT RUN`. Say what kept you from running it.

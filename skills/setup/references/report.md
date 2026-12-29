@@ -42,15 +42,15 @@ Then walk through the four workflows on finished work. Only read, and start no l
 | What the product does, and in which industry | Only what a finding needs, such as "software for a device" |
 | Exact counts | Rounded ones: "about 40 components", "2,000 files" |
 
-Names of public tools, languages, and standards can stay, with their versions. They are what makes a finding useful. Use the same placeholder for the same thing everywhere, and keep the list of what they stand for in `notes.md`.
+Names of public tools, languages, and standards can stay, with their versions. They are what makes a finding useful. Use the same placeholder for the same thing everywhere, and keep the list of what they stand for with your notes.
 
-This finds words of the report that are also names in the repository:
+This finds words of the report that are also names in the repository. Put the text of the report into a temporary file first:
 
 ```bash
 words() { sed -E 's/([a-z0-9])([A-Z])/\1 \2/g' | tr -cs '[:alnum:]' '\n' | tr '[:upper:]' '[:lower:]' | awk 'length > 2' | sort -u; }
 { git remote -v; git ls-files; git for-each-ref --format='%(refname)'; git log --format='%an %ae'; cat .gitmodules <the files that define jobs, targets, packages and owners>; } | words > <scratch>/names
-words < report.md | comm -12 - <scratch>/names
-grep -nE '[A-Z][A-Z0-9]+-[0-9]+|#[0-9]+|[0-9a-f]{7,40}|://|@' report.md
+words < <that file> | comm -12 - <scratch>/names
+grep -nE '[A-Z][A-Z0-9]+-[0-9]+|#[0-9]+|[0-9a-f]{7,40}|://|@' <that file>
 ```
 
 Most hits are ordinary words or public names, such as `build` or `cmake`. Every other one is a leak.

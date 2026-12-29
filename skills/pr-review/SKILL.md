@@ -14,10 +14,10 @@ The pull request is the work, and its author is the generator. So this workflow 
 ## 1. Take the pull request in
 
 1. Read its description, commits, checks, and existing comments.
-2. Find the original ticket in the branch name, the title, or the description. `intent.md` is **the ticket**, in its author's words. The description of the pull request only says what the author believes they did. If there is no ticket, use the description, and say that the intent level is weaker for it.
+2. Find the original ticket in the branch name, the title, or the description. What counts is **the ticket**, in its author's words. The description of the pull request only says what the author believes they did. If there is no ticket, use the description, and say that the intent level is weaker for it.
 3. If an agent wrote it, find out on which model. The commit trailers often say so.
-4. Write `brief.md`, with one criterion for each thing that the ticket asks for.
-5. Create the worktree with the command for reviews in `repo.md`. It holds the pull request merged with the tip of its base, because that is what a gate tests. A conflict is the first finding.
+4. Write one criterion for each thing that the ticket asks for.
+5. Create the worktree with the command for reviews in `repo.md`, and move this chat into it. It holds the pull request merged with the tip of its base, because that is what a gate tests. A conflict is the first finding.
 
 The gate runs the author's code on this machine. If the pull request comes from a fork, ask the user first.
 
@@ -48,6 +48,6 @@ Report both levels, even when one has no findings:
 
 `must fix` is a wrong result, lost data, a security hole, a broken contract, an unmet requirement, or a failed gate. Each comment names the input that triggers the problem, the wrong result, and the line of the ticket or the gate that it breaks. Write about the code, and not about its author.
 
-## 4. Fill the outbox
+## 4. Send what the user asks for
 
-One review, with each comment on its line. Ask which numbers to post, and whether to comment, approve, or request changes. Never push to the author's branch.
+Post the numbers that they name as one review, with each comment on its line. If they didn't say whether to comment, approve, or request changes, ask. Never push to the author's branch.

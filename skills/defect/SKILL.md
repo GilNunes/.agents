@@ -13,7 +13,7 @@ A cause that only sounds right is worse than "unknown", because somebody will bu
 
 ## 1. Take the defect in
 
-Write `intent.md`: what happens, what should happen, the exact error text, the version or commit, the environment, when it started, how often it happens, and for whom.
+Establish what happens, what should happen, the exact error text, the version or commit, the environment, when it started, how often it happens, and for whom. Quote the ticket in every brief.
 
 Get the logs and decode them the way `repo.md` says. Give a long one, such as a DLT trace, to an `explore` subagent. Ask it for the first error, for what happened just before, and for the **log pattern**: the messages that show this defect, in their order, without the parts that change, such as times and counters. The last error is often only an effect.
 
@@ -25,11 +25,11 @@ Search three places:
 - The tracker, for the same messages and the same component, in open and closed tickets. Do this yourself, because a subagent can't reach the tracker.
 - The history, for a fix that was merged after the reported version. Give this to an `explore` subagent.
 
-Write what you find into `brief.md`. **A matching pattern is a lead, not a result.** It is the same issue only when its conditions and its cause hold here as well.
+Put what you find into the brief. **A matching pattern is a lead, not a result.** It is the same issue only when its conditions and its cause hold here as well.
 
 ## 3. Run the loop
 
-This is one unit of work. The Generator delivers `diagnosis.md`, and the Verifier judges the intent level. Both work in the ticket's worktree. They check out the reported version there without a branch, and put the branch back when they finish.
+Create the worktree and move this chat into it. This is one unit of work. The Generator delivers the diagnosis as its reply, and the Verifier judges the intent level. Both work in the worktree. They check out the reported version there without a branch, and put the branch back when they finish.
 
 The diagnosis starts with one result. Each result needs its own evidence, as a command or a quote that the Verifier can repeat:
 
@@ -45,12 +45,12 @@ The diagnosis starts with one result. Each result needs its own evidence, as a c
 These are the five proofs of a cause:
 
 - **It names the origin.** The cause is the first place where the system did something wrong, with file and line, and with the chain from there to the symptom. The part that reports the error is named separately from the part that causes it. Without this proof there is no cause.
-- **It reproduces.** One command fails with the reported log pattern on the reported version. The script or input is in `repro/` in the record.
+- **It reproduces.** One command fails with the reported log pattern on the reported version. Its test or script is a commit on the ticket's branch, so that the user can run it too.
 - **It flips.** Without the cause the symptom is gone. With the cause back, the symptom is back.
 - **It ruled something out.** At least one other explanation fitted the symptom. An experiment that could have confirmed it is shown with its output.
 - **It knows the extent:** the commit that introduced it, the versions that have it, and other places with the same fault.
 
-**The confidence is 20% for each proof that the Verifier confirmed.** Put the five into `brief.md` as criteria. A proof that can't be given here, such as a reproduction that needs a vehicle, is left out with its reason, and the Verifier judges that reason. It also looks for an explanation that the diagnosis didn't rule out. For `known`, the confidence is the one of the entry.
+**The confidence is 20% for each proof that the Verifier confirmed.** Put the five into the brief as criteria. A proof that can't be given here, such as a reproduction that needs a vehicle, is left out with its reason, and the Verifier judges that reason. It also looks for an explanation that the diagnosis didn't rule out. For `known`, the confidence is the one of the entry.
 
 Below the threshold, call the cause "suspected" wherever you write about it, and name what would prove it. The threshold is at the top of the known issues. If there is none, it is 80%.
 
@@ -58,8 +58,13 @@ Below the threshold, call the cause "suspected" wherever you write about it, and
 
 `fix` in the request adds a second unit in the ticket's worktree. It needs a cause that reproduces and flips. If there is none, stop after the diagnosis and say what is missing. The first criterion of the fix is that the reproduction fails on the base and passes on the commit, and stays in the repository as a test. Fix the cause where it is, and not where it shows. The Verifier judges both levels.
 
-## 5. Fill the outbox
+## 5. Reply
 
-1. **Ticket comment**, in the template for defects that `repo.md` names.
-2. **With a fix:** the push and the pull request, as in `~/.agents/skills/feature/SKILL.md`.
-3. **Known issue:** a new entry with its log pattern and its confidence, in the form that the file already has. For an entry that matched, add this ticket and any proof that it lacked. From the threshold up, write it without asking, because it stays on this machine. Below the threshold, show the entry with its confidence and what is missing, and wait until the user confirms it, such as with `add it`. Only then write it, with the note that they confirmed it.
+Give the result, the root cause in one or two sentences with file and line, the confidence with the proofs that are missing, the log pattern, and the workaround.
+
+**The known issue** stays on this machine. From the threshold up, add the entry with its log pattern and its confidence, in the form that the file already has. For an entry that matched, add this ticket and any proof that it lacked. Below the threshold, show the entry in your reply and wait until the user confirms it, such as with `add it`. Only then write it, with the note that they confirmed it.
+
+## 6. Send what the user asks for
+
+- **The comment on the ticket**, in the template for defects that `repo.md` names.
+- **The pull request of a fix**, as in `~/.agents/skills/feature/SKILL.md`.

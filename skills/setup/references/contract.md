@@ -17,8 +17,6 @@ What you create gets these names, so that the user finds the same things in ever
 | `bin/gate` | only if no command of the repository does what it has to do | Runs the `dev` or the `full` gate |
 | `bin/worktree` | only if no command of the repository does what it has to do | Creates, updates, and removes worktrees |
 
-The Orchestrator adds `tickets/<ID>/` for each ticket or pull request, and `tickets/setup/` for this run.
-
 ## repo.md
 
 ```markdown
@@ -111,7 +109,9 @@ A pass has to mean that every gate of the level ran on this commit and none of t
 
 ```text
 PASS    format           3s
-FAIL    unit            41s  <main>/.agents/tickets/projdev-123/logs/unit.log
+FAIL    unit            41s
+        tests/test_users.py:88: expected 400, got 500
+        1 failed, 213 passed
 SKIP    docs                 no matching files changed
 REMOTE  integration          needs the lab nodes, zuul.d/jobs.yaml:12
 GATE full FAIL 3f2c9ab71c0de4f5a6b7c8d9e0f1a2b3c4d5e6f7 clean remote=1
@@ -127,7 +127,7 @@ GATE full FAIL 3f2c9ab71c0de4f5a6b7c8d9e0f1a2b3c4d5e6f7 clean remote=1
 - **`REMOTE` never counts as passed.** A gate that doesn't vote in CI prints `FAIL (not voting)`, and doesn't change the last line.
 - **It only checks.** It never formats or fixes, and it changes no file that Git tracks. Build output goes where the project puts it.
 - **It uses what CI uses:** the same commands, the same versions, and the same container if there is one. If you can't find out which version that is, `--list` says so.
-- **It writes one log for each gate** to `<main>/.agents/tickets/<name of the worktree>/logs/`.
+- **It prints what a failed gate printed**, from its first error on and at most 50 lines, and only one line for a gate that passed. It writes no log files.
 
 ## The worktree commands
 
@@ -144,6 +144,7 @@ GATE full FAIL 3f2c9ab71c0de4f5a6b7c8d9e0f1a2b3c4d5e6f7 clean remote=1
 - **It prepares the checkout**, so that the `dev` gate can run there: dependencies, submodules, and generated files. A new worktree has none of the ignored files. It never copies a secret.
 - **It can remove what it created.** Git refuses to remove a worktree that has submodules. So the script looks for changes itself, in the submodules too, and then removes the worktree with `--force`.
 - **The last line that it prints** is the full path of the worktree.
+- **A new branch has no upstream** (`git worktree add --no-track`). Git would otherwise take the base on the server as its upstream. Then VS Code offers **Sync Changes** instead of **Create PR**, and that pushes the commits straight to the base.
 - **It never pushes**, and never changes the main clone's branch or files.
 
 The host decides where the commits of a pull request are: `refs/pull/<n>/head` on GitHub, `refs/merge-requests/<n>/head` on GitLab, and `refs/changes/<last two digits>/<n>/<patch set>` on Gerrit.
