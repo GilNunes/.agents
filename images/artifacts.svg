@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 838" width="920" height="838" role="img" aria-label="Artifacts with their location and purpose. ~/.agents holds the three agents and the skills. /home/mainrepo/.agents holds repo.md, known-issues.md, templates, commands, and a record of each ticket. /home/mainrepo.worktrees holds one worktree for each ticket or pull request.">
+<style>
+.bg{fill:#ffffff} .t{font:600 15px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#ffffff} .s{font:400 12px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#ffffff}
+.l{font:400 12.5px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#57606a} .e{fill:none;stroke:#6e7781;stroke-width:1.6} .a{fill:#6e7781}
+.m{font:400 13.5px ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#1f2328} .h{font:600 13.5px ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#1f2328} .p{font:400 13.5px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#424a53} .n{font:400 13px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#57606a}
+.i{font-style:italic} .card{fill:none;stroke:#d0d7de} .head{fill:#f6f8fa} 
+@media (prefers-color-scheme:dark){.bg{fill:#0d1117} .l,.n{fill:#9198a1} .e{stroke:#9198a1} .a{fill:#9198a1} .m,.h{fill:#f0f6fc} .p{fill:#d1d7e0} .card{stroke:#3d444d} .head{fill:#151b23}}
+</style>
+<rect class="bg" width="920" height="838"/>
+<text class="n" x="5" y="17">Agent behind each file:</text>
+<rect x="166" y="5" width="4" height="14" rx="2" fill="#0969da"/>
+<text class="n" x="177" y="17">Orchestrator</text>
+<rect x="274" y="5" width="4" height="14" rx="2" fill="#1a7f37"/>
+<text class="n" x="285" y="17">Generator</text>
+<rect x="366" y="5" width="4" height="14" rx="2" fill="#bc4c00"/>
+<text class="n" x="377" y="17">Verifier</text>
+<path class="head" d="M5 61V38a7 7 0 0 1 7 -7H908a7 7 0 0 1 7 7V61Z"/>
+<rect class="card" x="4.5" y="30.5" width="911" height="138" rx="7"/>
+<text class="h" x="18" y="51">~/.agents/</text>
+<text class="n" x="398" y="51">global: this repository</text>
+<rect x="20" y="70" width="4" height="15" rx="2" fill="#0969da"/>
+<text class="m" x="34" y="82">agents/orchestrator.agent.md</text>
+<text class="p" x="398" y="82">leads a ticket from intake to sending, on Claude Opus</text>
+<rect x="20" y="95" width="4" height="15" rx="2" fill="#1a7f37"/>
+<text class="m" x="34" y="107">agents/generator.agent.md</text>
+<text class="p" x="398" y="107">writes code, root causes, and replies, on Claude Opus</text>
+<rect x="20" y="120" width="4" height="15" rx="2" fill="#bc4c00"/>
+<text class="m" x="34" y="132">agents/verifier.agent.md</text>
+<text class="p" x="398" y="132">accepts or rejects the result, on GPT-6.2 Sol</text>
+<text class="m" x="34" y="157">skills/</text>
+<text class="p" x="398" y="157">workflows, setup, principles, how, why, and writing</text>
+<rect class="head" x="5" y="180" width="910" height="30" rx="6.5"/>
+<rect class="card" x="4.5" y="179.5" width="911" height="31" rx="7"/>
+<text class="h" x="18" y="200">~/.copilot/agents/</text>
+<text class="n" x="398" y="200">links to the three agents, where VS Code finds them</text>
+<path class="head" d="M5 252V229a7 7 0 0 1 7 -7H908a7 7 0 0 1 7 7V252Z"/>
+<rect class="card" x="4.5" y="221.5" width="911" height="263" rx="7"/>
+<text class="h" x="18" y="242">/home/mainrepo/.agents/</text>
+<text class="n" x="398" y="242">one repository: written by /setup, not in Git</text>
+<rect x="20" y="261" width="4" height="15" rx="2" fill="#1a7f37"/>
+<text class="m" x="34" y="273">repo.md</text>
+<text class="p" x="398" y="273">entry point: commands, templates, facts, and criteria</text>
+<rect x="20" y="286" width="4" height="15" rx="2" fill="#0969da"/>
+<text class="m" x="34" y="298">known-issues.md</text>
+<text class="p" x="398" y="298">log pattern, cause, and confidence of each known issue</text>
+<text class="n i" x="34" y="323">only if the repository has no equivalent:</text>
+<rect x="20" y="336" width="4" height="15" rx="2" fill="#1a7f37"/>
+<text class="m" x="34" y="348">templates/commit.md</text>
+<text class="p" x="398" y="348">commit message</text>
+<rect x="20" y="361" width="4" height="15" rx="2" fill="#1a7f37"/>
+<text class="m" x="34" y="373">templates/pull-request.md</text>
+<text class="p" x="398" y="373">title and description of a pull request</text>
+<rect x="20" y="386" width="4" height="15" rx="2" fill="#1a7f37"/>
+<text class="m" x="34" y="398">templates/defect-comment.md</text>
+<text class="p" x="398" y="398">Jira comment on a defect</text>
+<rect x="20" y="411" width="4" height="15" rx="2" fill="#1a7f37"/>
+<text class="m" x="34" y="423">templates/review-reply.md</text>
+<text class="p" x="398" y="423">reply to a review comment</text>
+<rect x="20" y="436" width="4" height="15" rx="2" fill="#1a7f37"/>
+<text class="m" x="34" y="448">bin/gate</text>
+<text class="p" x="398" y="448">runs the dev or the full gate</text>
+<rect x="20" y="461" width="4" height="15" rx="2" fill="#1a7f37"/>
+<text class="m" x="34" y="473">bin/worktree</text>
+<text class="p" x="398" y="473">creates the worktree of a ticket or pull request</text>
+<path class="head" d="M5 526V503a7 7 0 0 1 7 -7H908a7 7 0 0 1 7 7V526Z"/>
+<rect class="card" x="4.5" y="495.5" width="911" height="238" rx="7"/>
+<text class="h" x="18" y="516">/home/mainrepo/.agents/tickets/projdev-123/</text>
+<text class="n" x="398" y="516">one ticket or pull request</text>
+<rect x="20" y="535" width="4" height="15" rx="2" fill="#0969da"/>
+<text class="m" x="34" y="547">intent.md</text>
+<text class="p" x="398" y="547">what was asked, word for word</text>
+<rect x="20" y="560" width="4" height="15" rx="2" fill="#0969da"/>
+<text class="m" x="34" y="572">brief.md</text>
+<text class="p" x="398" y="572">criteria that the result has to meet</text>
+<rect x="20" y="585" width="4" height="15" rx="2" fill="#1a7f37"/>
+<text class="m" x="34" y="597">diagnosis.md, repro/</text>
+<text class="p" x="398" y="597">root cause of a defect, and what reproduces it</text>
+<rect x="20" y="610" width="4" height="15" rx="2" fill="#1a7f37"/>
+<text class="m" x="34" y="622">replies.md</text>
+<text class="p" x="398" y="622">decision and reply for each review comment</text>
+<rect x="20" y="635" width="4" height="15" rx="2" fill="#bc4c00"/>
+<text class="m" x="34" y="647">verdict-1.md</text>
+<text class="p" x="398" y="647">ACCEPT or REJECT, with evidence</text>
+<rect x="20" y="660" width="4" height="15" rx="2" fill="#0969da"/>
+<text class="m" x="34" y="672">outbox.md</text>
+<text class="p" x="398" y="672">everything that waits for your yes</text>
+<rect x="20" y="685" width="4" height="15" rx="2" fill="#0969da"/>
+<text class="m" x="34" y="697">state.json</text>
+<text class="p" x="398" y="697">where the ticket stands</text>
+<text class="m" x="34" y="722">logs/</text>
+<text class="p" x="398" y="722">one log per gate</text>
+<path class="head" d="M5 775V752a7 7 0 0 1 7 -7H908a7 7 0 0 1 7 7V775Z"/>
+<rect class="card" x="4.5" y="744.5" width="911" height="88" rx="7"/>
+<text class="h" x="18" y="765">/home/mainrepo.worktrees/</text>
+<text class="n" x="398" y="765">one worktree per ticket or pull request</text>
+<rect x="20" y="784" width="4" height="15" rx="2" fill="#1a7f37"/>
+<text class="m" x="34" y="796">projdev-123/</text>
+<text class="p" x="398" y="796">branch projdev-123 with the change</text>
+<rect x="20" y="809" width="4" height="15" rx="2" fill="#bc4c00"/>
+<text class="m" x="34" y="821">56/</text>
+<text class="p" x="398" y="821">pull request 56 under review</text>
+</svg>

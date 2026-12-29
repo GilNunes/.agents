@@ -2,83 +2,11 @@
 
 Global agents for the VS Code Agents window that take a ticket, a defect, or a pull request to a verified result in any repository. The pattern is [Orchestrator-subagent with a Generator-verifier loop](https://claude.com/resources/articles/multi-agent-coordination-patterns): the model that verifies comes from another vendor than the model that did the work, and nothing leaves your machine before you accept it.
 
-```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
-flowchart TB
-    subgraph setup["Once per repository"]
-        direction LR
-        s1(["`**You**
-        /setup`"]) --> s2["`**Orchestrator**
-        finds gates, templates,
-        logs, known issues`"]
-        s2 --> s3["`**Generator**
-        writes repo.md and
-        what it points to`"]
-        s3 --> s4["`**Verifier**
-        runs every
-        command in it`"]
-        s4 --> s5(["`**You**
-        correct it`"])
-    end
+![You give a ticket or a pull request. The Orchestrator writes the criteria and creates the worktree. The Generator does the work. The Verifier checks gate and intent: REJECT goes back to the Generator, three attempts at most, and ACCEPT goes on. You check the outbox, and the Orchestrator sends it. A review of a pull request skips the Generator.](images/process.svg)
 
-    repo["`**repo.md**
-    how this repository works`"]
+## Artifacts
 
-    subgraph work["Per ticket or pull request"]
-        direction TB
-        c1(["`**You**
-        /feature projdev-123`"]) --> o1
-        c2(["`**You**
-        /defect projdev-124`"]) --> o1
-        c3(["`**You**
-        /pr-comments 56`"]) --> o1
-        c4(["`**You**
-        /pr-review 56`"]) --> o1
-        o1["`**Orchestrator**
-        Claude Opus
-        reads ticket, PR, logs
-        creates the worktree
-        writes the criteria`"]
-        o1 -- "`/feature
-        /defect
-        /pr-comments`" --> g1["`**Generator**
-        Claude Opus
-        code and tests,
-        root cause, or replies`"]
-        o1 -- "/pr-review" --> v1["`**Verifier**
-        GPT-6.2 Sol
-        gate level: dev or full
-        intent level: the ticket`"]
-        g1 --> v1
-        v1 -- "`REJECT
-        3 attempts, then you`" --> g1
-        v1 -- "`ACCEPT, or the
-        findings of a review`" --> outbox
-        subgraph outbox["Outbox"]
-            direction LR
-            o2["`**Orchestrator**
-            fills in the templates`"] --> y1(["`**You**
-            send it`"]) --> o3["`**Orchestrator**
-            pushes, opens the PR,
-            comments, replies`"]
-        end
-    end
-
-    setup --> repo --> work
-
-    classDef you fill:#6e7781,stroke:#57606a,color:#ffffff
-    classDef orchestrator fill:#0969da,stroke:#0550ae,color:#ffffff
-    classDef generator fill:#1a7f37,stroke:#116329,color:#ffffff
-    classDef verifier fill:#bc4c00,stroke:#953800,color:#ffffff
-    classDef file fill:#fff8c5,stroke:#bf8700,color:#24292f
-    classDef group fill:none,stroke:#8c959f
-    class s1,s5,c1,c2,c3,c4,y1 you
-    class s2,o1,o2,o3 orchestrator
-    class s3,g1 generator
-    class s4,v1 verifier
-    class repo file
-    class setup,work,outbox group
-```
+![Location, artifact, and purpose. The three agents and the skills are in ~/.agents. What /setup writes for one repository is in /home/mainrepo/.agents: repo.md, known-issues.md, and only if the repository has no equivalent, templates and the gate and worktree commands. The record of a ticket is in tickets/ below it. The worktrees are in /home/mainrepo.worktrees.](images/artifacts.svg)
 
 ## Setup
 
@@ -106,7 +34,7 @@ Per machine:
 
 Per repository, in a session on the main clone with **Branch** and the **orchestrator** agent, like every later session:
 
-- `/setup` writes `/home/mainrepo/.agents/repo.md`. What else it creates depends on the repository, and `repo.md` points to it.
+- `/setup` finds the gates, templates, and sources of the repository, and writes `repo.md` with everything that it points to. Then you correct what is wrong.
 - `/setup dry-run` leaves the repository as it is, and ends with a report without project names for improving this baseline.
 
 ### Daily usage

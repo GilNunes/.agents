@@ -1,11 +1,23 @@
 # What the agents need from a repository
 
-`repo.md` is the only file that the shared agents know by name. They find everything else through it. So you decide what stands beside it, how it is called, and in which language it is written, from what you found here.
+`repo.md` is the only file that the shared agents know by name. They find everything else through it. So you decide what stands beside it, and in which language it is written, from what you found here.
 
 - **Use what is there.** If the repository already has a command, a page, or a template that does the job, `repo.md` points to it and you create nothing.
 - **Write a script only where nothing fits**, in the language that this repository or its CI already needs, and without a new dependency.
 - **Keep it short.** In a study of repository context files, overviews didn't help agents to succeed, and the files raised the cost by over 20%. So write only what an agent can't find in the code, and remove a line that has no content.
 - **Don't guess.** Ask the user for what you couldn't establish.
+
+What you create gets these names, so that the user finds the same things in every repository:
+
+| In `<main>/.agents/` | Create it | What it is for |
+| --- | --- | --- |
+| `repo.md` | always | The entry point |
+| `known-issues.md` | always, and it can be empty | The log pattern, cause, workaround, and confidence of each known issue |
+| `templates/commit.md`, `templates/pull-request.md`, `templates/defect-comment.md`, `templates/review-reply.md` | each one only if the repository has no file that can be filled in as it is | The texts that other people read |
+| `bin/gate` | only if no command of the repository does what it has to do | Runs the `dev` or the `full` gate |
+| `bin/worktree` | only if no command of the repository does what it has to do | Creates, updates, and removes worktrees |
+
+The Orchestrator adds `tickets/<ID>/` for each ticket or pull request, and `tickets/setup/` for this run.
 
 ## repo.md
 

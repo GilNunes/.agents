@@ -15,8 +15,8 @@ If none of them says anything about a text, use the default from this page.
 Then give the text its template:
 
 - **A file that can be filled in as it is** stays where it is. `repo.md` points to it, because a copy goes out of date.
-- **Rules become a file** beside `repo.md`, with every one of them in it: the order, the required fields, the lengths, and the wording that is prescribed. If a check exists, a text that is written from the template has to pass it.
-- **A default becomes a file** beside `repo.md` too.
+- **Rules become a file** in `templates/`, with every one of them in it: the order, the required fields, the lengths, and the wording that is prescribed. If a check exists, a text that is written from the template has to pass it.
+- **A default becomes a file** in `templates/` too.
 
 Write the comment on a defect in the markup of the tracker. An existing comment shows which one that is.
 
