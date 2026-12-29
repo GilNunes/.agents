@@ -15,6 +15,7 @@ This file is for agents that change this repository. It is installed at `~/.agen
 - **A confidence is counted from proofs, never estimated.** The proofs are in `skills/defect/SKILL.md`. Below the threshold, a known issue needs the user's yes.
 - **The Orchestrator ends every reply with its status table.**
 - **A report from `/setup dry-run` is the input for changes here.** The user pastes it. Change a shared file only for what holds for a kind of repository. What holds for one repository belongs in its own `.agents/`. Knowledge about one stack goes into its own file in `skills/setup/references/`, which `/setup` opens only when it finds that stack. Never copy a name from somebody's project into this repository.
+- **The `ux-` skills are guides for HTML, CSS, and SVG that other people wrote.** The Orchestrator names one in the brief, and the Generator reads it. The commit that added them is the source with the headers, links, and notes that this repository needs, and without scripts. Corrections come in commits of their own. Run an example before you correct it, and write into the commit what failed.
 - **Every skill has `disable-model-invocation: true`**, so that none of them starts by itself in another chat.
 - **Quote a `description` that contains a colon.** Copilot drops a file with a broken header and says nothing.
 - **No emojis**, in files, commits, and in what the agents write.
@@ -27,6 +28,15 @@ The reader is a software engineer. Leave out what they know, such as how to upda
 - The diagram is a Mermaid flowchart from left to right, with one or two words in each box: the types of input, the three agents, the user's review, and what is sent. No sentences, no labels on the arrows, and no `/setup`.
 - The colour of a box says who acts. The user is purple, the Orchestrator is blue, the Generator is green, and the Verifier is orange. These are the `charts.*` colours of VS Code on its editor background, `#1F1F1F`. Look at a change in light and in dark mode.
 - Paths are `{repo path}/<repo>` and `{repo path}/<repo>.worktrees`. A ticket is `<ticket>`, and a pull request is `<PR>`. Don't make up names for them.
+
+## Sources of the `ux-` skills
+
+| Skill | Source | Commit |
+| --- | --- | --- |
+| `ux-better-ui`, `ux-better-motion` | [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | `46f3c57` |
+| `ux-interaction-design` | [wshobson/agents](https://github.com/wshobson/agents/tree/main/plugins/ui-design/skills/interaction-design) | `6bd8827` |
+| `ux-usability-foundations` | [hueyexe/frontend-agent-skills](https://github.com/hueyexe/frontend-agent-skills/tree/main/ux-usability-foundations) | `2841c07` |
+| `ux-web-animation` | [iart-ai/web-animation-skills](https://github.com/iart-ai/web-animation-skills). Its nine skills are the guides in `references/`. | `4aeef54` |
 
 ## What the runtime does
 

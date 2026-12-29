@@ -50,11 +50,17 @@ Per repository, in a session on `{repo path}/<repo>` with **Branch** and the **o
 | Ask why it is that way | `/why <question>` | Orchestrator | Git history, PRs, tickets |
 | Check what it understood | `/in-your-own-words` | Orchestrator | This chat |
 | Write or review documentation | `/technical-writing <file>` | Orchestrator | Diátaxis, Google style, Simplified Technical English |
+| Animate an SVG, a scroll effect, or a page change | `/ux-web-animation <what>` | Generator, Verifier | Guides for SVG, CSS, GSAP, Lottie, and reduced motion |
+| Animate a menu, a dialog, or a button | `/ux-better-motion <what>` | Generator, Verifier | Exact durations, easings, and distances |
+| Polish surfaces and icons | `/ux-better-ui <what>` | Generator, Verifier | Exact radii, shadows, and icon states |
+| Build an interaction, such as loading or a gesture | `/ux-interaction-design <what>` | Generator, Verifier | Patterns in React and CSS |
+| Check how easy a screen is to use | `/ux-usability-foundations <screen>` | Orchestrator | Usability principles, checklists, anti-patterns |
 
 ## References
 
 - **Patterns:** [Multi-agent coordination patterns](https://claude.com/resources/articles/multi-agent-coordination-patterns), [Building multi-agent systems: when and how to use them](https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them)
 - **Principles, autonomy, `/how`, `/why`, `/in-your-own-words`, `/technical-writing`:** [poteto-mode](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md) from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, [MIT license](LICENSE-pstack.txt)
+- **HTML and SVG, `/ux-...`:** [better-ui and better-motion](https://github.com/jakubkrehel/skills) by Jakub Krehel, [interaction-design](https://github.com/wshobson/agents/tree/main/plugins/ui-design/skills/interaction-design) by Seth Hobson, [ux-usability-foundations](https://github.com/hueyexe/frontend-agent-skills/tree/main/ux-usability-foundations) by hueyexe, [web-animation-skills](https://github.com/iart-ai/web-animation-skills) by iart.ai, [MIT licenses](LICENSE-ux.txt)
 - **VS Code:** [Agents window](https://code.visualstudio.com/docs/agents/run/agents-window), [custom agents](https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference), [subagents](https://code.visualstudio.com/docs/agents/run/subagents), [skills](https://code.visualstudio.com/docs/agent-customization/agent-skills), [worktrees](https://code.visualstudio.com/docs/agents/run/worktrees), [approvals](https://code.visualstudio.com/docs/agents/run/approvals), [MCP servers](https://code.visualstudio.com/docs/agent-customization/mcp-servers)
 - **Gates:** Zuul's [project](https://zuul-ci.org/docs/zuul/latest/config/project.html), [job](https://zuul-ci.org/docs/zuul/latest/config/job.html), and [gating](https://zuul-ci.org/docs/zuul/latest/gating.html) documentation
 - **Verification by another model:** [Three Agents Are Not Three Verifiers](https://neurips.cc/virtual/2026/171491), [When Does a Second Model Help?](https://arxiv.org/pdf/2610.01471), [What Do Explanations and Fixes Add to LLM Code Review?](https://arxiv.org/pdf/2611.39209), [Is Agentic Code Review Helpful?](https://arxiv.org/abs/2607.03316)

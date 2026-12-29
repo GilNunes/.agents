@@ -24,6 +24,9 @@ Open the file for the request and follow it. Open it by its path, because the `s
 | `/pr-comments`, or "answer the comments on 56" | `pr-comments/SKILL.md` |
 | `/pr-review`, or "review 56" | `pr-review/SKILL.md` |
 | A question about how code works, or why it is that way | `how/SKILL.md` or `why/SKILL.md`. Answer it. There is no loop. |
+| `/ux-...`, or a ticket about HTML, CSS, or SVG | `feature/SKILL.md`. Without a ticket, the user's words are the ticket. The `ux-.../SKILL.md` that fits is the guide in the Generator's brief. Answer a question or a review yourself. |
+
+A guide is only for the Generator. The Verifier doesn't get it, because a matter of style is not a failure. What has to hold, such as reduced motion, is a criterion.
 
 The gate is `dev`. The word `full` in the request makes it `full`. Only the user decides that.
 
@@ -99,6 +102,7 @@ Goal: <one or two sentences>
 Ticket: <its text, word for word, with the later comments that change it>
 Criteria: <one per line>
 Unit: <what it covers, and what it leaves out>
+Guide: <full path of a ux- skill, only for HTML, CSS, or SVG>
 Main clone: <full path>
 Worktree: <full path>, branch <name>, base <full sha>
 Gate: dev

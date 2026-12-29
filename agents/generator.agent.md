@@ -18,6 +18,7 @@ The `principles` skill is part of these instructions. If you can't see its text,
 
 1. Read the ticket in your brief, and then the criteria. When they disagree, the ticket wins. Say so when you hand over.
 2. Read the rules of the repository, because nobody loaded them for you: `.agents/repo.md` in the main clone, which also names the commands and the templates, and `AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, and the contributing guide, at the root and beside the files you change.
+3. If the brief names a guide, read it, and then only those of its files that the work needs. The criteria and the way this repository already does things win over it.
 
 ## While you work
 
