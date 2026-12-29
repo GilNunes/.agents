@@ -64,6 +64,15 @@ Start one session for each ticket, in the main clone, with **Branch** and the **
 | Write or review docs | `/technical-writing`, and the file |
 | Use the principles in any other chat | `/principles` |
 
+Every reply ends with a table like this one, so that you can see at a glance which session needs you. The mark on the current state says whose turn it is: 🔵 Orchestrator, 🟢 Generator, 🟠 Verifier, ✋ you, ✅ finished.
+
+| projdev-123 | `/feature`, gate `dev` |
+| --- | --- |
+| State | intake → generating ⇄ verifying → ✋ **ready** → sent |
+| Now | The outbox has 2 items: a push and a pull request |
+| Last result | ACCEPT by GPT-6.2 Sol on attempt 2 of 3, gate passed |
+| Needs you | Yes. Type `send it`, or say what to change |
+
 To update, run `git -C ~/.agents pull`.
 
 ## References

@@ -90,7 +90,7 @@ The principles and the autonomy rules are unchanged from their source. One rule 
 
 ## Toward automation
 
-The parts that a script needs are there. Every workflow starts from one line. The gate and the verdict have fixed formats. `state.json` says where a ticket stands, and a run ends in `ready` or `needs-human` when it needs you.
+The parts that a script needs are there. Every workflow starts from one line. The gate and the verdict have fixed formats. `state.json` says where a ticket stands. A run has ended when its state is `sent`, or when `waiting_for` says what it needs from you.
 
 1. **Now:** you start each ticket, and you accept what is sent.
 2. **On a schedule:** an [automation](https://code.visualstudio.com/docs/agents/run/automations) in VS Code can start the orchestrator agent. Begin with work that changes nothing, such as the triage of new defects every morning, or a review of each open pull request. The result waits in the outbox.
