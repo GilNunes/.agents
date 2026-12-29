@@ -1,12 +1,8 @@
 # .agents
 
-Global agents for the VS Code Agents window that take a ticket, a defect, or a pull request to a verified result in any repository. The pattern is [Orchestrator-subagent with a Generator-verifier loop](https://claude.com/resources/articles/multi-agent-coordination-patterns): the model that verifies comes from another vendor than the model that did the work, and nothing leaves your machine before you accept it.
+Global agents for the VS Code Agents window that take a ticket, a defect, or a pull request to a verified result in any repository. The pattern is [Orchestrator-subagent with a Generator-verifier loop](https://claude.com/resources/articles/multi-agent-coordination-patterns): Claude Opus does the work, GPT-6.2 Sol has to accept it, and nothing leaves your machine before you accept it too.
 
-![You give a ticket or a pull request. The Orchestrator writes the criteria and creates the worktree. The Generator does the work. The Verifier checks gate and intent: REJECT goes back to the Generator, three attempts at most, and ACCEPT goes on. You check the outbox, and the Orchestrator sends it. A review of a pull request skips the Generator.](images/process.svg)
-
-## Artifacts
-
-![Location, artifact, and purpose. The three agents and the skills are in ~/.agents. What /setup writes for one repository is in /home/mainrepo/.agents: repo.md, known-issues.md, and only if the repository has no equivalent, templates and the gate and worktree commands. The record of a ticket is in tickets/ below it. The worktrees are in /home/mainrepo.worktrees.](images/artifacts.svg)
+![You give one of four inputs: a feature ticket, a defect ticket, the comments on your pull request, or a pull request to review. The Orchestrator writes the criteria and creates the worktree. The Generator does the work: code, root cause, or replies. The Verifier checks gate and intent: REJECT goes back to the Generator, three attempts at most, and ACCEPT goes on. You check the outbox, and the Orchestrator sends it. A review of a pull request skips the Generator.](images/process.svg)
 
 ## Setup
 
@@ -32,20 +28,21 @@ Per machine:
     "Ask me before every push, pull request, comment, reply, and ticket change."
   ```
 
-Per repository, in a session on the main clone with **Branch** and the **orchestrator** agent, like every later session:
+Per repository, in a session on `{repo path}/<repo>` with **Branch** and the **orchestrator** agent, like every later session:
 
-- `/setup` finds the gates, templates, and sources of the repository, and writes `repo.md` with everything that it points to. Then you correct what is wrong.
+- `/setup` writes `{repo path}/<repo>/.agents/`, with `repo.md` as the entry point. Then you correct what is wrong.
 - `/setup dry-run` leaves the repository as it is, and ends with a report without project names for improving this baseline.
+- Each ticket or PR gets its own worktree in `{repo path}/<repo>.worktrees/`.
 
 ### Daily usage
 
 | Activity | Type | Agent responsible | Uses |
 | --- | --- | --- | --- |
-| Develop a feature from a ticket | `/feature projdev-123` | Generator, Verifier | Jira ticket, worktree, `dev` gate, commit and PR templates |
-| Find the root cause of a defect and triage it | `/defect projdev-124` | Generator, Verifier | Jira ticket, DLT log pattern, `known-issues.md`, Git history, defect comment template |
-| Triage a defect and fix it | `/defect projdev-124 fix` | Generator, Verifier | The same, plus the reproduction as a test, `dev` gate, commit and PR templates |
-| Answer the comments on your PR | `/pr-comments 56` | Generator, Verifier | Open threads, original ticket, worktree, `dev` gate, reply template |
-| Review a PR at gate and intent level | `/pr-review 56` | One Verifier per level | Gate: PR merged into its base, `dev` gate. Intent: original ticket |
+| Develop a feature from a ticket | `/feature <ticket>` | Generator, Verifier | Jira ticket, worktree, `dev` gate, commit and PR templates |
+| Find the root cause of a defect and triage it | `/defect <ticket>` | Generator, Verifier | Jira ticket, DLT log pattern, `known-issues.md`, Git history, defect comment template |
+| Triage a defect and fix it | `/defect <ticket> fix` | Generator, Verifier | The same, plus the reproduction as a test, `dev` gate, commit and PR templates |
+| Answer the comments on your PR | `/pr-comments <PR>` | Generator, Verifier | Open threads, original ticket, worktree, `dev` gate, reply template |
+| Review a PR at gate and intent level | `/pr-review <PR>` | One Verifier per level | Gate: PR merged into its base, `dev` gate. Intent: original ticket |
 | Run every gate, not only `dev` | any of these with `full` | Verifier | All CI jobs that can run here, such as Zuul `check` and `gate` |
 | Send the result | `send it` or `send 1 and 3` | Orchestrator | Outbox, `git push`, code host, Jira |
 | Confirm a known issue with low confidence | `add it` | Orchestrator | `known-issues.md`, confidence and threshold in percent |

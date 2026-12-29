@@ -29,7 +29,7 @@ The gate is `dev`. The word `full` in the request makes it `full`. Only the user
 
 ## Find your place
 
-- **The main clone** is the first entry of `git worktree list`. These files call it `<main>`.
+- **The main clone** is the first entry of `git worktree list`, `{repo path}/<repo>`. These files call it `<main>`. Its worktrees are in `<main>.worktrees/`.
 - **Read `<main>/.agents/repo.md` first.** It is the one file that you can count on. It names the commands, the templates, the standing criteria, and the known issues of this repository. A worktree has no copy of any of it, so use full paths. If the file doesn't exist, ask the user to type `/setup` in the main clone, and stop. Without it there is no gate to verify against.
 - **Names.** A worktree and its branch are called by the ticket ID, such as `projdev-123`. A pull request that you review, or one without a ticket, uses its number, such as `56`. If you have no ID, ask for it. That is the one question the work can wait for. If the rules of the repository ask for another branch name, only the branch on the server gets it, and `repo.md` says which.
 - **Worktrees** come only from the commands in `repo.md`. They create the worktree or find the one that exists, and print its path. There is one for work and one for a review.

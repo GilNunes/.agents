@@ -7,7 +7,7 @@ This file is for agents that change this repository. It is installed at `~/.agen
 - **No scripts, in any language, and no hooks.** Nobody knows what a repository uses before `/setup` has looked at it.
 - **`repo.md` is the only file of a repository that the agents and workflows may count on**, together with the records in `.agents/tickets/`. They find everything else through it. What each thing must be able to do is in `skills/setup/references/contract.md`.
 - **The roles are Orchestrator, Generator, and Verifier**, the names in Anthropic's articles. Don't add an agent for a kind of work, such as a planner, a tester, or a reviewer.
-- **The Verifier never runs on a model from the vendor that wrote the work.** The model IDs are in `agents/*.agent.md`, in the text of `agents/orchestrator.agent.md`, in `skills/how`, in `skills/pr-review`, and as names in `images/artifacts.svg`. Change them together.
+- **The Verifier never runs on a model from the vendor that wrote the work.** The model IDs are in `agents/*.agent.md`, in the text of `agents/orchestrator.agent.md`, in `skills/how`, in `skills/pr-review`, and as names in the README. Change them together.
 - **`skills/principles/SKILL.md` stays word for word as in its source.** To narrow a rule, say so in the agent file.
 - **Nothing leaves the machine before the user accepts it.** A worktree and its branch are called by the ticket ID. A pull request that is reviewed, or that has no ticket, uses its number.
 - **What people read follows a template that they can change.** The defaults are in `skills/setup/references/templates.md`. A rule about the content of such a text belongs there and not in a workflow.
@@ -22,10 +22,10 @@ This file is for agents that change this repository. It is installed at `~/.agen
 
 The reader is a software engineer. Leave out what they know, such as how to update a clone.
 
-- Two pictures, the setup in bullets, the daily usage as a table without text around it, and the references. No other documentation and no `docs/` folder.
-- `images/process.svg` is one horizontal row with the work on a ticket. Each box has a name and a few words. `/setup` isn't in it.
-- `images/artifacts.svg` lists every artifact with its location and its purpose beside it. It repeats the table in `skills/setup/references/contract.md` and the record in `agents/orchestrator.agent.md`, so change them together.
-- In both, the user is purple, the Orchestrator is blue, the Generator is green, and the Verifier is orange. They have their own background and follow dark mode. Look at a change at 830 pixels wide, in both modes.
+- One picture, the setup in bullets, the daily usage as a table without text around it, and the references. No other documentation and no `docs/` folder.
+- `images/process.svg` is one horizontal row with the work on a ticket. The first box lists the types of input, one for each workflow. Every other box has a name and a few words. `/setup` isn't in it.
+- The user is purple, the Orchestrator is blue, the Generator is green, and the Verifier is orange. The picture has its own background and follows dark mode. Look at a change at 830 pixels wide, in both modes.
+- Paths are `{repo path}/<repo>` and `{repo path}/<repo>.worktrees`. A ticket is `<ticket>`, and a pull request is `<PR>`. Don't make up names for them.
 
 ## What the runtime does
 

@@ -1,45 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 164" width="920" height="164" role="img" aria-label="You give a ticket or a pull request. The Orchestrator writes the criteria and creates the worktree. The Generator does the work. The Verifier checks gate and intent: REJECT goes back to the Generator, three attempts at most, and ACCEPT goes on. You check the outbox, and the Orchestrator sends it. A review of a pull request skips the Generator.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 916 164" width="916" height="164" role="img" aria-label="You give one of four inputs: a feature ticket, a defect ticket, the comments on your pull request, or a pull request to review. The Orchestrator writes the criteria and creates the worktree. The Generator does the work: code, root cause, or replies. The Verifier checks gate and intent: REJECT goes back to the Generator, three attempts at most, and ACCEPT goes on. You check the outbox, and the Orchestrator sends it. A review of a pull request skips the Generator.">
 <style>
 .bg{fill:#ffffff} .t{font:600 15px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#ffffff} .s{font:400 12px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#ffffff}
 .l{font:400 12.5px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#57606a} .e{fill:none;stroke:#6e7781;stroke-width:1.6} .a{fill:#6e7781}
-.m{font:400 13.5px ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#1f2328} .h{font:600 13.5px ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#1f2328} .p{font:400 13.5px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#424a53} .n{font:400 13px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#57606a}
-.i{font-style:italic} .card{fill:none;stroke:#d0d7de} .head{fill:#f6f8fa} 
-@media (prefers-color-scheme:dark){.bg{fill:#0d1117} .l,.n{fill:#9198a1} .e{stroke:#9198a1} .a{fill:#9198a1} .m,.h{fill:#f0f6fc} .p{fill:#d1d7e0} .card{stroke:#3d444d} .head{fill:#151b23}}
+@media (prefers-color-scheme:dark){.bg{fill:#0d1117} .l{fill:#9198a1} .e{stroke:#9198a1} .a{fill:#9198a1}}
 </style>
-<rect class="bg" width="920" height="164"/>
-<rect x="2" y="46" width="128" height="64" rx="32" fill="#8250df"/>
-<text class="t" x="66" y="74" text-anchor="middle">You</text>
-<text class="s" x="66" y="93" text-anchor="middle">ticket or PR</text>
-<path class="e" d="M133 78H142"/>
-<path class="a" d="M150 78L141 73L141 83Z"/>
-<rect x="152" y="46" width="128" height="64" rx="8" fill="#0969da"/>
-<text class="t" x="216" y="74" text-anchor="middle">Orchestrator</text>
-<text class="s" x="216" y="93" text-anchor="middle">criteria, worktree</text>
-<path class="e" d="M283 78H292"/>
-<path class="a" d="M300 78L291 73L291 83Z"/>
-<rect x="302" y="46" width="128" height="64" rx="8" fill="#1a7f37"/>
-<text class="t" x="366" y="74" text-anchor="middle">Generator</text>
-<text class="s" x="366" y="93" text-anchor="middle">code, cause, replies</text>
-<path class="e" d="M433 78H442"/>
-<path class="a" d="M450 78L441 73L441 83Z"/>
-<rect x="452" y="46" width="128" height="64" rx="8" fill="#bc4c00"/>
-<text class="t" x="516" y="74" text-anchor="middle">Verifier</text>
-<text class="s" x="516" y="93" text-anchor="middle">gate and intent</text>
-<path class="e" d="M583 78H630"/>
-<path class="a" d="M638 78L629 73L629 83Z"/>
-<rect x="640" y="46" width="128" height="64" rx="32" fill="#8250df"/>
-<text class="t" x="704" y="74" text-anchor="middle">You</text>
-<text class="s" x="704" y="93" text-anchor="middle">check the outbox</text>
-<path class="e" d="M771 78H780"/>
-<path class="a" d="M788 78L779 73L779 83Z"/>
-<rect x="790" y="46" width="128" height="64" rx="8" fill="#0969da"/>
-<text class="t" x="854" y="74" text-anchor="middle">Orchestrator</text>
-<text class="s" x="854" y="93" text-anchor="middle">push, PR, Jira</text>
-<text class="l" x="610" y="69" text-anchor="middle">ACCEPT</text>
-<path class="e" d="M516 113v14a10 10 0 0 1 -10 10H376a10 10 0 0 1 -10 -10v-5"/>
-<path class="a" d="M366 113L361 122L371 122Z"/>
-<text class="l" x="441" y="155" text-anchor="middle">REJECT, 3 attempts at most</text>
-<path class="e" stroke-dasharray="4 4" d="M216 43v-13a10 10 0 0 1 10 -10H506a10 10 0 0 1 10 10v4"/>
-<path class="a" d="M516 43L511 34L521 34Z"/>
-<text class="l" x="366" y="13" text-anchor="middle">PR review</text>
+<rect class="bg" width="916" height="164"/>
+<rect x="2" y="4" width="132" height="158" rx="16" fill="#8250df"/>
+<text class="t" x="68" y="28" text-anchor="middle">You</text>
+<rect x="13" y="40" width="110" height="23" rx="11.5" fill="#000000" fill-opacity=".2"/>
+<text class="s" x="68" y="56" text-anchor="middle">feature ticket</text>
+<rect x="13" y="69" width="110" height="23" rx="11.5" fill="#000000" fill-opacity=".2"/>
+<text class="s" x="68" y="85" text-anchor="middle">defect ticket</text>
+<rect x="13" y="98" width="110" height="23" rx="11.5" fill="#000000" fill-opacity=".2"/>
+<text class="s" x="68" y="114" text-anchor="middle">PR comments</text>
+<rect x="13" y="127" width="110" height="23" rx="11.5" fill="#000000" fill-opacity=".2"/>
+<text class="s" x="68" y="143" text-anchor="middle">PR review</text>
+<path class="e" d="M137 83H150"/>
+<path class="a" d="M158 83L149 78L149 88Z"/>
+<rect x="160" y="51" width="126" height="64" rx="8" fill="#0969da"/>
+<text class="t" x="223" y="79" text-anchor="middle">Orchestrator</text>
+<text class="s" x="223" y="98" text-anchor="middle">criteria, worktree</text>
+<path class="e" d="M289 83H298"/>
+<path class="a" d="M306 83L297 78L297 88Z"/>
+<rect x="308" y="51" width="126" height="64" rx="8" fill="#1a7f37"/>
+<text class="t" x="371" y="79" text-anchor="middle">Generator</text>
+<text class="s" x="371" y="98" text-anchor="middle">code, cause, replies</text>
+<path class="e" d="M437 83H446"/>
+<path class="a" d="M454 83L445 78L445 88Z"/>
+<rect x="456" y="51" width="126" height="64" rx="8" fill="#bc4c00"/>
+<text class="t" x="519" y="79" text-anchor="middle">Verifier</text>
+<text class="s" x="519" y="98" text-anchor="middle">gate and intent</text>
+<path class="e" d="M585 83H630"/>
+<path class="a" d="M638 83L629 78L629 88Z"/>
+<rect x="640" y="51" width="126" height="64" rx="32" fill="#8250df"/>
+<text class="t" x="703" y="79" text-anchor="middle">You</text>
+<text class="s" x="703" y="98" text-anchor="middle">check the outbox</text>
+<path class="e" d="M769 83H778"/>
+<path class="a" d="M786 83L777 78L777 88Z"/>
+<rect x="788" y="51" width="126" height="64" rx="8" fill="#0969da"/>
+<text class="t" x="851" y="79" text-anchor="middle">Orchestrator</text>
+<text class="s" x="851" y="98" text-anchor="middle">push, PR, Jira</text>
+<text class="l" x="611" y="74" text-anchor="middle">ACCEPT</text>
+<path class="e" d="M519 118v14a10 10 0 0 1 -10 10H381a10 10 0 0 1 -10 -10v-5"/>
+<path class="a" d="M371 118L366 127L376 127Z"/>
+<text class="l" x="445" y="160" text-anchor="middle">REJECT, 3 attempts at most</text>
+<path class="e" stroke-dasharray="4 4" d="M223 48v-13a10 10 0 0 1 10 -10H509a10 10 0 0 1 10 10v4"/>
+<path class="a" d="M519 48L514 39L524 39Z"/>
+<text class="l" x="371" y="18" text-anchor="middle">PR review</text>
 </svg>

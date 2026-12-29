@@ -111,7 +111,7 @@ A pass has to mean that every gate of the level ran on this commit and none of t
 
 ```text
 PASS    format           3s
-FAIL    unit            41s  /home/mainrepo/.agents/tickets/projdev-123/logs/unit.log
+FAIL    unit            41s  <main>/.agents/tickets/projdev-123/logs/unit.log
 SKIP    docs                 no matching files changed
 REMOTE  integration          needs the lab nodes, zuul.d/jobs.yaml:12
 GATE full FAIL 3f2c9ab71c0de4f5a6b7c8d9e0f1a2b3c4d5e6f7 clean remote=1
