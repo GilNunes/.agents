@@ -49,4 +49,4 @@ Never run a job that publishes, deploys, or tags. In Zuul those are often in the
 
 ## 4. Check the list
 
-Count the different jobs that CI runs on a change, with one for each template that you can't see into. Add the local tools that the contributing guide names. `gate --list` has exactly that many rows.
+Count the different jobs that CI runs on a change, with one for each template that you can't see into. Add the local tools that the contributing guide names. The list of gates in `repo.md` has exactly that many rows.

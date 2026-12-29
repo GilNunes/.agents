@@ -17,7 +17,7 @@ The pull request is the work, and its author is the generator. So this workflow 
 2. Find the original ticket in the branch name, the title, or the description. `intent.md` is **the ticket**, in its author's words. The description of the pull request only says what the author believes they did. If there is no ticket, use the description, and say that the intent level is weaker for it.
 3. If an agent wrote it, find out on which model. The commit trailers often say so.
 4. Write `brief.md`, with one criterion for each thing that the ticket asks for.
-5. Create the worktree with `<main>/.agents/bin/worktree --review <number>`. It holds the pull request merged with the tip of its base, because that is what a gate tests. A conflict is the first finding.
+5. Create the worktree with the command for reviews in `repo.md`. It holds the pull request merged with the tip of its base, because that is what a gate tests. A conflict is the first finding.
 
 The gate runs the author's code on this machine. If the pull request comes from a fork, ask the user first.
 

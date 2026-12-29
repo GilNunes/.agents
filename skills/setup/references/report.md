@@ -20,9 +20,10 @@ For each area, ask what the shared files assume, and whether it is true here. Gi
 | Tests | Which levels are there? How do you run a single test? What needs hardware, a simulator, a licence, or a network? What is flaky or switched off? Does a run without tests fail? |
 | Documentation, such as Sphinx | Is it in one folder, beside the code, or in comments? What builds it, and are warnings errors? What do its extensions need? Does it hold requirements or links that a change has to keep up to date? What notices that a code change made a page wrong? |
 | Contribution | How does a review work: pull requests, merge requests, or changes whose one commit is amended? Which rules are there for branch names, commits, sign-off, release notes, owners, and size? Can a change span repositories? Are there release branches? Where do the contributing guide, the template, and CI contradict each other, or the shared files? |
+| Templates | Where does it specify the commit message, the pull request, the comment on a defect, and the reply to a review comment: a check, a page, only habit, or nowhere? Which rule has no place in a template? |
 | Gates | How many jobs did you find, and how many could you resolve? Which can't run here, and why? How long do `dev` and `full` take? Is `dev` what people here really run before a review? |
 | Worktrees | What doesn't work in a worktree, or in two at once: tools, caches, ports, paths, disk space? What is missing in a fresh one? |
-| Sources | Which of the tracker, the pull requests, the CI results, and the logs could you read, and with what? Where are the known issues? What does a defect report contain that no tool here can open? |
+| Sources | Which of the tracker, the pull requests, the CI results, and the logs could you read, and with what? Where are the known issues? What does a defect report contain that no tool here can open? What would a log pattern need in order to find the same defect again? |
 | Other agent files | Which ones exist, and where do they contradict the shared files? |
 | Runtime | Which model, tool, or subagent was refused or missing? What did the user have to approve, and how often? How long did the run take? |
 | Shared files | Which instruction was missing, wrong, unclear, contradictory, or impossible? |
@@ -74,9 +75,10 @@ Findings come first by weight, and then by area. One finding is one problem. Wri
 | Step | Result | Reason |
 | --- | --- | --- |
 | Look | <n jobs found, m resolved> | |
-| `gate dev` | <PASS, FAIL or not possible, and the time> | |
-| `gate full` | <how many ran, and how many only CI can run, by reason> | |
-| `worktree` | <PASS, FAIL or not possible, and the time to prepare one> | |
+| Gate `dev` | <PASS, FAIL or not possible, and the time> | |
+| Gate `full` | <how many ran, and how many only CI can run, by reason> | |
+| Worktree | <PASS, FAIL or not possible, and the time to prepare one> | |
+| Templates | <how many of the four this repository specifies, and where> | |
 | Each `dev` gate can fail | <n of m> | |
 | Workflows on paper | <which of the four would have worked> | |
 

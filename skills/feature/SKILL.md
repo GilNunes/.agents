@@ -33,5 +33,5 @@ Create the worktree. The Generator delivers commits. The Verifier judges both le
 ## 4. Fill the outbox
 
 1. **Push** the branch.
-2. **Pull request**, as a draft, in the repository's own template. The text says why the change exists, what is different for its users, how it was verified, which gates only CI can run, and what the reviewer should look at.
+2. **Pull request**, as a draft, in the template that `repo.md` names. Say which gates only CI can run.
 3. **Ticket comment**, if this team writes them: what was done, with a link to the pull request, in under 100 words.

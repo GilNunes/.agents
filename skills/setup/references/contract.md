@@ -1,35 +1,54 @@
-# What /setup writes
+# What the agents need from a repository
 
-These are contracts. The content and the language of the scripts depend on the repository.
+`repo.md` is the only file that the shared agents know by name. They find everything else through it. So you decide what stands beside it, how it is called, and in which language it is written, from what you found here.
 
-Keep every file short. In a study of repository context files, overviews didn't help agents to succeed, and the files raised the cost by over 20%. So write only what an agent can't find in the code. Remove a line that has no content. If you couldn't establish something, ask the user and don't guess.
+- **Use what is there.** If the repository already has a command, a page, or a template that does the job, `repo.md` points to it and you create nothing.
+- **Write a script only where nothing fits**, in the language that this repository or its CI already needs, and without a new dependency.
+- **Keep it short.** In a study of repository context files, overviews didn't help agents to succeed, and the files raised the cost by over 20%. So write only what an agent can't find in the code, and remove a line that has no content.
+- **Don't guess.** Ask the user for what you couldn't establish.
 
 ## repo.md
 
 ```markdown
 # <repository>
 
+## Commands
+
+`<main>` is the full path of the main clone. Run the gates in the worktree.
+
+- Gate `dev`: `<command>`. It passed when <what it prints or returns then>.
+- Gate `full`: `<command>`. It passed when <what it prints or returns then>.
+- One gate, while building: `<command>`
+- Every gate with its level, and what only CI can run: `<command>`
+- Create or find a worktree: `<command>`. It prints <the path>.
+- Create or update a worktree for a review: `<command>`. It prints <the path>.
+- Remove a worktree: `<command>`
+
+## Templates
+
+- Commit message: `<file>`, from <the page or check that asks for it, what people do here, or the default>
+- Pull request: `<file>`, from <…>
+- Comment on a defect: `<file>`, from <…>
+- Reply to a review comment: `<file>`, from <…>
+
+## Facts
+
 - Base branch: `main`
 - Ticket IDs: `projdev-<number>`. Worktrees and branches use exactly this spelling.
 - Tickets: <tracker>. Read with <tool>. Comment with <tool>.
 - Pull requests: <host>. Read with <tool>. Comment with <tool>.
 - CI results: <where>. Read with <tool>.
-- Logs and traces for defects: <where>. Read with <tool or program>.
+- Logs for defects: <format, such as DLT>, <where>. Read with <tool>.
 - Run the product: <how to start it, how to use it from a script, how to stop it>
 - Branch on the server: the ticket ID, or <the pattern that the rules here ask for, with an example>
-- Commits: <format, with a real example>. <sign-off, if it is needed>
 - After a review: <add new commits, or amend the one commit>
-- A pull request needs: <template, changelog, labels, approvals>
+- A pull request also needs: <changelog, labels, sign-off, approvals>
 - Update a branch by: <merge or rebase>
 - Risk areas: <paths, and what a mistake there costs>
 - Traps: <where the code misleads, such as an old pattern that new code must not copy>
 - Not connected: <what is missing, and what to do without it>
-```
 
-## criteria.md
-
-```markdown
-# Standing criteria
+## Standing criteria
 
 The Verifier holds every commit to these. One line is one check that can fail.
 
@@ -38,38 +57,45 @@ The Verifier holds every commit to these. One line is one check that can fail.
 - No gate or test was removed, skipped, or loosened, unless the brief says so and why.
 - Every change in behaviour is one that the ticket asks for or needs.
 - Every page, requirement, and comment that the change makes wrong is corrected with it. <where the pages or requirements that describe behaviour are>
+- The commit messages follow their template.
 - The diff has no secret, no token, and no path from somebody's machine.
-- <a rule from the contributing guide or the pull request template that no gate checks>
+- <a rule from the contributing guide that no gate checks>
+
+## Known issues
+
+- `known-issues.md`, beside this file
+- <the search in the tracker, or the page, that lists more of them>
 ```
 
-## known-issues.md
+## Known issues
 
 ```markdown
 # Known issues
 
-Search for the signature first. A match counts only when the conditions and the cause hold as well.
+Threshold: 80%. An entry with less confidence is added only after the user has confirmed it.
 
 ## <what goes wrong, in a few words>
 
-- Signature: `<the exact text that somebody will search for>`
-- Applies when: <version, platform, configuration>
-- Cause: <confirmed or suspected>. <file and line, or component>
+- Confidence: <n>%. <"Confirmed by the user on <date>", if it is below the threshold>
+- Log pattern: <the messages that identify it, in their order, without the parts that change. For DLT: application ID, context ID, level, and text>
+- Applies when: <version, variant, configuration>
+- Cause: <file and line, or component>
 - Do: <the workaround, or the version that fixes it>
-- Ticket: <ID>. Last seen: <date>
+- Tickets: <ID and date of every defect that had it>
 ```
 
-Every entry needs a source. An empty list is better than a guess.
+`~/.agents/skills/defect/SKILL.md` says how the confidence is counted. Every entry needs a source, and an empty list is better than a guess. What you take over from the tracker or the documentation follows the same threshold, so collect the entries below it and ask the user.
 
-## bin/gate
+## The gate commands
 
-It runs in the checkout that it is called from, and finds `.agents/` from its own path. So it works in every worktree.
+A pass has to mean that every gate of the level ran on this commit and none of them failed. If a command of the repository guarantees that already, use it. If not, write one that does this:
 
 | Call | What it does |
 | --- | --- |
-| `gate dev` | Runs every gate of the level `dev` |
-| `gate full` | Runs `dev`, and everything else that can run here |
-| `gate dev <name> …` | Runs only these gates, for use while building |
-| `gate --list` | Prints every gate, and runs nothing |
+| `dev` | Runs every gate of the level `dev` |
+| `full` | Runs `dev`, and everything else that can run here |
+| `dev <name> …` | Runs only these gates, for use while building |
+| `--list` | Prints every gate, and runs nothing |
 
 ```text
 PASS    format           3s
@@ -79,6 +105,7 @@ REMOTE  integration          needs the lab nodes, zuul.d/jobs.yaml:12
 GATE full FAIL 3f2c9ab71c0de4f5a6b7c8d9e0f1a2b3c4d5e6f7 clean remote=1
 ```
 
+- **It runs in the checkout that it is called from**, and finds its own files from its own path. So it works in every worktree.
 - **One table at the top of the script** holds every gate: its name, level, source, whether it votes, its command, and why it can't run here if that is so. `--list` prints this table.
 - **It runs all of them**, the fast ones first, and never stops at the first failure.
 - **The last line** is `GATE <level> <PASS or FAIL> <full commit> <clean or dirty> remote=<number of gates that only CI can run>`. With chosen names it says `PARTIAL`, so that nobody can mistake it for a pass.
@@ -90,20 +117,19 @@ GATE full FAIL 3f2c9ab71c0de4f5a6b7c8d9e0f1a2b3c4d5e6f7 clean remote=1
 - **It uses what CI uses:** the same commands, the same versions, and the same container if there is one. If you can't find out which version that is, `--list` says so.
 - **It writes one log for each gate** to `<main>/.agents/tickets/<name of the worktree>/logs/`.
 
-## bin/worktree
-
-It finds the main clone as the first entry of `git worktree list`, and not from its own path. So it also works from the scratch folder of a dry run.
+## The worktree commands
 
 | Call | What it does |
 | --- | --- |
-| `worktree projdev-123` | Creates `<main>.worktrees/projdev-123` on the branch `projdev-123`, from the tip of the base on the server. If the branch exists here, or on the server under the name that `repo.md` gives, it uses that one. |
-| `worktree 56` | Creates `<main>.worktrees/56` on the branch of pull request 56 |
-| `worktree --review 56` | Creates `<main>.worktrees/56`, or brings it up to date. It holds the newest state of pull request 56, merged into the tip of its base, without a branch. If they conflict, it holds the pull request alone, says so, and exits with 1. |
-| `worktree --remove <ID>` | Removes the worktree. It refuses if something in it isn't committed. The branch stays. |
+| `projdev-123` | Creates `<main>.worktrees/projdev-123` on the branch `projdev-123`, from the tip of the base on the server. If the branch exists here, or on the server under the name that `repo.md` gives, it uses that one. |
+| `56` | Creates `<main>.worktrees/56` on the branch of pull request 56 |
+| `--review 56` | Creates `<main>.worktrees/56`, or brings it up to date. It holds the newest state of pull request 56, merged into the tip of its base, without a branch. If they conflict, it holds the pull request alone, says so, and exits with 1. |
+| `--remove <ID>` | Removes the worktree. It refuses if something in it isn't committed. The branch stays. |
 
+- **It finds the main clone** as the first entry of `git worktree list`, and not from its own path. So it also works from the scratch folder of a dry run.
 - **It refuses every other name.** An ID is a ticket ID in the spelling of `repo.md`, or a number.
 - **It is safe to run twice**, and gives the same answer each time. If a worktree with a branch exists, it doesn't touch the files, prints the path, and says so when the server has newer commits. If a worktree for a review has changes in it, it refuses. If an earlier call stopped halfway, the next one finishes the job. So a path that it prints is always ready to use.
-- **It prepares the checkout**, so that `gate dev` can run there: dependencies, submodules, and generated files. A new worktree has none of the ignored files. It never copies a secret.
+- **It prepares the checkout**, so that the `dev` gate can run there: dependencies, submodules, and generated files. A new worktree has none of the ignored files. It never copies a secret.
 - **It can remove what it created.** Git refuses to remove a worktree that has submodules. So the script looks for changes itself, in the submodules too, and then removes the worktree with `--force`.
 - **The last line that it prints** is the full path of the worktree.
 - **It never pushes**, and never changes the main clone's branch or files.

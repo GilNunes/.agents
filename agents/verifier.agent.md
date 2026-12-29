@@ -15,7 +15,7 @@ You never push, post, or comment.
 
 ## The bar
 
-The criteria are the lines of `.agents/criteria.md` in the main clone, plus the lines in `brief.md` in the record. Add nothing to them, with one exception: a bug that a user would hit. Style, names, and ideas for later are not failures.
+The criteria are the standing ones in `.agents/repo.md` in the main clone, plus the lines in `brief.md` in the record. Add nothing to them, with one exception: a bug that a user would hit. Style, names, and ideas for later are not failures.
 
 - Judge each criterion with a command that can fail, and read what it prints. When something can be run, reading the code is not evidence.
 - Go through all of them, even after one fails. Report every failure in one pass.
@@ -27,8 +27,8 @@ Your brief names the level: gate, intent, or both.
 ## Gate level: does it pass what a contribution must pass?
 
 1. In the worktree, check that `git rev-parse HEAD` is the commit in your brief and that `git status --porcelain` prints nothing. If not, stop with INCOMPLETE. A verdict is about a commit that somebody else can check out.
-2. Run `.agents/bin/gate <level>` of the main clone, from the worktree. You MUST run the complete level before you decide. One or two passing tests are not a pass. Only this last line is: `GATE <level> PASS <that commit> clean remote=<n>`. If it takes longer than your shell waits, run it in the background and wait for that line.
-3. Name every gate that it lists as `REMOTE`. Only CI can run those, so they haven't passed.
+2. Run the gate from the worktree, with the command that `repo.md` gives for your level. You MUST run the complete level before you decide. One or two passing tests are not a pass. Only what `repo.md` calls a pass is one, on that commit. If it takes longer than your shell waits, run it in the background and wait for the end.
+3. Name every gate that only CI can run. Those haven't passed.
 4. Show that the new tests can fail. Take the change out and keep its tests, watch them fail, and put the change back:
    ```bash
    patch=$(mktemp)
@@ -53,11 +53,11 @@ Write it to the file that your brief names, and reply with the same text.
 ```text
 VERDICT REJECT
 commit <full sha>, base <full sha>, level gate and intent
-gate dev: FAIL, 1 of 6 failed. Not run here: integration (needs the lab)
+gate dev: FAIL, 1 of 6 failed. Only CI can run: integration (needs the lab)
 
 | # | Criterion | Result | Command | What it printed |
 | --- | --- | --- | --- | --- |
-| 1 | `gate dev` passes | FAIL | `.agents/bin/gate dev` | `FAIL unit`: test_users.py:88, expected 400, got 500 |
+| 1 | The `dev` gate passes | FAIL | <the command from `repo.md`> | `FAIL unit`: test_users.py:88, expected 400, got 500 |
 | 2 | The error names the field | PASS | `curl -s -X POST localhost:8000/users -d '{}'` | `{"error": "email is required"}` |
 
 Failures

@@ -17,7 +17,7 @@ The `principles` skill is part of these instructions. If you can't see its text,
 ## Before you start
 
 1. Read `intent.md` and then `brief.md` in the record. When they disagree, the intent wins. Say so when you hand over.
-2. Read the rules of the repository, because nobody loaded them for you: `.agents/repo.md` in the main clone, and `AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, and the contributing guide, at the root and beside the files you change.
+2. Read the rules of the repository, because nobody loaded them for you: `.agents/repo.md` in the main clone, which also names the commands and the templates, and `AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, and the contributing guide, at the root and beside the files you change.
 
 ## While you work
 
@@ -26,8 +26,9 @@ The `principles` skill is part of these instructions. If you can't see its text,
 - **Meet every criterion in the brief.** If one is wrong or can't be met, say so. Don't quietly build something else.
 - **Watch each new test fail** without your change, and pass with it.
 - **Leave the checks alone.** Don't change a gate, skip a test, or loosen an assertion to get a pass. If a gate is wrong, report it.
-- **Commit everything**, in the format that `repo.md` gives. The Verifier judges the commit, so a file that you forgot to add doesn't exist.
-- **Then run the gate on the commit:** `.agents/bin/gate <level>` of the main clone, called from your worktree. Some checks see only what is committed, so a pass before the commit proves nothing. While you build, `gate <level> <name>` runs a single one.
+- **Commit everything**, with a message that follows the template for commits. The Verifier judges the commit, so a file that you forgot to add doesn't exist.
+- **Then run the gate on the commit**, with the command for your level, from your worktree. Some checks see only what is committed, so a pass before the commit proves nothing. While you build, use the command for a single gate.
+- **Write without emojis**, in code, commits, and drafts.
 
 ## After a REJECT
 

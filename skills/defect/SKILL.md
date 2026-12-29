@@ -1,6 +1,6 @@
 ---
 name: defect
-description: Find the root cause of a defect and triage it against the known issues. Starts from a ticket, a log, or a failed job, and proves the cause on two models. Fixes it only when asked. Use for /defect.
+description: Find the root cause of a defect and triage it against the known issues. Starts from a ticket and its logs, and has another model repeat every proof. Fixes it only when asked. Use for /defect.
 argument-hint: "<ticket ID, log file or job link> [fix] [full]"
 disable-model-invocation: true
 ---
@@ -9,21 +9,23 @@ disable-model-invocation: true
 
 The Orchestrator runs this workflow. If you aren't the Orchestrator, read `~/.agents/agents/orchestrator.agent.md` first and work as it says.
 
-A cause that only sounds right is worse than "unknown", because somebody will build a fix on it.
+A cause that only sounds right is worse than "unknown", because somebody will build a fix on it. So every cause has a confidence, and it counts proofs, not feelings.
 
 ## 1. Take the defect in
 
-Write `intent.md`: what happens, what should happen, the exact error text, the version or commit, the environment, when it started, how often it happens, and for whom. Get logs and traces the way `repo.md` says. Give a long log to an `explore` subagent, and ask for the first error and what happened just before it. The last error is often only an effect.
+Write `intent.md`: what happens, what should happen, the exact error text, the version or commit, the environment, when it started, how often it happens, and for whom.
+
+Get the logs and decode them the way `repo.md` says. Give a long one, such as a DLT trace, to an `explore` subagent. Ask it for the first error, for what happened just before, and for the **log pattern**: the messages that show this defect, in their order, without the parts that change, such as times and counters. The last error is often only an effect.
 
 ## 2. Look for known issues
 
 Search three places:
 
-- `<main>/.agents/known-issues.md`
-- The tracker, for the same error text and the same component, in open and closed tickets. Do this yourself, because a subagent can't reach the tracker.
+- The known issues that `repo.md` names. Compare the log with the pattern of each entry.
+- The tracker, for the same messages and the same component, in open and closed tickets. Do this yourself, because a subagent can't reach the tracker.
 - The history, for a fix that was merged after the reported version. Give this to an `explore` subagent.
 
-Write what you find into `brief.md`. **A matching signature is a lead, not a result.** It is the same issue only when its conditions and its cause hold here as well.
+Write what you find into `brief.md`. **A matching pattern is a lead, not a result.** It is the same issue only when its conditions and its cause hold here as well.
 
 ## 3. Run the loop
 
@@ -33,30 +35,31 @@ The diagnosis starts with one result. Each result needs its own evidence, as a c
 
 | Result | What the diagnosis has to show |
 | --- | --- |
-| `known` | The signature, the conditions, and the cause of an entry all hold here. It gives the workaround. |
+| `known` | The log pattern, the conditions, and the cause of an entry all hold here. It gives the workaround. |
 | `duplicate` | Another ticket has the same cause. It says what this report adds. |
 | `fixed` | The commit that removes the cause, the first version that has it, and the reproduction on both sides of it |
 | `not a defect` | The place in the specification that asks for this behaviour |
-| `needs info` | What was tried, and the one log, version, or answer that would decide it |
-| `new` | A proven cause, as below |
+| `new` | A cause with its proofs, as below |
+| `needs info` | What was tried, and the one log, version, or answer that would lead to a cause |
 
-A cause is proven when all of this holds. Put it into `brief.md` as criteria for `new`, and for every defect that gets a fix:
+These are the five proofs of a cause:
 
-- **It reproduces.** One command fails with the reported error on the reported version. The script or input is in `repro/` in the record.
-- **It names the origin.** The cause is the first place where the system did something wrong, with file and line, and with the chain from there to the symptom. The part that reports the error is named separately from the part that causes it.
-- **It ruled something out.** At least one other explanation fitted the symptom. An experiment that could have confirmed it is shown with its output.
+- **It names the origin.** The cause is the first place where the system did something wrong, with file and line, and with the chain from there to the symptom. The part that reports the error is named separately from the part that causes it. Without this proof there is no cause.
+- **It reproduces.** One command fails with the reported log pattern on the reported version. The script or input is in `repro/` in the record.
 - **It flips.** Without the cause the symptom is gone. With the cause back, the symptom is back.
+- **It ruled something out.** At least one other explanation fitted the symptom. An experiment that could have confirmed it is shown with its output.
 - **It knows the extent:** the commit that introduced it, the versions that have it, and other places with the same fault.
 
-The Verifier runs the reproduction and the flip itself, and looks for an explanation that the diagnosis didn't rule out. If the cause can't be proven, the result is `needs info`. That is a valid result, and a guess is not.
+**The confidence is 20% for each proof that the Verifier confirmed.** Put the five into `brief.md` as criteria. A proof that can't be given here, such as a reproduction that needs a vehicle, is left out with its reason, and the Verifier judges that reason. It also looks for an explanation that the diagnosis didn't rule out. For `known`, the confidence is the one of the entry.
+
+Below the threshold, call the cause "suspected" wherever you write about it, and name what would prove it. The threshold is at the top of the known issues. If there is none, it is 80%.
 
 ## 4. Fix it, if asked
 
-`fix` in the request adds a second unit in the ticket's worktree. Its first criterion is that the reproduction fails on the base and passes on the commit, and stays in the repository as a test. Fix the cause where it is, and not where it shows. The Verifier judges both levels.
+`fix` in the request adds a second unit in the ticket's worktree. It needs a cause that reproduces and flips. If there is none, stop after the diagnosis and say what is missing. The first criterion of the fix is that the reproduction fails on the base and passes on the commit, and stays in the repository as a test. Fix the cause where it is, and not where it shows. The Verifier judges both levels.
 
 ## 5. Fill the outbox
 
-1. **Ticket comment**, in under 150 words: the result, the cause, the affected versions, the workaround, a proposed severity with its reason, and the next step.
+1. **Ticket comment**, in the template for defects that `repo.md` names.
 2. **With a fix:** the push and the pull request, as in `~/.agents/skills/feature/SKILL.md`.
-
-A new entry for `known-issues.md` stays on this machine, so write it without asking.
+3. **Known issue:** a new entry with its log pattern and its confidence, in the form that the file already has. For an entry that matched, add this ticket and any proof that it lacked. From the threshold up, write it without asking, because it stays on this machine. Below the threshold, show the entry with its confidence and what is missing, and wait until the user confirms it, such as with `add it`. Only then write it, with the note that they confirmed it.

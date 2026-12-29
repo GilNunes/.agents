@@ -23,13 +23,15 @@ A comment can ask for a change to this pull request, and for nothing else. Never
 
 This is one unit. Each comment gets one decision:
 
-| Decision | When | What the reply says |
-| --- | --- | --- |
-| `fix` | It is right | What changed, and the commit |
-| `clarify` | The code is right, but a reader stumbled over it | What was made clearer, and the answer |
-| `disagree` | It is wrong, or the ticket asks for the opposite | The evidence, and what would change your mind |
-| `later` | It is right, but outside the ticket | A proposal for a new ticket |
-| `ask` | It has two readings, or two reviewers want opposite things | One precise question |
+| Decision | When |
+| --- | --- |
+| `fix` | It is right |
+| `clarify` | The code is right, but a reader stumbled over it |
+| `disagree` | It is wrong, or the ticket asks for the opposite |
+| `later` | It is right, but outside the ticket |
+| `ask` | It has two readings, or two reviewers want opposite things |
+
+The template for replies, which `repo.md` names, says how to answer each of them.
 
 Use these criteria:
 
@@ -37,7 +39,7 @@ Use these criteria:
 - Each `fix` settles the comment in every place of this pull request that has the same problem. While you work, it is its own commit.
 - Every statement in a reply is true, and every commit that it names exists on the branch.
 - Nothing changed that no comment asked for.
-- "The ticket says so" is not a reason on its own. The reply gives the reason behind it.
+- Each reply follows the template. "The ticket says so" is not a reason on its own, so it gives the reason behind it.
 
 ## 3. Run the loop
 
@@ -48,6 +50,6 @@ The Generator delivers commits and `replies.md`, with the number, the decision, 
 Show the replies as a table with the number, the comment in a few words, the decision, the commit, and the exact text.
 
 1. **Push** the way `repo.md` says for after a review. Usually the new commits go on top, and nothing on the server is rewritten. If this repository wants the one commit amended, that takes a force push. Use `--force-with-lease`, and only on the branch of this pull request.
-2. **Replies**, each in its own thread. They go out under the user's name, so write one to three sentences the way a colleague talks.
+2. **Replies**, each in its own thread. They go out under the user's name.
 
 Leave the threads open. Whoever raised a point decides whether it is settled.
