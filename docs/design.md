@@ -74,6 +74,21 @@ Tested on 29 December 2026 on the Copilot runtime 1.0.129 with scripted models, 
 - The Agents window can pass agents on under an ID that starts with `vscode-agent-`. The plain name then fails with an error.
 - **New Worktree** in VS Code makes up the name of the branch. So sessions start on **Branch**, and the Orchestrator creates the worktree. VS Code uses the folder `<repository>.worktrees` itself, and so does this setup.
 
+## How the baseline improves
+
+There are three layers. This repository is generic and holds the pattern, the principles, and the contracts. `/setup` turns the contracts into files for one repository, in its main clone. The work happens in worktrees, which use those files.
+
+What a real repository teaches has to come back to the first layer, and names from a company must not come with it. So `/setup dry-run` goes through all steps in a scratch folder and ends with a report. Each finding names the shared file, what it assumes, what is true there, and the change that would help. The Verifier searches the report for names from the repository, and reads it as an outsider.
+
+A finding changes this repository only if it holds for a kind of repository, such as C++ with CMake or reviews with one commit. What holds for one repository belongs in its own `.agents/`.
+
+The first report came from a sample with C++, CMake presets, a submodule, Sphinx, and Zuul. It changed these things:
+
+- A format check that looks only at commits passed a broken file. So the Generator commits first and runs the gate after that.
+- The code changed its behaviour, and the requirement in the documentation stayed as it was. Both gates passed. So the standing criteria now cover it.
+- Git refused to remove a worktree with a submodule, and a worktree whose preparation had failed looked ready.
+- The contributing guide asked for another branch name, and for one commit that is amended. `repo.md` now says both, and the ticket ID stays the name on your machine.
+
 ## Rules and locks
 
 There are no hooks. So some rules are only instructions, and it is worth knowing which.
@@ -84,6 +99,7 @@ There are no hooks. So some rules are only instructions, and it is worth knowing
 | The Verifier runs on another vendor's model. | An instruction to name the model. Then a lock: that model is used, or the call fails. |
 | Nothing leaves the machine before you accept it. | An instruction, and the question from VS Code. With **Allow all**, only the instruction is left. |
 | The complete gate runs. | An instruction, and a last line that nobody can mistake for a pass. |
+| The report of a dry run has no names from the project. | An instruction, a search that the Verifier runs, and you, because you read it before you share it. |
 | Nothing merges that didn't pass. | Only your server can guarantee that, with branch protection or with Zuul's own gate. |
 
 The principles and the autonomy rules are unchanged from their source. One rule narrows them, and it stands in the agent files: external actions wait for you.

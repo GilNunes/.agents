@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" role="img" aria-labelledby="title desc">
   <title id="title">What /setup does, once for each repository</title>
-  <desc id="desc">1. You type /setup in the main clone. 2. The Orchestrator reads the repository and finds every gate. 3. The Generator writes its facts and its two scripts. 4. The Verifier proves them in a fresh worktree. Each gate has to pass on the untouched code, and fail on broken code. REJECT goes back to the Generator. 5. After ACCEPT the Orchestrator shows the dev gate, the full gate, and what only CI can run. 6. You correct them. The result is /home/mainrepo/.agents with the gates, criteria, known issues and tickets, and /home/mainrepo.worktrees with one worktree for each ticket or pull request.</desc>
+  <desc id="desc">1. You type /setup in the main clone. 2. The Orchestrator reads the repository and finds every gate. 3. The Generator writes its facts and its two scripts. 4. The Verifier proves them in a fresh worktree. Each gate has to pass on the untouched code, and fail on broken code. REJECT goes back to the Generator. 5. After ACCEPT the Orchestrator shows the dev gate, the full gate, and what only CI can run. 6. You correct them. The result is /home/mainrepo/.agents with the gates, criteria, known issues and tickets, and /home/mainrepo.worktrees with one worktree for each ticket or pull request. With dry-run, you get a report instead, and the repository stays as it is.</desc>
   <!-- One colour for each agent, the same in every picture. Dark mode follows the reader's system. -->
   <style>
     :root { --page: #fff; --ink: #1f2328; --soft: #59636e; --line: #424a53; --box: #fff;
@@ -78,6 +78,7 @@
   <text class="do mid" x="548.5" y="344">Correct them</text>
   <text class="mid" x="548.5" y="367">Is dev what you have</text>
   <text class="mid" x="548.5" y="387">to pass here?</text>
+  <text class="soft" x="24" y="256">With <tspan class="code">dry-run</tspan>, you get a report</text><text class="soft" x="24" y="276">instead, and the repository stays as it is.</text>
   <!-- the result -->
   <rect class="out" x="24" y="290" width="398" height="116" rx="9"/>
   <text class="code label" x="40" y="319">/home/mainrepo/.agents/</text><text class="soft" x="40" y="340">gates, criteria, known issues, tickets</text>

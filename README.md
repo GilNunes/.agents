@@ -16,7 +16,9 @@ A pull request review skips step 3, because the author of the pull request did t
 
 ## Setup
 
-![1. You type /setup in the main clone. 2. The Orchestrator finds every gate. 3. The Generator writes the facts and scripts of this repository. 4. The Verifier proves them. 5. The Orchestrator shows the gates. 6. You correct them. The result is /home/mainrepo/.agents and /home/mainrepo.worktrees.](docs/images/setup.svg)
+This repository is generic. `/setup` adds what is specific to one of yours, in its main clone, and the work happens in worktrees beside it.
+
+![1. You type /setup in the main clone. 2. The Orchestrator finds every gate. 3. The Generator writes the facts and scripts of this repository. 4. The Verifier proves them. 5. The Orchestrator shows the gates. 6. You correct them. The result is /home/mainrepo/.agents and /home/mainrepo.worktrees. With dry-run, the repository stays as it is and you get a report.](docs/images/setup.svg)
 
 **Once for each machine**, where the agents run:
 
@@ -43,6 +45,7 @@ A pull request review skips step 3, because the author of the pull request did t
 **Once for each repository:**
 
 - Open the main clone, such as `/home/mainrepo`, in the Agents window. Choose **Branch** and the **orchestrator** agent.
+- To try it first, type `/setup dry-run`. It leaves the repository as it is, and ends with a report on where this baseline doesn't fit. The report leaves out the names of your project, so that you can paste it into a chat to improve the baseline. Read it before you do.
 - Type `/setup`.
 - Check the gates that it shows you. Is `dev` what a contributor has to pass there?
 
@@ -77,7 +80,7 @@ To update, run `git -C ~/.agents pull`.
 
 ## References
 
-- **This setup:** [design record](docs/design.md), [Orchestrator](agents/orchestrator.agent.md), [Generator](agents/generator.agent.md), [Verifier](agents/verifier.agent.md), [what /setup writes](skills/setup/references/files.md), [how it finds gates](skills/setup/references/gates.md)
+- **This setup:** [design record](docs/design.md), [Orchestrator](agents/orchestrator.agent.md), [Generator](agents/generator.agent.md), [Verifier](agents/verifier.agent.md), [what /setup writes](skills/setup/references/files.md), [how it finds gates](skills/setup/references/gates.md), [the report of a dry run](skills/setup/references/report.md)
 - **Patterns:** [Multi-agent coordination patterns](https://claude.com/resources/articles/multi-agent-coordination-patterns), [Building multi-agent systems: when and how to use them](https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them)
 - **Principles, autonomy, and the skills `how`, `why`, `in-your-own-words`, and `technical-writing`:** [poteto-mode](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md) from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, [MIT license](LICENSE-pstack.txt)
 - **VS Code:** [Agents window](https://code.visualstudio.com/docs/agents/run/agents-window), [custom agents](https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference), [subagents](https://code.visualstudio.com/docs/agents/run/subagents), [skills](https://code.visualstudio.com/docs/agent-customization/agent-skills), [worktrees](https://code.visualstudio.com/docs/agents/run/worktrees), [approvals](https://code.visualstudio.com/docs/agents/run/approvals), [automations](https://code.visualstudio.com/docs/agents/run/automations), [MCP servers](https://code.visualstudio.com/docs/agent-customization/mcp-servers)

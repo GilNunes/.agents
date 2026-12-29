@@ -80,18 +80,20 @@ GATE full FAIL 3f2c9ab71c0de4f5a6b7c8d9e0f1a2b3c4d5e6f7 clean remote=1
 - **It runs all of them**, the fast ones first, and never stops at the first failure.
 - **The last line** is `GATE <level> <PASS or FAIL> <full commit> <clean or dirty> remote=<number of gates that only CI can run>`. With chosen names it says `PARTIAL`, so that nobody can mistake it for a pass.
 - **The exit code** is 0 for a pass, 1 when a gate failed, and 2 when a gate couldn't run, such as for a missing tool. A 2 is about the machine and not about the commit. The last line then says `ERROR`.
-- **A gate that finds nothing to check fails**, such as a test run that collects no tests.
-- **A gate never passes on old work.** A cache is fine only if it notices every change, and a cache that compares timestamps doesn't. In a trial of this setup, `python -m compileall` passed a broken file, because the file had changed within a second of the last run. `compileall -f` caught it.
+- **A gate that finds nothing to check fails**, such as a test run that collects no tests. A gate that looks only at the change is different: it prints `SKIP` when the change has nothing for it.
+- **A gate never passes on old work.** It may start from an earlier result, such as an incremental build, only if it notices every change. Some caches don't. In a trial of this setup, `python -m compileall` passed a broken file, because the file had changed within a second of the last run. `compileall -f` caught it.
 - **`REMOTE` never counts as passed.** A gate that doesn't vote in CI prints `FAIL (not voting)`, and doesn't change the last line.
-- **It only checks.** It never formats, fixes, or writes to the checkout.
-- **It uses what CI uses:** the same commands, the same versions, and the same container if there is one.
+- **It only checks.** It never formats or fixes, and it changes no file that Git tracks. Build output goes where the project puts it.
+- **It uses what CI uses:** the same commands, the same versions, and the same container if there is one. If you can't find out which version that is, `--list` says so.
 - **It writes one log for each gate** to `<main>/.agents/tickets/<name of the worktree>/logs/`.
 
 ## bin/worktree
 
+It finds the main clone as the first entry of `git worktree list`, and not from its own path. So it also works from the scratch folder of a dry run.
+
 | Call | What it does |
 | --- | --- |
-| `worktree projdev-123` | Creates `<main>.worktrees/projdev-123` on the branch `projdev-123`, from the tip of the base on the server. If the branch exists here or on the server, it uses that one. |
+| `worktree projdev-123` | Creates `<main>.worktrees/projdev-123` on the branch `projdev-123`, from the tip of the base on the server. If the branch exists here, or on the server under the name that `repo.md` gives, it uses that one. |
 | `worktree 56` | Creates `<main>.worktrees/56` on the branch of pull request 56 |
 | `worktree --review 56` | Creates `<main>.worktrees/56`, or brings it up to date. It holds the newest state of pull request 56, merged into the tip of its base, without a branch. If they conflict, it holds the pull request alone, says so, and exits with 1. |
 | `worktree --remove <ID>` | Removes the worktree. It refuses if something in it isn't committed. The branch stays. |

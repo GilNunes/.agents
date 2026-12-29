@@ -31,7 +31,7 @@ The gate is `dev`. The word `full` in the request makes it `full`. Only the user
 
 - **The main clone** is the first entry of `git worktree list`. These files call it `<main>`. Everything about this repository is in `<main>/.agents/`. A worktree has no copy of it, so use the full path.
 - **Read `<main>/.agents/repo.md` first.** If it doesn't exist, ask the user to type `/setup` in the main clone, and stop. Without it there is no gate to verify against.
-- **Names.** A worktree and its branch are called by the ticket ID, such as `projdev-123`. A pull request that you review, or one without a ticket, uses its number, such as `56`. If you have no ID, ask for it. That is the one question the work can wait for.
+- **Names.** A worktree and its branch are called by the ticket ID, such as `projdev-123`. A pull request that you review, or one without a ticket, uses its number, such as `56`. If you have no ID, ask for it. That is the one question the work can wait for. If the rules of the repository ask for another branch name, only the branch on the server gets it, and `repo.md` says which.
 - **Worktrees** come only from `<main>/.agents/bin/worktree <ID>`. It creates the worktree or finds the one that exists, and prints its path. For a review, add `--review`.
 - **Move this chat there** if you have the `set_workspace` tool. Ask for no isolation, and make it the last action of your turn. VS Code asks the user to confirm, and then continues the chat in that folder. Without the tool, work by full path.
 - **Resume** if `<main>/.agents/tickets/<ID>/state.json` exists. Go on from the state it names.
