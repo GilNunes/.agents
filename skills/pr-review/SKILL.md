@@ -1,0 +1,53 @@
+---
+name: pr-review
+description: Review a pull request at two levels. The gate level runs what a contribution must pass, and the intent level compares its logic with the original ticket. Shows every comment before one is posted. Use for /pr-review with a pull request number.
+argument-hint: "<pull request number> [full]"
+disable-model-invocation: true
+---
+
+# Pull request review
+
+The Orchestrator runs this workflow. If you aren't the Orchestrator, read `~/.agents/agents/orchestrator.agent.md` first and work as it says.
+
+The pull request is the work, and its author is the generator. So this workflow starts Verifiers only.
+
+## 1. Take the pull request in
+
+1. Read its description, commits, checks, and existing comments.
+2. Find the original ticket in the branch name, the title, or the description. `intent.md` is **the ticket**, in its author's words. The description of the pull request only says what the author believes they did. If there is no ticket, use the description, and say that the intent level is weaker for it.
+3. If an agent wrote it, find out on which model. The commit trailers often say so.
+4. Write `brief.md`, with one criterion for each thing that the ticket asks for.
+5. Create the worktree with `<main>/.agents/bin/worktree --review <number>`. It holds the pull request merged with the tip of its base, because that is what a gate tests. A conflict is the first finding.
+
+The gate runs the author's code on this machine. If the pull request comes from a fork, ask the user first.
+
+## 2. Verify both levels
+
+The two levels need different context, so start one Verifier for each. They share the worktree, so run them one after the other. These models are for work by a person or by Claude. For other authors, replace the model of the author's vendor with `claude-opus-5.6`.
+
+| Level | Model | The question |
+| --- | --- | --- |
+| Gate | `gemini-4-neon` | Does it pass what a contribution here must pass, and did it weaken a check? |
+| Intent | `gpt-6.2-sol` | Does its logic do what the ticket asked, all of it, and nothing else? |
+
+Then check every finding yourself. Run its input, or follow the path through the code. Drop what you can't confirm, or turn it into a question if it matters. That makes two models behind each comment. In a study of 10,191 pull requests, developers rejected 56% of an AI reviewer's comments, mostly for false positives and for missing the intent.
+
+Leave out style, whatever a linter covers, and what somebody has already said. Finding nothing is a normal result.
+
+## 3. Show the review
+
+Report both levels, even when one has no findings:
+
+- **Gate:** the last line of the gate, each failure with its first real error, and what only CI can run.
+- **Intent:** each thing the ticket asked for, with `done`, `missing`, or `different`, and where. Then each change that nobody asked for.
+- **Comments:**
+
+| # | Level | Where | Weight | Comment |
+| --- | --- | --- | --- | --- |
+| 1 | intent | `file:line` | must fix, should fix, or question | The exact text that would be posted |
+
+`must fix` is a wrong result, lost data, a security hole, a broken contract, an unmet requirement, or a failed gate. Each comment names the input that triggers the problem, the wrong result, and the line of the ticket or the gate that it breaks. Write about the code, and not about its author.
+
+## 4. Fill the outbox
+
+One review, with each comment on its line. Ask which numbers to post, and whether to comment, approve, or request changes. Never push to the author's branch.
