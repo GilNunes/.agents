@@ -84,19 +84,19 @@ Modern CSS can animate enter/exit and even `display` toggles without a library.
 
 ```css
 .toast {
-  transition: opacity 0.2s ease, transform 0.2s ease;
-  /* allow animating to/from display:none and from initial render */
-  transition-behavior: allow-discrete;
+  /* display has to be in the list, or the toast is gone before its exit */
+  transition: opacity 0.2s ease, transform 0.2s ease, display 0.2s allow-discrete;
 }
-.toast[hidden] { display: none; }
+/* animate TO these values when leaving */
+.toast[hidden] { display: none; opacity: 0; transform: translateY(8px); }
 
 /* animate FROM these values on first render / when entering */
 @starting-style {
-  .toast { opacity: 0; transform: translateY(8px); }
+  .toast:not([hidden]) { opacity: 0; transform: translateY(8px); }
 }
 ```
 
-`@starting-style` defines the "before-open" values so an element animates in on first appearance; `transition-behavior: allow-discrete` lets `display` (and `overlay` for popovers/dialogs) participate so exit animations run before the element is removed. Baseline in Chrome/Edge/Safari; provide a no-animation fallback for older browsers.
+`@starting-style` defines the "before-open" values so an element animates in on first appearance; `allow-discrete` lets `display` (and `overlay` for popovers/dialogs) participate so exit animations run before the element is removed. Baseline in Chrome/Edge/Safari; provide a no-animation fallback for older browsers.
 
 Always include a reduced-motion guard:
 

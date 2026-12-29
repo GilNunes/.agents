@@ -15,7 +15,6 @@ Map luminance (0..1) to a character whose ink density matches. Order characters 
 
 Common ramps (dark to light):
 - Short (10): ` .:-=+*#%@`
-- Medium (16): ` .'\`^",:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$`  truncated — see table below.
 - Standard 70-level (Paul Bourke), best for photos:
   `` $@B%8&WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/\|()1{}[]?-_+~<>i!lI;:,"^`'.  `` (reverse for dark-on-light).
 
@@ -59,7 +58,7 @@ requestAnimationFrame(frame);
 
 ## Image / video to ASCII
 
-Draw the source to a small offscreen canvas at `cols × rows`, read pixels with `getImageContext().getImageData`, then map each pixel to a character. For video, repeat per frame from a `<video>` element.
+Draw the source to a small offscreen canvas at `cols × rows`, read pixels with `getContext("2d").getImageData`, then map each pixel to a character. For video, repeat per frame from a `<video>` element.
 
 ```js
 function videoToAscii(video, cols = 120) {

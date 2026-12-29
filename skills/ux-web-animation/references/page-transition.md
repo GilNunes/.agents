@@ -14,19 +14,19 @@ Use when adding animated page transitions in a Next.js App Router app, when a Fr
 2. The child's `key` must change per route so AnimatePresence sees "old removed, new added".
 3. During the brief overlap, the *outgoing* subtree must still render its old content — but the App Router has already swapped the route context, so the outgoing tree would otherwise render the *new* page's data. This is what **FrozenRouter** fixes.
 
-## Solution A: template.tsx + keyed AnimatePresence + FrozenRouter
+## Solution A: keyed AnimatePresence in layout.tsx + FrozenRouter
 
-`template.tsx` is the App Router's purpose-built hook for this: unlike `layout.tsx` (which persists), a **template remounts on every navigation**, giving each route a fresh instance — ideal for per-route enter animations. Combine it with a pathname-keyed `AnimatePresence` and FrozenRouter for clean exit + enter.
+`AnimatePresence` has to outlive the navigation, so it belongs in `layout.tsx`, which persists. A **template remounts on every navigation** and takes `AnimatePresence` with it, so from `template.tsx` no exit ever runs. Combine it with a pathname key and FrozenRouter for clean exit + enter.
 
 ```tsx
-// app/template.tsx
+// app/route-transition.tsx
 'use client';
 import { AnimatePresence } from 'framer-motion';
 import { usePathname } from 'next/navigation';
 import { FrozenRouter } from './frozen-router';
 import { PageTransition } from './page-transition';
 
-export default function Template({ children }: { children: React.ReactNode }) {
+export function RouteTransition({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   return (
     <AnimatePresence mode="wait" initial={false}>
@@ -37,6 +37,21 @@ export default function Template({ children }: { children: React.ReactNode }) {
         <FrozenRouter>{children}</FrozenRouter>
       </PageTransition>
     </AnimatePresence>
+  );
+}
+```
+
+```tsx
+// app/layout.tsx
+import { RouteTransition } from './route-transition';
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <RouteTransition>{children}</RouteTransition>
+      </body>
+    </html>
   );
 }
 ```
@@ -71,7 +86,7 @@ import {
 // Freezes the router context so the exiting page keeps rendering its
 // OWN content during the exit animation instead of the next route's.
 export function FrozenRouter({ children }: { children: React.ReactNode }) {
-  const context = useContext(LayoutRouterContext ?? {});
+  const context = useContext(LayoutRouterContext);
   const frozen = useRef(context).current;
 
   return (
@@ -104,15 +119,28 @@ The View Transitions API animates between two DOM states with the browser captur
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 ```
 
-For SPA-style App Router navigations, wrap the router update:
+Within one page, wrap the change of the DOM. It has to be done when the callback returns, or when the promise that it returns resolves:
 
-```ts
-if (document.startViewTransition) {
-  document.startViewTransition(() => router.push(href));
-} else {
-  router.push(href);
+```js
+function change(update) {
+  if (!document.startViewTransition) return update();
+  document.startViewTransition(update);
 }
 ```
+
+Give the same logical element the same `view-transition-name` before and after, and the browser moves it from one place to the other. A name must be unique on the page at any time.
+
+```css
+.cover { view-transition-name: cover; }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
+```
+
+Don't wrap `router.push(href)` of the App Router like this. It returns before the new page is in the DOM, so the browser takes the old page for the new one, and nothing moves. Use the library below, which waits for the new page.
 
 ### next-view-transitions library
 
@@ -142,7 +170,7 @@ Choose View Transitions for simple cross-page fades/morphs and shared-element tr
 
 When exit still won't fire, verify in order:
 
-1. **Wrapper stays mounted.** `AnimatePresence` must live in something persistent — ideally `template.tsx`, or a layout-level client component — not inside the page that's unmounting.
+1. **Wrapper stays mounted.** `AnimatePresence` must live in something persistent, such as a client component in `layout.tsx`, and not in `template.tsx` or inside the page that's unmounting.
 2. **Stable, changing key.** The animated child needs `key={pathname}` (or similar) so removal is detected. No key, or a key that doesn't change → no exit.
 3. **Direct motion descendant.** The element with the `exit` prop must be a `motion.*` component and a child of `AnimatePresence` (a non-motion wrapper in between can block detection).
 4. **`mode="wait"`** if old and new should not overlap; without it both render simultaneously and may jump.
@@ -187,8 +215,8 @@ npx playwright screenshot --wait-for-timeout=500 "file://$PWD/transition.html?vi
 
 | Need | Approach |
 |---|---|
-| Per-route enter animation | `app/template.tsx` (remounts each nav) |
-| Exit animation on nav | keyed `AnimatePresence mode="wait"` + FrozenRouter |
+| Only an enter animation per route | `app/template.tsx` (remounts each nav) |
+| Exit animation on nav | keyed `AnimatePresence mode="wait"` in `app/layout.tsx` + FrozenRouter |
 | Outgoing page shows old content | FrozenRouter (snapshot `LayoutRouterContext`) |
 | Detect route change | `usePathname()` as the `key` |
 | Simple cross-page fade/morph | View Transitions API / next-view-transitions |
@@ -197,14 +225,10 @@ npx playwright screenshot --wait-for-timeout=500 "file://$PWD/transition.html?vi
 
 ## Gotchas
 
-- `layout.tsx` persists and will NOT remount per route — use `template.tsx` for per-route enter animations.
+- `layout.tsx` persists and will NOT remount per route — use `template.tsx` when a route only needs an enter animation, and `layout.tsx` as soon as it needs an exit.
 - Omitting FrozenRouter makes the exiting page render the *new* route's content mid-animation (visible flash) or skip exit entirely.
 - `LayoutRouterContext` import path is a Next internal; it may change across versions — first thing to fix after an upgrade.
 - Without `key={pathname}`, AnimatePresence sees the same child and never triggers exit.
 - `mode="wait"` waits for exit before enter; overusing it on slow exits makes navigation feel laggy — tune durations (~0.2-0.4s).
 - View Transitions API lacks full browser support; always guard `document.startViewTransition`.
-- Every transition file needs `'use client'`; server components can't use AnimatePresence/usePathname.
-
-## Reference files
-
-- [page-transition-examples.md](page-transition-examples.md) — directional/slide transitions, shared-element View Transitions with `view-transition-name`, a non-`mode="wait"` crossfade variant, loading-state transitions with `loading.tsx`, and a complete working App Router folder layout.
+- Every transition file needs `'use client'`; server components can't use AnimatePresence/usePathname. The layout itself can stay a server component.

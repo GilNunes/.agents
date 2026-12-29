@@ -90,16 +90,18 @@ To snap to timeline labels: build a labeled timeline and use `snap: "labelsDirec
 Instead of creating one ScrollTrigger per card (expensive at scale), batch them:
 
 ```js
+gsap.set(".card", { autoAlpha: 0, y: 40 }); // hidden from the start, so nothing flashes
+
 ScrollTrigger.batch(".card", {
   start: "top 85%",
   onEnter: (els) =>
-    gsap.from(els, { autoAlpha: 0, y: 40, stagger: 0.12, overwrite: true }),
+    gsap.to(els, { autoAlpha: 1, y: 0, stagger: 0.12, overwrite: true }),
   onLeaveBack: (els) =>
     gsap.to(els, { autoAlpha: 0, y: 40, stagger: 0.12, overwrite: true }),
 });
 ```
 
-Set the initial hidden state to avoid a flash before JS runs: `gsap.set(".card", { autoAlpha: 0 })`.
+Use `to()` here. `from()` ends at the current state, and after the `set()` that is hidden, so the cards would never appear.
 
 ## 5. Parallax layers
 

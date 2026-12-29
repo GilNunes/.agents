@@ -115,10 +115,10 @@ dotLottie also supports embedded **state machines** (`.lottie` with a `state-mac
 npm i @lottiefiles/lottie-interactivity
 ```
 
-Works with a `lottie-web`/dotLottie player instance (commonly the `<dotlottie-player>` / `<lottie-player>` web component):
+Works with a `lottie-web` animation or the `<lottie-player>` web component, so with `.json` files. It can't drive a dotLottie player. For a `.lottie` file, map the scroll yourself as in section 5:
 
 ```html
-<dotlottie-player id="firstLottie" src="/scroll.lottie" style="width:300px"></dotlottie-player>
+<lottie-player id="firstLottie" src="/scroll.json" style="width:300px"></lottie-player>
 <script>
   LottieInteractivity.create({
     player: "#firstLottie",

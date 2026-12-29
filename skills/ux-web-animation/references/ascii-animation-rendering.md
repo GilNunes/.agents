@@ -166,7 +166,9 @@ document.body.appendChild(effect.domElement);      // append the EFFECT's DOM, n
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, 1, 1000);
 camera.position.z = 4;
-scene.add(new THREE.PointLight(0xffffff, 3).position.set(5, 5, 5));
+const light = new THREE.PointLight(0xffffff, 3);
+light.position.set(5, 5, 5); // returns the vector, so it can't be passed to add()
+scene.add(light);
 scene.add(new THREE.AmbientLight(0x808080));
 const mesh = new THREE.Mesh(
   new THREE.TorusKnotGeometry(1, 0.3, 100, 16),

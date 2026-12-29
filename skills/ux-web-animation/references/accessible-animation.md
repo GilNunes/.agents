@@ -179,16 +179,16 @@ For a self-contained demo the deliverable is **one HTML file that opens directly
 </script>
 ```
 
-**Verify loop — screenshot BOTH states:** capture the normal path AND the reduced path, mid-animation each, and confirm Tier-1 motion is gone, Tier-2 is a short fade, Tier-3 survives. Emulate the preference for the CSS layer (Playwright `--reduced-motion=reduce`; the agent's browser tool can emulate it too):
+**Verify loop — screenshot BOTH states:** capture the normal path AND the reduced path, mid-animation each, and confirm Tier-1 motion is gone, Tier-2 is a short fade, Tier-3 survives. Emulate the preference for the CSS layer (Chrome's `--force-prefers-reduced-motion`, or `reducedMotion: "reduce"` in a Playwright script; the agent's browser tool can emulate it too):
 
 ```bash
 npx playwright screenshot --wait-for-timeout=500 "file://$PWD/demo.html?t=0.6" normal.png
-npx playwright screenshot --reduced-motion=reduce --wait-for-timeout=500 "file://$PWD/demo.html?t=0.6&reduce=1" reduced.png
+google-chrome --headless --force-prefers-reduced-motion --screenshot=reduced.png "file://$PWD/demo.html?t=0.6&reduce=1"
 ```
 
 **Before you finish:**
 1. Opens standalone — no console errors, CDN (if any) loads.
-2. The freeze + `?reduce=1` (and `--reduced-motion=reduce`) reliably exercises both code paths.
+2. The freeze + `?reduce=1` (and `--force-prefers-reduced-motion`) reliably exercises both code paths.
 3. Screenshotted in BOTH states, mid-animation — normal looks intentional, reduced strips Tier-1/softens Tier-2.
 4. `prefers-reduced-motion` honored as *tiering*, not a kill switch — no teleporting, Tier-3 fades/focus rings/spinners kept; any >5s auto-motion still has a pause control (2.2.2).
 5. Easing is intentional in both paths — no accidental `linear`, durations sane (reduced fades ≤200ms, `0.01ms` not `0s`).

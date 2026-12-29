@@ -185,7 +185,7 @@ module.exports = {
   multipass: true,
   plugins: [
     { name: "preset-default", params: { overrides: {
-      removeViewBox: false,        // keep responsive scaling
+      removeViewBox: false,        // keep responsive scaling (leave this line out from SVGO 4 on, it keeps the viewBox)
       cleanupIds: false,           // DO NOT rename ids referenced by CSS/JS/SMIL/gradients
       mergePaths: false,           // keep sub-paths separate for staggered draw-on
       convertShapeToPath: false,   // keep <circle>/<rect> if SMIL/CSS targets them
@@ -193,12 +193,13 @@ module.exports = {
       inlineStyles: false,         // preserve class hooks
     } } },
     { name: "removeDimensions" },  // drop width/height, keep viewBox -> fluid scaling
-    { name: "prefixIds" },         // namespace ids if inlining many SVGs to avoid id collisions
+    // { name: "prefixIds" },      // only when you inline many SVGs whose ids collide. It renames classes too, so
+    //                             // CSS and JS outside the file no longer find their ids and classes
   ],
 };
 ```
 
-If multiple inlined SVGs share gradient/filter ids, id collisions make the LAST definition win for everyone — `prefixIds` (or unique authoring) prevents this classic bug.
+If multiple inlined SVGs share gradient/filter ids, id collisions make the LAST definition win for everyone — `prefixIds` (or unique authoring) prevents this classic bug. It renames the ids and classes, so keep the CSS that uses them inside the SVG.
 
 ## 6. Reduced motion
 

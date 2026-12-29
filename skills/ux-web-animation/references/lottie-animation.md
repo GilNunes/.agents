@@ -101,7 +101,7 @@ For richer interaction (hover-to-play, click toggles, cursor-follow) without wri
 ## Runtime theming / recoloring
 
 Two paths:
-- **dotLottie themes**: a `.lottie` can embed named color themes; switch with `dotLottie.setTheme("dark")` / `loadTheme(...)`. Authored in LottieFiles tooling — no re-export to recolor.
+- **dotLottie themes**: a `.lottie` can embed named color themes; switch with `dotLottie.setTheme("dark")` / `setThemeData(...)`. Authored in LottieFiles tooling — no re-export to recolor.
 - **Manual color override**: load the JSON, walk `layers[].shapes[]` and patch `c.k` color arrays (normalized 0–1 RGBA), then init the player with the modified object. Brittle (depends on layer structure) — prefer themes or CSS-driven SVG-renderer (`lottie-web` `rendererSettings`) when you must restyle by class.
 
 ## Mobile runtimes (parity)

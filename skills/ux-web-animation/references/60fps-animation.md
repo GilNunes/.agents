@@ -116,7 +116,7 @@ The Web Animations API `animate()` runs the transform on the compositor. For man
 .wrapper > .content { overflow: hidden; min-height: 0; }
 ```
 
-The grid trick animates the track size (compositor-friendly enough and broadly supported) and needs no JS height measurement. Use `interpolate-size: allow-keywords` / `calc-size(auto, size)` where the target browsers support it; keep the grid technique as the cross-browser default.
+The grid trick animates the track size, works in every browser, and needs no JS height measurement. Like every animated height, it runs layout on each frame, so keep it to small content. Use `interpolate-size: allow-keywords` / `calc-size(auto, size)` where the target browsers support it; keep the grid technique as the cross-browser default.
 
 ## Avoid layout thrashing (batch reads, then writes)
 

@@ -34,7 +34,7 @@ Reverse (erase) by animating offset from 0 back to `len`. Stagger multiple paths
 
 Paths interpolate point-by-point, so a naive morph requires both `d` attributes to have the **same number and type of commands**. Two robust approaches:
 
-- **GSAP MorphSVG** (free as of GSAP 3.12) — handles mismatched point counts automatically and finds a good mapping:
+- **GSAP MorphSVG** (free as of GSAP 3.13) — handles mismatched point counts automatically and finds a good mapping:
 
 ```js
 gsap.registerPlugin(MorphSVGPlugin);
@@ -51,7 +51,7 @@ const interpolator = interpolate(pathA, pathB, { maxSegmentLength: 2 });
 // interpolator(0) === pathA, interpolator(1) === pathB; feed t into a tween.
 ```
 
-For hand-authored morphs (icon toggles), keep both paths with identical command structure and animate `d` directly via Web Animations or CSS (`d` is animatable in modern browsers via `path("...")`).
+For hand-authored morphs (icon toggles), keep both paths with identical command structure and animate `d` with SMIL (`<animate attributeName="d" values="...;...">`), which every browser runs. Web Animations and CSS can animate it too, as `d: path("...")`, but not in Safari, which doesn't know `d` as a CSS property.
 
 ### Motion along a path
 

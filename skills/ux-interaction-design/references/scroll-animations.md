@@ -318,15 +318,15 @@ html {
 }
 
 // Using Lenis for butter-smooth scrolling
-import Lenis from '@studio-freight/lenis';
+import Lenis from 'lenis';
 
 function SmoothScrollProvider({ children }) {
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      direction: 'vertical',
-      smooth: true,
+      orientation: 'vertical',
+      smoothWheel: true,
     });
 
     function raf(time) {

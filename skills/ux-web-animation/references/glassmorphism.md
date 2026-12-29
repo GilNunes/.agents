@@ -103,6 +103,8 @@ Glass is decoration; content must stay legible and the effect must be defeatable
 }
 ```
 
+Only Chromium browsers report `prefers-reduced-transparency`. Safari and Firefox don't, so give the page a switch of its own when they have to be covered.
+
 **Contrast over busy backgrounds**: translucent panels over photos can drop text below WCAG. Add a semi-opaque scrim or darkening gradient *under* the text, optionally `text-shadow: 0 1px 2px rgba(0,0,0,.4)`, and verify ≥ 4.5:1 body / ≥ 3:1 large against the *brightest* region of the backdrop.
 
 ## Deliver & verify (standalone HTML)
