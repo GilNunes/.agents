@@ -29,13 +29,20 @@ flowchart LR
 
 Solid: the Generator and the Verifier, in up to three attempts. Dotted: no Verifier. Thick: only the Verifier.
 
-| Agent | Model | Used for |
+| Agent | Indicated model | Capability |
 | --- | --- | --- |
-| Orchestrator | Claude Sonnet 5.5 | Divides the work, picks the models, passes on results and verdicts |
-| Generator, complex work | Claude Opus 5.5 | Unknown cause, several components, interfaces, threads, memory, security, comparing options |
-| Generator, clear work | Claude Sonnet 5.5 | One place, described in the ticket, with a pattern in the repository |
-| Verifier | GPT-6.2 Sol, or Gemini 4 Neon | Ticket and acceptance criteria, critical and high problems. No gate, no nitpicks |
-| `explore` | Claude Haiku 5.5, or Claude Sonnet 5.5 | Searches code, logs, and history |
+| Reference | Claude Opus 5.6, max | 100% |
+| Orchestrator | Claude Sonnet 5.5, high | 58% |
+| Orchestrator | Claude Sonnet 5.6, high | 84% |
+| Generator, complex work | Claude Opus 5.5, high | 73% |
+| Generator, complex work | Claude Opus 5.6, high | 94% |
+| Generator, clear work | Claude Sonnet 5.5, high | 58% |
+| Generator, clear work | Claude Sonnet 5.6, high | 84% |
+| Verifier | GPT-6.2 Sol, high | 79% |
+| Verifier, second choice | Gemini 4 Neon, high | 88% |
+| `explore` | Claude Haiku 5.5, medium | 34% |
+
+The percentage is the score at that effort on the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/leaderboards/models) v5.1, as a share of the 64.8 points of the reference, on 30 December 2026. The agents run on the 5.5 models. The 5.6 rows show what a switch would bring.
 
 ## Setup
 

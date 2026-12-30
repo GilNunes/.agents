@@ -31,8 +31,9 @@ This file is for agents that change this repository. It is installed at `~/.agen
 
 The reader is a software engineer. Leave out what they know, such as how to update a clone.
 
-- One diagram, the table of the models, a short setup, the daily usage as a table without text around it, and the references. No images, no other documentation, and no `docs/` folder.
+- One diagram, the table of the models with one percentage each, a short setup, the daily usage as a table without text around it, and the references. No images, no other documentation, and no `docs/` folder.
 - `/ux` is not in it.
+- The table of the models has three columns: agent, indicated model with its effort, and capability. The effort is the one that the agent file names, or the default of the model. The capability is the score on the Artificial Analysis Intelligence Index at that effort, divided by that of the strongest model at max, which is 100%. Take all scores from one version of the index, because they differ between versions, and write its version and the date below the table. Never estimate one.
 - The diagram shows the flow that the Orchestrator applies, and matches the table in `agents/orchestrator.agent.md`. Its inputs are Feature, Defect, PR comment application, PR comment replies, POCs, and PR review, and no others. All of them go to the Orchestrator. The line says which way they take: solid with a Generator and a Verifier, dotted without a Verifier, and thick with only a Verifier. It is a Mermaid flowchart from left to right, with a few words in each box. No sentences, no labels on the arrows, and no `/setup`.
 - The colour of a box says who acts. The user is purple, the Orchestrator is blue, the Generator is green, and the Verifier is orange. These are the `charts.*` colours of VS Code on its editor background, `#1F1F1F`. Look at a change in light and in dark mode.
 - Paths are `{repo path}/<repo>` and `{repo path}/<repo>.worktrees`. A ticket is `<ticket>`, and a pull request is `<PR>`. Don't make up names for them.
