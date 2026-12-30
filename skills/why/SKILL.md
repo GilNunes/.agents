@@ -8,4 +8,4 @@ disable-model-invocation: true
 
 Answer from the record, not the code: read the commits and PR discussions that introduced the target and each later change, and other sources if the trail is thin. Cite what the authors wrote, mark your own inferences as inferences, and say what the record does not answer.
 
-The ticket is part of the record. In a repository where `/setup` has run, `.agents/repo.md` in the main clone says how to read it.
+The ticket is part of the record. In a repository where `/setup` has run, `tools` in `.agents/commands.json` of the main clone says how to read it.

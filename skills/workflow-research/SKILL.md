@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 The Orchestrator runs this workflow. If you aren't the Orchestrator, read `~/.agents/agents/orchestrator.agent.md` first and work as it says.
 
-The method is `~/.agents/skills/deep-research/SKILL.md`. Read it first. The result is an answer and not a change, so there is no gate, no commit, no worktree, and no need for an ID or a `repo.md`. Stay in the folder of this session, and nobody changes a file in it.
+The method is `~/.agents/skills/deep-research/SKILL.md`. Read it first. The result is an answer and not a change, so there is no command to run, no commit, no worktree, and no need for an ID or a `commands.json`. Stay in the folder of this session, and nobody changes a file in it.
 
 ## 1. Frame the question
 

@@ -1,6 +1,6 @@
 # Templates
 
-These texts go out under the user's name: commit messages, pull requests, tickets, comments on a defect, recommendations, review comments, and replies to one. Each one follows a template, and `repo.md` says where it is.
+These texts go out under the user's name: commit messages, pull requests, tickets, comments on a defect, recommendations, review comments, and replies to one. Each one follows a template, and `templates` in `commands.json` says where it is.
 
 ## Find what this repository asks for
 
@@ -14,10 +14,10 @@ If none of them says anything about a text, use the default from this page.
 
 Then give the text its template:
 
-- **A file that can be filled in as it is** stays where it is. `repo.md` points to it, because a copy goes out of date.
+- **A file that can be filled in as it is** stays where it is. `commands.json` points to it, because a copy goes out of date.
 - **Rules become a file** in `templates/`, with every one of them in it: the order, the required fields, the lengths, and the wording that is prescribed. If a check exists, a text that is written from the template has to pass it.
 - **A default becomes a file** in `templates/` too.
-- **Several files for one text**, such as one for each kind of pull request, all stay. `repo.md` says when each of them applies.
+- **Several files for one text**, such as one for each kind of pull request, all stay, each with its kind as the key.
 
 Where pull requests are merged by squash, their title and text become the commit message. So they follow the rules for commit messages as well.
 
@@ -50,7 +50,7 @@ shows what changed, so describe only what a reader wouldn't see there.>
 - <behaviour before and after, not a list of files>
 
 ## Verified
-- Gate `<level>` passed on <commit>. Only CI can run: <gates>
+- <each command that passed on <commit>, with the number of tests>. Only CI can run: <commands>
 - <the test or command that shows the new behaviour>
 
 ## Look here first
@@ -100,7 +100,7 @@ Sources: <links, only those that a statement above uses>
 Under 150 words.
 
 ```text
-Result: <known, duplicate, fixed, not a defect, needs info, or new>, confidence <n>%
+Result: <duplicate, fixed, not a defect, needs info, or new>, confidence <n>%
 Root cause: <one or two sentences, with file and line>
 Evidence: <the log pattern with its time in the trace, and the command that reproduces it>
 Affected: <versions or variants, and since when>
@@ -114,7 +114,7 @@ Next step: <who does what>
 One to three sentences, about the code and not its author.
 
 ```text
-<The input or state that triggers it, and the wrong result.> <The line of the ticket, the interface, or the gate that it breaks.> <For must fix: what has to hold instead.>
+<The input or state that triggers it, and the wrong result.> <The line of the ticket, the interface, or the check that it breaks.> <For must fix: what has to hold instead.>
 ```
 
 ### Reply to a review comment

@@ -5,7 +5,7 @@ The reader of this report improves the shared agents. They have never seen this 
 A finding is one of these two:
 
 - Something in the shared files that made you fail, guess, or take a detour here
-- Something in this repository that an agent would trip over later, such as documentation that no gate checks
+- Something in this repository that an agent would trip over later, such as documentation that no command checks
 
 A weakness of the project that makes no difference to an agent is not a finding.
 
@@ -18,12 +18,13 @@ For each area, ask what the shared files assume, and whether it is true here. Gi
 | Structure | One project or many? How do the parts depend on each other? Are there submodules, other repositories, vendored code, generated code, or large files? How big is a checkout? |
 | Build, such as C++ with CMake | What starts a build: presets, a wrapper script, a container? Which compilers and targets, and is anything cross-compiled? Where do packages come from? What does the first build in a fresh worktree cost? Can one part be built alone? Which checks look at all files, and which only at the change? |
 | Tests | Which levels are there? How do you run a single test? What needs hardware, a simulator, a licence, or a network? What is flaky or switched off? Does a run without tests fail? |
-| Documentation, such as Sphinx | Is it in one folder, beside the code, or in comments? What builds it, and are warnings errors? What do its extensions need? Does it hold requirements or links that a change has to keep up to date? What notices that a code change made a page wrong? Does `affected` build it when only a page changes? |
+| Documentation, such as Sphinx | Is it in one folder, beside the code, or in comments? What builds it, and are warnings errors? What do its extensions need? Does it hold requirements or links that a change has to keep up to date? What notices that a code change made a page wrong? Does a default command build it when only a page changes? |
 | Contribution | How does a review work: pull requests, merge requests, or changes whose one commit is amended? Which rules are there for branch names, commits, sign-off, release notes, owners, and size? Can a change span repositories? Are there release branches? Where do the contributing guide, the template, and CI contradict each other, or the shared files? |
 | Templates | Where does it specify the commit message, the pull request, the comment on a defect, and the reply to a review comment: a check, a page, only habit, or nowhere? Which rule has no place in a template? |
-| Gates | How many jobs did you find, and how many could you resolve? Which can't run here, and why? Which command can't fail, whatever it finds? How long does `dev` take, and which gate takes most of it? Is `dev` what people here really run before a review? |
+| Commands | How many jobs did you find, and how many could you resolve? Which can't run here, and why? Which command can't fail, whatever it finds? Which ones became a default, how long do they take, and are they what people here really run before a review? How does an agent get from a changed file to its tests? |
+| Rules | Which files with rules were there, such as `AGENTS.md` and `CLAUDE.md`? What do they leave out, and where do they contradict each other or the code? What do reviewers ask for again and again? Which conventions does no tool check? |
 | Worktrees | What doesn't work in a worktree, or in two at once: tools, caches, ports, paths, disk space? What is missing in a fresh one? |
-| Sources | Which of the tracker, the pull requests, the CI results, and the logs could you read, and with what? Where are the known issues? What does a defect report contain that no tool here can open? What would a log pattern need in order to find the same defect again? |
+| Sources | Which of the tracker, the pull requests, the CI results, and the logs could you read, and with what? What does a defect report contain that no tool here can open? What would a log pattern need in order to find the same defect again? |
 | Other agent files | Which ones exist, and where do they contradict the shared files? |
 | Runtime | Which model, tool, or subagent was refused or missing? What did the user have to approve, and how often? How long did the run take? |
 | Shared files | Which instruction was missing, wrong, unclear, contradictory, or impossible? |
@@ -75,11 +76,12 @@ Findings come first by weight, and then by area. One finding is one problem. Wri
 | Step | Result | Reason |
 | --- | --- | --- |
 | Look | <n jobs found, m resolved> | |
-| Gate `dev` | <PASS, FAIL or not possible, with the time of each gate, and which ones were stopped> | |
-| Gate `full` | <not run. How many can run here, and how many only CI can run, by reason> | |
+| Default commands | <PASS, FAIL or not possible, with the time of each, and which ones were stopped> | |
+| Other commands | <not run. How many can run here, and how many only CI can run, by reason> | |
 | Worktree | <PASS, FAIL or not possible, and the time to prepare one> | |
 | Templates | <how many of them this repository specifies, and where> | |
-| Each `dev` gate can fail | <n of m tried, and the ones that can't by their command> | |
+| Each default can fail | <n of m tried, and the ones that can't by their command> | |
+| Picking tests | <whether `select` ran the chosen tests and no other, and how `find` works here> | |
 | Workflows on paper | <which of them would have worked> | |
 
 ## Findings
@@ -113,16 +115,16 @@ Findings come first by weight, and then by area. One finding is one problem. Wri
 This finding has the right level of detail. The reader knows what to change, and it names nobody:
 
 ```markdown
-### 1. A gate that looks only at commits passes a broken file
+### 1. A check that looks only at commits passes a broken file
 
-- Area: Gates
+- Area: Commands
 - Weight: `wrong`
-- Shared file: `agents/generator.agent.md`, "While you work"
-- It assumes: a gate sees the files as they are in the checkout.
+- Shared file: `agents/generator.agent.md`, "3. Validate what you changed"
+- It assumes: a check sees the files as they are in the checkout.
 - Here: the format check compares the branch with its base, so it sees only what is committed.
-- Seen by: breaking the format of a file. The gate passed. After a commit it failed. Note 1
+- Seen by: breaking the format of a file. The check passed. After a commit it failed. Note 1
 - Done instead: committed the break on the trial worktree, without a branch
-- Proposed change: commit first, and then run the gate.
+- Proposed change: commit first, and then run the command.
 - Holds for: every repository whose checks look only at the change, which is common for C++
 ```
 

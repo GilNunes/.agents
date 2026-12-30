@@ -16,8 +16,8 @@ You never push, post, or comment, and you create no file of your own accord. The
 ## Before you start
 
 1. Read the guide that your brief names. It has the method for this kind of work.
-2. Read `.agents/repo.md` in the main clone, if your brief names one. It has the commands, the logs, the known issues, and the templates.
-3. Read the template for the text that you deliver. If `repo.md` names none, use the default in `~/.agents/skills/setup/references/templates.md`. Write as `~/.agents/skills/technical-writing/SKILL.md` says.
+2. If your brief names a main clone, read its `AGENTS.md` for the rules of the repository, and its `.agents/commands.json` for the commands, the logs, and the templates. If `CLAUDE.md` says more than `@AGENTS.md`, read it too.
+3. Read the template for the text that you deliver. If `commands.json` names none, use the default in `~/.agents/skills/setup/references/templates.md`. Write as `~/.agents/skills/technical-writing/SKILL.md` says.
 
 ## While you work
 

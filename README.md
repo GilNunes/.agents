@@ -81,7 +81,7 @@ Start `opencode` in the repository, and pick **orchestrator** with Tab. It finds
 
 Per repository, in VS Code in a session on `{repo path}/<repo>` with **Branch** and the **orchestrator** agent, like every later session:
 
-- `/setup` writes `{repo path}/<repo>/.agents/`, with `repo.md` as the entry point. Then you correct what is wrong.
+- `/setup` completes or creates `AGENTS.md`, and asks you about contradictions. In `{repo path}/<repo>/.agents/` it writes `commands.json` with every command, `worktree.sh`, and `templates/`. You choose which commands are the local CI, which the Verifier runs for every change. Then you correct what is wrong.
 - `/setup dry-run` leaves the repository as it is, and ends with a report without project names for improving this baseline.
 - Each ticket or PR gets its own worktree in `{repo path}/<repo>.worktrees/`, and the session moves there.
 
@@ -89,7 +89,7 @@ Per repository, in VS Code in a session on `{repo path}/<repo>` with **Branch** 
 
 | Activity | Type | Agent responsible | What you get |
 | --- | --- | --- | --- |
-| Develop a feature from a ticket | `/workflow-feature <ticket>` | Generator, Verifier | A draft PR with green checks, and the small findings |
+| Develop a feature from a ticket | `/workflow-feature <ticket>` | Generator, Verifier | A draft PR with green checks, the small findings, and a table of the timings |
 | Take the draft away after your review | `mark it ready` | Orchestrator | A PR that others can review |
 | Fix one of the small findings | `fix 2` | Generator, Verifier | A new commit, and green checks again |
 | Ask for a change | feedback on a line in **Changes**, or a message | Generator, Verifier | A new commit, and green checks again |
@@ -98,11 +98,12 @@ Per repository, in VS Code in a session on `{repo path}/<repo>` with **Branch** 
 | Find it and fix it | `/workflow-defect <ticket> fix` | Researcher, then Generator and Verifier | The same, and a draft PR as for a feature |
 | Fix a defect whose cause isn't proven | `fix anyway` | Generator, Verifier | A draft PR as for a feature |
 | Answer the comments on your PR | `/pr-reply <PR>` | Researcher, and after your review Generator and Verifier for the changes | A table with the line and the answer for each comment, and then the changes and the answers on the PR |
-| Review a PR at gate and intent level | `/pr-review <PR>` | Researcher | A table with the line and the text of each comment |
+| Review a PR against its ticket and its checks | `/pr-review <PR>` | Researcher | A table with the line and the text of each comment |
 | Research options, or a POC without code | `/workflow-research <ticket or question>` | Researcher | A recommendation ready to paste, with its sources |
 | Make a simple HTML presentation | `/ux <what it shows>` | Researcher | The plan of the page, and then its path |
 | Create what was shown | `a`, `all`, or `1 and 3` | Orchestrator | The link or the path |
-| Run every gate, not only the affected tests | code with `full` | Generator | All CI jobs that can run here, such as Zuul `check` and `gate` |
+| Run a command that isn't in the local CI, such as ASAN | code with `with test-asan` | Generator | Its row in the table of commands |
+| Run every command that can run here | code with `full` | Generator | The same, for all of `commands.json` |
 | Leave out the Verifier | code with `no verify` | Generator | `not verified`, and the question whether to open the draft PR |
 | Go on after a lost or closed chat | the same command again | Orchestrator | The state from `.agents/runs/<ticket>.md` |
 | See what the loop costs and finds | open `.agents/runs/log.md` | You | One row for each finished ticket |
@@ -118,7 +119,7 @@ Per repository, in VS Code in a session on `{repo path}/<repo>` with **Branch** 
 - **Principles, autonomy, `/how`, `/why`, `/in-your-own-words`, `/technical-writing`:** [poteto-mode](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md) from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, [MIT license](LICENSE-pstack.txt)
 - **`/test-driven-development`, and the judging of comments in `/pr-reply`:** [superpowers](https://github.com/obra/superpowers) by Jesse Vincent, [MIT license](LICENSE-superpowers.txt)
 - **VS Code:** [Agents window](https://code.visualstudio.com/docs/agents/run/agents-window), [custom agents](https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference), [subagents](https://code.visualstudio.com/docs/agents/run/subagents), [skills](https://code.visualstudio.com/docs/agent-customization/agent-skills), [worktrees](https://code.visualstudio.com/docs/agents/run/worktrees), [approvals](https://code.visualstudio.com/docs/agents/run/approvals), [MCP servers](https://code.visualstudio.com/docs/agent-customization/mcp-servers)
-- **Gates:** Zuul's [project](https://zuul-ci.org/docs/zuul/latest/config/project.html), [job](https://zuul-ci.org/docs/zuul/latest/config/job.html), and [gating](https://zuul-ci.org/docs/zuul/latest/gating.html) documentation
+- **CI:** Zuul's [project](https://zuul-ci.org/docs/zuul/latest/config/project.html), [job](https://zuul-ci.org/docs/zuul/latest/config/job.html), and [gating](https://zuul-ci.org/docs/zuul/latest/gating.html) documentation
 - **Verification by another model:** [Three Agents Are Not Three Verifiers](https://neurips.cc/virtual/2026/171491), [When Does a Second Model Help?](https://arxiv.org/pdf/2610.01471), [What Do Explanations and Fixes Add to LLM Code Review?](https://arxiv.org/pdf/2611.39209), [Is Agentic Code Review Helpful?](https://arxiv.org/abs/2607.03316)
 - **Root cause and context files:** [LLM reasoning failures in cloud root cause analysis](https://uwaterloo.ca/waterloo-intelligent-systems-engineering-lab/projects/llm-reasoning-failures-cloud-root-cause-analysis), [Evaluating AGENTS.md](https://arxiv.org/abs/2602.11988)
 - **Jira and skills:** [Atlassian's MCP server](https://github.com/atlassian/atlassian-mcp-server), [Agent Skills](https://agentskills.io)
