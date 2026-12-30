@@ -29,7 +29,9 @@ Then type `/setup` in a chat, once in each repository. It asks you once, with ch
 
 ## Use
 
-Choose Claude Opus at medium effort, open a new chat for each task, and type it: a ticket ID, "review 56", "answer the comments on 56", or a sentence. You get a draft pull request with green checks, or a text that is ready to paste.
+Choose Claude Opus at medium effort, open a new chat for each task, and type it: a ticket ID, "answer the comments on 56", or a sentence. You get a draft pull request with green checks, or a text that is ready to paste.
+
+Chats can run side by side, because each one has its own worktree. To have a pull request reviewed meanwhile, also one of your own, open another chat and type `/pr-review 56`. It changes no code, and shows you its comments before it posts any. For your own, choose a model from another vendor than the one that wrote it, such as GPT-6.2 Sol at medium effort.
 
 ## What is in here
 
@@ -37,8 +39,9 @@ Choose Claude Opus at medium effort, open a new chat for each task, and type it:
 | --- | --- |
 | [`instructions.md`](instructions.md) | Principles, autonomy, and how a task runs. In every chat |
 | [`skills/setup`](skills/setup/SKILL.md) | `/setup`: links that page, turns subagents off, and writes your choices to `AGENTS.md` in the root of the repository |
+| [`skills/pr-review`](skills/pr-review/SKILL.md) | `/pr-review <number>`: a review in a chat of its own, only when you ask for it |
 
-It stays at these two. When something goes wrong twice, fix it in the repository where it happened, with a test, a check in CI, or a line in its `AGENTS.md`.
+It stays at these three. When something goes wrong twice, fix it in the repository where it happened, with a test, a check in CI, or a line in its `AGENTS.md`.
 
 ## References
 
