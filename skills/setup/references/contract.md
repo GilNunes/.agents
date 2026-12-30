@@ -13,7 +13,7 @@ What you create gets these names, so that the user finds the same things in ever
 | --- | --- | --- |
 | `repo.md` | always | The entry point |
 | `known-issues.md` | always, and it can be empty | The log pattern, cause, workaround, and confidence of each known issue |
-| `templates/commit.md`, `templates/pull-request.md`, `templates/defect-comment.md`, `templates/review-reply.md` | each one only if the repository has no file that can be filled in as it is | The texts that other people read |
+| `templates/commit.md`, `templates/pull-request.md`, `templates/ticket.md`, `templates/defect-comment.md`, `templates/recommendation.md`, `templates/review-comment.md`, `templates/review-reply.md` | each one only if the repository has no file that can be filled in as it is | The texts that other people read |
 | `bin/gate` | only if no command of the repository does what it has to do | Runs the `dev` or the `full` gate |
 | `bin/worktree` | only if no command of the repository does what it has to do | Creates, updates, and removes worktrees |
 | `runs/` | never. The Orchestrator does, at the first ticket | Where each open ticket stands, and `log.md` with one row for each finished one. It stays on this machine |
@@ -41,7 +41,10 @@ What you create gets these names, so that the user finds the same things in ever
 
 - Commit message: `<file>`, from <the page or check that asks for it, what people do here, or the default>
 - Pull request: `<file>`, from <…>. <One line for each kind, if there are several.>
+- Ticket: `<file>`, from <…>
 - Comment on a defect: `<file>`, from <…>
+- Recommendation: `<file>`, from <…>
+- Review comment: `<file>`, from <…>
 - Reply to a review comment: `<file>`, from <…>
 
 ## Facts

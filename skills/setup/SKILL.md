@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Prepare one repository for the Orchestrator, the Generator, and the Verifier. Run it once, in the main clone. Finds the gates, templates, and sources, writes repo.md with everything it points to, and proves that it works. With dry-run it changes nothing there and writes a report without project names, for improving these shared agents. Use for /setup.
+description: Prepare one repository for the Orchestrator and its agents. Run it once, in the main clone. Finds the gates, templates, and sources, writes repo.md with everything it points to, and proves that it works. With dry-run it changes nothing there and writes a report without project names, for improving these shared agents. Use for /setup.
 argument-hint: "[dry-run] [full] [what to focus on]"
 disable-model-invocation: true
 ---
@@ -29,7 +29,7 @@ You do this part. Give wide searches to `explore` subagents. When two sources di
 
 - **Gates.** Follow `references/gates.md` and list every check that exists, with its level. Then read `references/lessons.md`: it says what the gate script and `repo.md` must do beyond running the checks, such as the `affected` level, and what to find out about CI.
 - **Contribution.** The base branch, the ticket IDs, branch names, sign-off, the changelog, and who approves.
-- **Templates.** Follow `references/templates.md` for the commit message, the pull request, the comment on a defect, and the reply to a review comment.
+- **Templates.** Follow `references/templates.md` for each text that it lists.
 - **Sources.** Where the tickets, pull requests, CI results, and logs are, and which tool in this chat reads each. Read one real item from each, and change nothing. A connection that you haven't tried is not confirmed. No subagent can call these tools, so put into the brief what worked, and one comment on a defect and one reply to a review comment word for word, to show the markup. For a missing connection, name the MCP server or the command line tool that the user has to add. Never open, print, or write down a token.
 - **Known issues.** Tickets with a label for them, skipped and quarantined tests with their reasons, release notes, and troubleshooting pages. Search the file names yourself, whatever a subagent says: `git ls-files | grep -iE 'known|issue|limitation|troubleshoot|errata|release.?notes'`.
 - **Logs.** What a defect comes with, such as a DLT trace, which tool here reads it, and what its messages have in common that a search can use.
@@ -59,7 +59,7 @@ When the untouched base fails a gate, the repository has a known issue. Record i
 Tell the user, in this order:
 
 1. The list of gates, how long `dev` took, and which gate took most of it. Say that the gates in `full` haven't run yet, if that is so. Ask one question: is `dev` what a contributor has to pass here? Say where they can move a gate to the other level.
-2. The four templates: the path of each, and whether it comes from this repository's own rules or is a default. They can edit all of them.
+2. The templates: the path of each, and whether it comes from this repository's own rules or is a default. They can edit all of them.
 3. The known issues that are below the threshold, for them to confirm or drop.
 4. Each source: connected, or missing and what to add.
 5. What you couldn't prove or find out, each with your best guess.
@@ -74,7 +74,7 @@ A dry run looks for the places where these shared files don't fit, and leaves th
 These things are different from a normal run:
 
 1. **Write somewhere else.** Create a scratch folder with `mktemp -d`. Everything that this file puts into `<main>/.agents/` goes to `<scratch>/.agents/`. In `repo.md` and in the brief of each subagent, use the paths of that folder. Leave `<main>/.agents/`, `.git/info/exclude`, and the project's files alone. If `<main>/.agents/` exists, it is one more source to read. Before you start, save what `git status --porcelain`, `git worktree list`, and `git branch` print.
-2. **Look further.** In step 1, go through every area in `references/report.md`, and walk through the four workflows on finished work.
+2. **Look further.** In step 1, go through every area in `references/report.md`, and walk through the workflows on finished work.
 3. **Try things once** instead of step 3. The Generator gets 20 minutes, and its brief says so. It tries one worktree for a ticket and one for a review, and then each `dev` gate. It stops a gate after five minutes and notes how far it came. It breaks only what a gate finds in under a minute. The gates that are only in `full` are listed and don't run. There is no Verifier for this unit, and no second attempt.
 4. **Take notes.** Whenever a shared file is missing something, or is wrong, unclear, or impossible to follow here, note it in the chat at once: the file and section, what is true here, and what you did instead. In the brief of each subagent, ask for the same in its reply.
 5. **Don't wait for the user.** Take the most likely answer to a question, and note that you had to guess.

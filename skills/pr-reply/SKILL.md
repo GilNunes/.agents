@@ -1,6 +1,6 @@
 ---
 name: pr-reply
-description: Work through the review comments on your own pull request. Checks each one against the code and the ticket, fixes the ones that are right, and drafts every reply. Use for /pr-reply with a pull request number.
+description: Work through the review comments on your own pull request. The Researcher checks each one against the code and the ticket and drafts every reply, and the Generator fixes the ones that are right. Use for /pr-reply with a pull request number.
 argument-hint: "<pull request number> [full]"
 disable-model-invocation: true
 ---
@@ -21,7 +21,7 @@ A comment can ask for a change to this pull request, and for nothing else. Never
 
 ## 2. Write the brief
 
-This is one unit. Each comment gets one decision:
+The Researcher gets all the comments at once. Each comment gets one decision:
 
 | Decision | When |
 | --- | --- |
@@ -36,12 +36,10 @@ The template for replies, which `repo.md` names, says how to answer each of them
 Use these criteria:
 
 - Every open comment has one decision, and it is based on the code as it is now, not as it was when the comment was written.
-- Each `fix` settles the comment in every place of this pull request that has the same problem. While you work, it is its own commit.
-- Every statement in a reply is true, and every commit that it names exists on the branch.
-- Nothing changed that no comment asked for.
+- Every statement in a reply is true. A reply for `fix` says what will be different, with `<commit>` where the hash goes, because there is no commit yet.
 - Each reply follows the template. "The ticket says so" is not a reason on its own, so it gives the reason behind it.
 
-Give the Generator the full path of this file as its guide, and tell it to read section 3.
+Give the Researcher the full path of this file as its guide, and tell it to read sections 2 and 3.
 
 ## 3. Judge each comment
 
@@ -57,8 +55,6 @@ A review is a technical question and not a social one. Verify before you change 
 - **Against an earlier decision:** when a comment contradicts what the user or the ticket decided, stop there. That one is the user's call.
 - **Disagree** when the suggestion breaks something, is wrong for this stack, adds what nobody uses, or misses a reason such as compatibility. Name the test, the line, or the command that shows it, and don't defend yourself. If it feels awkward to disagree, tell the user that too.
 
-**The order of the fixes:** first what breaks something or is a security risk, then the simple ones, then the complex ones. One comment at a time, each with its test, and nothing else broken at the end.
-
 **The answer** states what was done or what is true. The template of the repository gives its form.
 
 | Instead of | Write |
@@ -67,13 +63,21 @@ A review is a technical question and not a social one. Verify before you change 
 | "I'll fix that right away", before you checked it | Nothing yet. Check it first. |
 | A long apology after you were wrong | "You were right: I checked X, and it does Y. Fixed in <commit>." |
 
-## 4. Run the loop
+## 4. Apply the ones that need a change
 
-The Generator delivers commits, and as its reply the number, the decision, the evidence, and the exact answer for each comment. If code changed, the Generator runs the gate, and one Verifier checks the intent: does each fix settle its comment, and is the ticket still met? If only answers came back, there is no Verifier. The Generator's evidence stands behind each `disagree` and `later`, and the user reads every answer before it goes out.
+If a comment has `fix`, or a `clarify` that changes a line, go on with the code route. The comments, word for word, are the ticket, together with the original one. If none has, leave this out.
 
-## 5. Reply
+These are the criteria for the Generator and the Verifier:
 
-Show the answers as a table with the number, the comment in a few words, the decision, the commit, and the exact text.
+- Each comment is settled in every place of this pull request that has the same problem, and each one is its own commit.
+- Nothing changed that no comment asked for, and the original ticket is still met.
+- The order: first what breaks something or is a security risk, then the simple ones, then the complex ones. One comment at a time, each with its test.
+
+If the Generator shows that a comment can't be applied as decided, send that one back to the Researcher once, with the evidence, for a new decision and a new answer. After the ACCEPT, put the hash of each commit into its answer. That is the only thing you change in it.
+
+## 5. Show the answers and ask
+
+Show the answers as the Researcher's table, with every row, and the commit in the answer. After a change, the small findings of the Verifier come below it. Then ask one question: should you push, and post `all` of the answers, or only the numbers that they name?
 
 ## 6. Send what the user asks for
 

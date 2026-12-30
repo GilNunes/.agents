@@ -1,6 +1,6 @@
 ---
 name: workflow-feature
-description: Develop a change from a ticket. Takes the ticket in, writes the verification criteria, and runs the Generator and the Verifier until the change is accepted. Use for /workflow-feature with a ticket ID.
+description: Develop a change from a ticket. Takes the ticket in, writes the verification criteria, and runs the Generator and the Verifier until the change is accepted, and ends in a pull request with green checks. Use for /workflow-feature with a ticket ID.
 argument-hint: "<ticket ID> [full]"
 disable-model-invocation: true
 ---
@@ -28,9 +28,10 @@ Show the goal, the criteria, and the assumptions in a few lines. Then go on with
 
 ## 3. Run the loop
 
-Create the worktree and move this chat into it. The Generator delivers commits and runs the gate. One Verifier then checks the intent: is every acceptance criterion met, and is there a functional problem or a gap?
+Create the worktree and move this chat into it. This is the code route. The Generator plans, writes the code test first, runs the gate, and reviews its own diff. One Verifier then checks the intent: is every acceptance criterion met, and is there a functional problem or a gap?
 
-## 4. Send what the user asks for
+## 4. Bring it to a green pull request
 
-- **The pull request:** push the branch, and open it as a draft in the template that `repo.md` names. Say which gates only CI can run.
-- **A comment on the ticket:** what was done, with a link to the pull request, in under 100 words.
+Reply with the result and the small findings, and ask whether to ship it. `ship` pushes the branch, opens the pull request as a draft in the template that `repo.md` names, and stays with it until its checks are green. Say which gates only CI can run.
+
+**A comment on the ticket**, if the user asks for it: what was done, with a link to the pull request, in under 100 words.

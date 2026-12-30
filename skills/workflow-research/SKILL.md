@@ -1,7 +1,7 @@
 ---
 name: workflow-research
-description: Research a ticket or a question that needs no code, such as library options or a proof of concept. It ends with a recommendation, a source for each claim, and a plan for the proof of concept. With verify, a second model checks the claims. Use for /workflow-research.
-argument-hint: "<ticket ID or question> [verify]"
+description: Research a ticket or a question that needs no code, such as library options or a proof of concept. It ends with a recommendation that is ready to paste, a source for each claim, and a plan for the proof of concept. Use for /workflow-research.
+argument-hint: "<ticket ID or question>"
 disable-model-invocation: true
 ---
 
@@ -17,31 +17,19 @@ The method is `~/.agents/skills/deep-research/SKILL.md`. Read it first. The resu
 2. Do step 1 of the method: the decision, the musts, the wishes, and the parts. Look up in the repository what an option has to fit.
 3. Show them in a few lines, and go on without waiting. Ask only if a must is missing that would turn the answer around, such as the allowed licences.
 
-## 2. Collect
+## 2. Start the Researcher
 
-Start one Generator for the whole question. It collects, compares, and recommends. Only when the parts are broad and independent, start one for each part, all at once, and one more that puts their tables together and recommends. That is safe here, because they write nothing in the repository.
-
-The brief has the question, the musts, the wishes, what you found in the ticket and the tracker, and this:
+One Researcher does the whole question. The brief has the question, the musts, the wishes, and what you found in the ticket and the tracker, with these two lines:
 
 ```text
 Guide: ~/.agents/skills/deep-research/SKILL.md
-Deliver: the complete answer in the form of section 4, and what you couldn't find. No commit.
+Deliver: the recommendation as one text for the ticket, in its template, and the complete answer of section 4 as the basis
 ```
 
-For one part of several, it delivers the table of claims from sections 2 and 3, without a recommendation, and the brief says what the others cover.
-
-If a Generator has no tool for the web, search yourself and give it the addresses or the text.
+It opens the source of each claim that decides the recommendation once more before it hands over, and looks for the strongest reason against it. If it has no tool for the web, search yourself and give it the addresses or the text.
 
 If the answer misses a must, or a cell of the comparison is empty, send that one question back.
 
-## 3. Check
+## 3. Show it and ask
 
-The Generator checks its own answer before it hands over: it opens the source of each claim that decides the recommendation once more, and looks for the strongest reason against it. Put that into the brief.
-
-There is no Verifier, unless the user typed `verify`. That is worth it for a choice that is hard to take back, such as a library that the product will depend on for years. Then start one with `Level: claims`, the ticket, the musts, the complete answer, and the tables of claims. A REJECT goes to the Generator, as in every loop.
-
-## 4. Reply
-
-Show the complete answer in the chat, because it is the work. Mark what no source settled. Then comes the status table.
-
-The next step is the user's: `comment on the ticket` posts the recommendation with its sources, and `/workflow-feature <ticket>` builds the proof of concept.
+Show the text ready to paste, and below it the complete answer, because it is the work. Mark what no source settled. If there is a ticket, ask whether to post the text as a comment on it. The step after that is the user's: `/workflow-feature <ticket>` builds the proof of concept.

@@ -1,6 +1,6 @@
 # Templates
 
-Four texts go out under the user's name: commit messages, pull requests, comments on a defect, and replies to a review comment. Each one follows a template, and `repo.md` says where it is.
+These texts go out under the user's name: commit messages, pull requests, tickets, comments on a defect, recommendations, review comments, and replies to one. Each one follows a template, and `repo.md` says where it is.
 
 ## Find what this repository asks for
 
@@ -57,6 +57,44 @@ shows what changed, so describe only what a reader wouldn't see there.>
 - <the riskiest file or decision, and why>
 ```
 
+### Ticket
+
+Leave out the part for the other kind.
+
+```text
+Title: <what is different afterwards, in about 60 characters>
+Type: <story, task, or defect>
+
+Why: <the problem, and who has it, in one or two sentences>
+
+For a defect:
+Happens: <what happens, with the exact error text>
+Expected: <what should happen, and where that is specified>
+Steps: <how to get there, and how often it happens>
+Version: <version or commit, and the environment>
+Log pattern: <the messages that identify it, with their time in the trace>
+
+Acceptance criteria:
+1. <a line that a test can fail>
+
+Not part of it: <what somebody could expect, and doesn't get>
+Starting points: <file and line, or component>
+Assumptions: <what was assumed, to be confirmed>
+Open questions: <what only a person can answer>
+```
+
+### Recommendation
+
+The comment that ends a research ticket or a proof of concept on paper. Under 200 words, without the sources.
+
+```text
+Recommendation: <the option, and the reason that decided it>
+Compared: <each option with its strongest point for and against>
+Against it: <the strongest reason, and what would change the decision>
+Open: <what is not settled, and the smallest proof of concept that settles it>
+Sources: <links, only those that a statement above uses>
+```
+
 ### Comment on a defect
 
 Under 150 words.
@@ -69,6 +107,14 @@ Affected: <versions or variants, and since when>
 Workaround: <what to do until it is fixed>
 Severity: <proposal, with its reason>
 Next step: <who does what>
+```
+
+### Review comment
+
+One to three sentences, about the code and not its author.
+
+```text
+<The input or state that triggers it, and the wrong result.> <The line of the ticket, the interface, or the gate that it breaks.> <For must fix: what has to hold instead.>
 ```
 
 ### Reply to a review comment

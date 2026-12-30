@@ -28,7 +28,7 @@ For each area, ask what the shared files assume, and whether it is true here. Gi
 | Runtime | Which model, tool, or subagent was refused or missing? What did the user have to approve, and how often? How long did the run take? |
 | Shared files | Which instruction was missing, wrong, unclear, contradictory, or impossible? |
 
-Then walk through the four workflows on finished work. Only read, and start no loop. Take the last merged change of a feature ticket, the last closed defect, and the last pull request that had review comments. At each step of `/workflow-feature`, `/workflow-defect`, `/pr-reply`, and `/pr-review`, ask whether it would have worked here.
+Then walk through the workflows on finished work. Only read, and start no loop. Take the last merged change of a feature ticket, the last closed defect, and the last pull request that had review comments. At each step of `/workflow-feature`, `/workflow-defect`, `/pr-reply`, and `/pr-review`, ask whether it would have worked here.
 
 ## Leave out what identifies the project
 
@@ -78,9 +78,9 @@ Findings come first by weight, and then by area. One finding is one problem. Wri
 | Gate `dev` | <PASS, FAIL or not possible, with the time of each gate, and which ones were stopped> | |
 | Gate `full` | <not run. How many can run here, and how many only CI can run, by reason> | |
 | Worktree | <PASS, FAIL or not possible, and the time to prepare one> | |
-| Templates | <how many of the four this repository specifies, and where> | |
+| Templates | <how many of them this repository specifies, and where> | |
 | Each `dev` gate can fail | <n of m tried, and the ones that can't by their command> | |
-| Workflows on paper | <which of the four would have worked> | |
+| Workflows on paper | <which of them would have worked> | |
 
 ## Findings
 
