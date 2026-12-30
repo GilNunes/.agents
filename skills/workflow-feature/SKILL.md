@@ -20,7 +20,7 @@ Many runs are wasted on a ticket that is vague, already done, or waiting for som
 
 ## 2. Write the brief
 
-- **Criteria.** Turn each acceptance criterion of the ticket, and each thing that its text asks for beyond them, into at least one line that a command can fail. None may get lost, because the Verifier compares the result with the ticket and not with your list. Add the cases you found, and mark those as yours.
+- **Criteria.** Turn each acceptance criterion of the ticket, and each thing that its text asks for beyond them, into at least one line that a command can fail. None may get lost, because the Verifier compares the result with the ticket and not with your list. Add the cases you found, and mark those as yours. For a refactoring, the lines say which behaviour stays as it is. For a dependency, they name the uses that the update can break.
 - **Units.** Usually one. A person has to review the result in one sitting. If it won't fit, propose how to split the ticket, and start with the first part.
 - **Risk.** If the change touches a risk area from `repo.md`, name it in your reply at the end.
 

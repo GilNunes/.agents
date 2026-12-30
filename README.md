@@ -1,6 +1,6 @@
 # .agents
 
-Global agents for the VS Code Agents window that take a ticket, a defect, or a pull request to a verified result in any repository. The pattern is [Orchestrator-subagent with a Generator-verifier loop](https://claude.com/resources/articles/multi-agent-coordination-patterns): the Orchestrator distributes the work, Claude does it and checks it, GPT-6.2 Sol looks for critical and high problems in code changes, and nothing leaves your machine until you ask for it.
+Global agents for the VS Code Agents window that take a ticket, a defect, or a pull request to a verified result in any repository. The pattern is [Orchestrator-subagent with a Generator-verifier loop](https://claude.com/resources/articles/multi-agent-coordination-patterns): the Orchestrator distributes the work, Claude does it and checks it, GPT-6.2 Sol looks for critical and high problems in code changes, and nothing leaves your machine until you ask for it. A hook enforces that.
 
 **Checked by a Verifier, in up to three attempts**
 
@@ -10,11 +10,12 @@ flowchart LR
   defect([Defect]) --> orc
   comments([PR comment fixes]) --> orc
   review([PR review]) --> ver
+  refactor([Refactor or build]) --> orc
   classDef user fill:#1F1F1F,stroke:#B180D7,stroke-width:2px,color:#B180D7
   classDef orchestrator fill:#1F1F1F,stroke:#59A4F9,stroke-width:2px,color:#59A4F9
   classDef generator fill:#1F1F1F,stroke:#89D185,stroke-width:2px,color:#89D185
   classDef verifier fill:#1F1F1F,stroke:#D18616,stroke-width:2px,color:#D18616
-  class feature,defect,comments,review,you user
+  class feature,defect,comments,review,refactor,you user
   class orc,pr orchestrator
   class gen generator
   class ver verifier
@@ -25,7 +26,7 @@ flowchart LR
 ```mermaid
 flowchart LR
   research([POC or research]) --> orc[Orchestrator] --> gen[Generator] --> you([Your review]) --> pr([PR or comment])
-  docs([Docs or renames]) --> orc
+  docs([Docs or tests]) --> orc
   replies([PR comment replies]) --> orc
   classDef user fill:#1F1F1F,stroke:#B180D7,stroke-width:2px,color:#B180D7
   classDef orchestrator fill:#1F1F1F,stroke:#59A4F9,stroke-width:2px,color:#59A4F9
@@ -48,8 +49,12 @@ flowchart LR
 For VS Code:
 
 ```bash
+mkdir -p ~/.copilot/agents ~/.copilot/hooks
 ln -sf ~/.agents/agents/*.agent.md ~/.copilot/agents/
+ln -sf ~/.agents/hooks/guard.json ~/.copilot/hooks/
 ```
+
+The guard needs `python3`. It holds for every Copilot chat on the machine: a push or a comment goes out only if your last message starts with `ship`, `push`, `create the PR`, `comment on`, `reply to`, `post`, or the like.
 
 Per repository, in a session on `{repo path}/<repo>` with **Branch** and the **orchestrator** agent, like every later session:
 
@@ -74,6 +79,9 @@ Per repository, in a session on `{repo path}/<repo>` with **Branch** and the **o
 | Push, open a draft PR, and wait for CI | `ship` | Orchestrator | PR template, Zuul |
 | Create the PR | `create the PR` | Orchestrator | PR template, `git push`, code host |
 | Comment on the ticket or answer on the PR | `comment on the ticket`, `reply to 1 and 3` | Orchestrator | Defect comment and reply templates, Jira, code host |
+| Fix a defect whose cause isn't proven | `fix anyway` | Generator, Verifier | The diagnosis, the same worktree |
+| Go on after a lost or closed chat | the same command again | Orchestrator | `.agents/runs/<ticket>.md`, worktree |
+| See what the loop costs and finds | open `.agents/runs/log.md` | You | One row for each finished ticket |
 | Confirm a known issue with low confidence | `add it` | Orchestrator | `known-issues.md`, confidence and threshold in percent |
 | Ask how code works | `/how <question>` | Orchestrator, `explore` | Code |
 | Ask why it is that way | `/why <question>` | Orchestrator | Git history, PRs, tickets |

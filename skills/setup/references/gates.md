@@ -1,9 +1,11 @@
 # Find the gates
 
-A gate is a check that a change has to pass. There are two levels:
+A gate is a check that a change has to pass. Each one belongs to one of two levels:
 
-- **`dev`** is the core: what a contributor must pass before a pull request. It is the default.
-- **`full`** is everything you can identify. It runs only when the user asks for it.
+- **`dev`** is the core: what a contributor must pass before a pull request.
+- **`full`** is everything you can identify.
+
+The agents run neither of them by default. They run **`affected`**, which is `dev` limited to what the change can affect, and with a build of the documentation when the change touches that. `lessons.md` says how. `dev` and `full` run when the user asks for them, and `dev` also where `affected` isn't possible.
 
 If you aren't sure about a gate, put it in `full` and tell the user.
 
@@ -11,7 +13,7 @@ If you aren't sure about a gate, put it in `full` and tell the user.
 | --- | --- |
 | It votes, or the contributing guide asks for it. And it runs on an ordinary machine, without secrets, in minutes. Usually that is format, lint, types, build, unit tests, and documentation. | Everything else, such as integration, other platforms, other repositories, packaging, performance, and what doesn't vote |
 
-If one gate takes most of the time of `dev`, leave it in, and ask the user at the end of the setup whether it moves to `full`. The Generator runs it for every unit and every fix, so one slow gate can make the loop useless.
+If one gate takes most of the time of `dev`, leave it in, and ask the user at the end of the setup whether it moves to `full`. Only the slow tests and the documentation are limited in `affected`. Any other gate runs for every unit and every fix, so one slow gate can make the loop useless.
 
 ## 1. List everything that exists
 

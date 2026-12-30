@@ -45,7 +45,7 @@ The Verifier judges the scripts and `repo.md` with these criteria, at the level 
 
 - Creating a worktree gives the same folder when it runs twice, and refuses the name `my-feature`. When the worktree of a review is put on an older commit, the command brings it back to the newest state. For the ID of a ticket that has a branch on the server, it starts from that branch.
 - The `dev` gate passes on the untouched base, in that fresh worktree.
-- The `affected` level selects no slow test for a change that reaches none, and exactly one executable's tests when one test source is touched (`references/lessons.md`).
+- The `affected` level selects no slow test for a change that reaches none, exactly one executable's tests when one test source is touched, and the documentation build when a page is touched. A broken reference in that page makes it fail (`references/lessons.md`).
 - Each `dev` gate has been seen to fail, right after it passed. Break one thing for each, such as the format of a file or the expected value in a test, watch that gate go red, and undo it. A check that has never failed proves nothing. One that still passes reads a stale cache, or it sees only commits. Then commit the break, which is safe because the trial worktree is on no branch. If a gate takes over ten minutes, run its command on the broken part only, such as one test.
 - If the user typed `full`, the `full` gate runs, and prints a line for every gate. That can take hours, so otherwise it doesn't run.
 - The list of gates has a row for every job that CI runs on a change. Count both.
@@ -63,7 +63,7 @@ Tell the user, in this order:
 3. The known issues that are below the threshold, for them to confirm or drop.
 4. Each source: connected, or missing and what to add.
 5. What you couldn't prove or find out, each with your best guess.
-6. What you created beside `repo.md`, and that nothing is committed. To share the setup with the team, they remove the line from `.git/info/exclude` and commit `.agents/`.
+6. What you created beside `repo.md`, and that nothing is committed. To share the setup with the team, they replace the line in `.git/info/exclude` by `/.agents/runs/` and commit the rest of `.agents/`.
 
 ## Dry run
 

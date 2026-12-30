@@ -16,6 +16,7 @@ What you create gets these names, so that the user finds the same things in ever
 | `templates/commit.md`, `templates/pull-request.md`, `templates/defect-comment.md`, `templates/review-reply.md` | each one only if the repository has no file that can be filled in as it is | The texts that other people read |
 | `bin/gate` | only if no command of the repository does what it has to do | Runs the `dev` or the `full` gate |
 | `bin/worktree` | only if no command of the repository does what it has to do | Creates, updates, and removes worktrees |
+| `runs/` | never. The Orchestrator does, at the first ticket | Where each open ticket stands, and `log.md` with one row for each finished one. It stays on this machine |
 
 ## repo.md
 
@@ -26,7 +27,7 @@ What you create gets these names, so that the user finds the same things in ever
 
 `<main>` is the full path of the main clone. Run the gates in the worktree.
 
-- Gate `affected` (the default): `<command> --affected <base>`. It passed locally when <the last line and exit code>. The full proof is CI on the PR's head commit after `ship`.
+- Gate `affected` (the default): `<command> --affected <base>`. It passed locally when <the last line, with `PARTIAL`, and exit code 0>. It builds the documentation when the change touches <paths>. The full proof is CI on the PR's head commit after `ship`.
 - Gate `dev`: `<command>`. It passed when <what it prints or returns then>.
 - Gate `full`: `<command>`. It passed when <what it prints or returns then>.
 - One gate, while building: `<command>`
@@ -106,7 +107,7 @@ A pass has to mean that every gate of the level ran on this commit and none of t
 | --- | --- |
 | `dev` | Runs every gate of the level `dev` |
 | `full` | Runs `dev`, and everything else that can run here |
-| `dev --affected <base>` | Runs every gate of `dev`, with the slow tests limited to those that the change since `<base>` affects (`lessons.md`). The last line says `PARTIAL` |
+| `dev --affected <base>` | This is the level `affected`. Runs every gate of `dev`, with the slow tests limited to those that the change since `<base>` affects, and builds the documentation if the change touches it (`lessons.md`) |
 | `dev <name> …` | Runs only these gates, for use while building |
 | `--list` | Prints every gate, and runs nothing |
 
@@ -120,11 +121,26 @@ REMOTE  integration          needs the lab nodes, zuul.d/jobs.yaml:12
 GATE full FAIL 3f2c9ab71c0de4f5a6b7c8d9e0f1a2b3c4d5e6f7 clean remote=1
 ```
 
+The last line of an `affected` run that passed, and of one that failed:
+
+```text
+GATE affected PARTIAL 3f2c9ab71c0de4f5a6b7c8d9e0f1a2b3c4d5e6f7 clean remote=1
+GATE affected FAIL 3f2c9ab71c0de4f5a6b7c8d9e0f1a2b3c4d5e6f7 clean remote=1
+```
+
 - **It runs in the checkout that it is called from**, and finds its own files from its own path. So it works in every worktree.
 - **One table at the top of the script** holds every gate: its name, level, source, whether it votes, its command, and why it can't run here if that is so. `--list` prints this table.
 - **It runs all of them**, the fast ones first, and never stops at the first failure.
-- **The last line** is `GATE <level> <PASS or FAIL> <full commit> <clean or dirty> remote=<number of gates that only CI can run>`. With chosen names it says `PARTIAL`, so that nobody can mistake it for a pass.
-- **The exit code** is 0 for a pass, 1 when a gate failed, and 2 when a gate couldn't run, such as for a missing tool. A 2 is about the machine and not about the commit. The last line then says `ERROR`.
+- **The last line** is `GATE <level> <result> <full commit> <clean or dirty> remote=<number of gates that only CI can run>`. The level is `affected`, `dev`, or `full`, and `chosen` for a run with names. The result is one of these:
+
+  | Result | Exit code | When |
+  | --- | --- | --- |
+  | `PASS` | 0 | The complete level ran, and nothing failed. Only `dev` and `full` can say it |
+  | `PARTIAL` | 0 | Everything that ran has passed, but the run was `affected` or had chosen names |
+  | `FAIL` | 1 | A gate failed, at any level |
+  | `ERROR` | 2 | No gate failed, but one couldn't run, such as for a missing tool. It is about the machine and not about the commit |
+
+  For a hand-over, `PARTIAL` counts as passed at the level `affected`, and never at the level `chosen`.
 - **A gate that finds nothing to check fails**, such as a test run that collects no tests. A gate that looks only at the change is different: it prints `SKIP` when the change has nothing for it.
 - **A gate never passes on old work.** It may start from an earlier result, such as an incremental build, only if it notices every change. Some caches don't. `python -m compileall` passes a file that broke within a second of the last run, unless it gets `-f`. Sphinx misses a reference that broke in a page that didn't change itself, unless it gets `-E`. A report file of the last run looks like a pass, so delete it first.
 - **`REMOTE` never counts as passed.** A gate that doesn't vote in CI prints `FAIL (not voting)`, and doesn't change the last line.

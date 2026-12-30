@@ -10,16 +10,17 @@ What earlier setups got wrong or found missing, as rules for the gate script and
   2. Write a timestamp file, wait one second, and touch every compiled source and header that changed since the base. For a changed build file in a subdirectory, touch every source in that directory.
   3. Build again. The build tool relinks exactly the test executables that depend on the touched files. With Ninja, header dependencies count, because its deps log records every include.
   4. Run the tests whose executable is newer than the timestamp.
-- **Be conservative where the build can't tell.** These run every slow test: a change to the top-level build files, to the build modules, to vendored code, or to any file that a test may read at run time, such as configuration or test resources. Docs, Markdown, scripts that no test runs, and CI files run none.
+- **Be conservative where the build can't tell.** These run every slow test: a change to the top-level build files, to the build modules, to vendored code, or to any file that a test may read at run time, such as configuration or test resources. Docs, Markdown, scripts that no test runs, and CI files run no slow test.
+- **A change of the documentation builds the documentation.** No test notices a broken page, so a gate that runs none for it proves nothing. `affected` runs the documentation build of CI, with the same command and with warnings as errors if CI has that, as soon as the change touches one of its sources: a page, a file that a page includes, a docstring or comment that it extracts, a diagram, or its configuration. That holds even if the build is only in `full` because it is slow. If the script can't tell, it builds. Without such a change, it prints `SKIP`. If the build can't run here, it prints `REMOTE`, and the reply says that nobody has built the documentation yet. Write into `repo.md` which paths count.
 - **Run the fast tests in full.** Select only within the slow suite. Unit tests that take seconds don't need a selection.
 - **Select CTest tests by number, not by name.** `ctest --show-only=json-v1` lists every test with its command and labels. A test's number is its index plus one. Pass the numbers as `-I 0,0,0,<n>,<n>,...`, written to a file if the list is long. Don't combine `-I` with `-L`, because with a label filter `-I` counts within the filtered set. A regex of test names can exceed CMake's regex size limit.
-- **Prove the selection twice.** Once on a change that should select no slow test, and once with one test source touched, which should select exactly that executable's tests. Write both results into `repo.md`.
+- **Prove the selection.** Once on a change that should select no slow test, and once with one test source touched, which should select exactly that executable's tests. Then prove the documentation: a change of one page builds it, and a broken reference in that page fails. Write the results into `repo.md`.
 
 ## Output of the gate
 
-- **A run that isn't complete never says PASS.** A single gate, a skipped phase, or an affected subset ends with `PARTIAL`. Only the complete level prints `PASS`.
+- **A run that isn't complete never says PASS.** A single gate, a skipped phase, or an affected subset ends with `PARTIAL`, which means that everything that ran has passed. Only the complete level prints `PASS`. A failure is always `FAIL`, also in a subset.
 - **Print the commit and whether the tree is clean** on the last line, so that a result can't be applied to another commit.
-- **Print each phase with its time and its test count,** such as `build 22s; ut-swit 12s (1084 tests, exit 0); swqt none of 632 affected`. That table is how the user sees where the time goes.
+- **Print each phase with its time and its test count,** such as `build 20s; unit 10s (1000 tests, exit 0); integration none of 500 affected; docs built 30s`. That table is how the user sees where the time goes.
 - **A phase that runs no test fails.** A filter that matches nothing must not pass.
 - **Stream test output while it runs,** for example `ctest ... | tee`, and print the exit code. When a container dies in the middle, the log still shows how far it got.
 

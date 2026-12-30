@@ -25,7 +25,7 @@ For work that ends in HTML, CSS, or SVG. The guides are in this folder. Read the
 | Reduced motion, or a finding from an accessibility audit | [accessible-animation](web-animation/accessible-animation.md) |
 | Whether people find, understand, and can use something | [usability-foundations](usability-foundations/guide.md) |
 
-- **Colours come from the company [palette](brand/palette.md)**, including presentations and their diagrams, unless the project ships its own design tokens. Follow its contrast table: navy text on Tier 01 fills except blue.
+- **Colours come from the [palette](brand/palette.md)**, including presentations and their diagrams, unless the project ships its own design tokens. Follow its contrast table: navy text on Tier 01 fills except blue.
 - **A whole new page** needs three things, in this order: better-ui while you build it, better-motion or an animation guide for what should move, and the [checklists](usability-foundations/references/checklists.md) before you call it done.
 - **A review changes nothing.** better-ui, better-motion, and usability-foundations each say how to report.
 - **Use what the project has.** Without a framework or a design to follow, write one HTML file with plain CSS and SVG, and take a library only when CSS can't do the job.

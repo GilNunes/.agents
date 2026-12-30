@@ -29,7 +29,7 @@ Put what you find into the brief. **A matching pattern is a lead, not a result.*
 
 ## 3. Run the loop
 
-Create the worktree and move this chat into it. This is one unit of work. The Generator delivers the diagnosis as its reply, and one Verifier repeats its proofs. Both work in the worktree. They check out the reported version there without a branch, and put the branch back when they finish.
+Create the worktree and move this chat into it. This is one unit of work. The Generator delivers the diagnosis as its reply, and one Verifier repeats its proofs, with `Level: diagnosis` in its brief. Both work in the worktree. They check out the reported version there without a branch, and put the branch back when they finish.
 
 The diagnosis starts with one result. Each result needs its own evidence, as a command or a quote that the Verifier can repeat:
 
@@ -50,17 +50,22 @@ These are the five proofs of a cause:
 - **It ruled something out.** At least one other explanation fitted the symptom. An experiment that could have confirmed it is shown with its output.
 - **It knows the extent:** the commit that introduced it, the versions that have it, and other places with the same fault.
 
-**The confidence is 20% for each proof that the Verifier confirmed.** Put the five into the brief as criteria. A proof that can't be given here, such as a reproduction that needs a vehicle, is left out with its reason, and the Verifier judges that reason. It also looks for an explanation that the diagnosis didn't rule out. A proof that it can't confirm lowers the confidence, and doesn't send the diagnosis back. Only a wrong origin does. For `known`, the confidence is the one of the entry.
+**When the defect can't be reproduced here**, such as one that needs a vehicle, give the reason, and give two of the proofs by trace:
+
+- **It reproduces, by trace.** Each step of the chain shows in the reported trace, with its time and with the line of code that wrote it. And a second, independent trace has the same chain, or a test that puts the component into the state from the trace fails with the reported log pattern.
+- **It flips, by trace.** Traces of the same version that reach the same place without the cause don't have the symptom. Name them.
+
+**The confidence is 20% for each proof that the Verifier confirmed, and 10% for one that it confirmed by trace**, because a trace shows what happened together and not what caused it. So a defect that only happens in a vehicle can get to 80%, if everything else holds. Put the five into the brief as criteria. A proof that can't be given at all is left out with its reason, and the Verifier judges that reason. It also looks for an explanation that the diagnosis didn't rule out. A proof that it can't confirm lowers the confidence, and doesn't send the diagnosis back. Only a wrong origin or a wrong result does. For `known`, the confidence is the one of the entry.
 
 Below the threshold, call the cause "suspected" wherever you write about it, and name what would prove it. The threshold is at the top of the known issues. If there is none, it is 80%.
 
 ## 4. Fix it, if asked
 
-`fix` in the request adds a second unit in the ticket's worktree. It needs a cause that reproduces and flips. If there is none, stop after the diagnosis and say what is missing. The first criterion of the fix is that the reproduction fails on the base and passes on the commit, and stays in the repository as a test. Fix the cause where it is, and not where it shows. The Generator runs the gate, and the Verifier checks the intent.
+`fix` in the request adds a second unit in the ticket's worktree. It needs a cause that reproduces and flips, here or by trace. If there is none, stop after the diagnosis and say what is missing. The user can then type `fix anyway`, and the cause stays "suspected". The first criterion of the fix is that the reproduction fails on the base and passes on the commit, and stays in the repository as a test. Without a reproduction here, that is a test that puts the component into the state from the trace. The reply and the pull request then say what only the vehicle can show. Fix the cause where it is, and not where it shows. The Generator runs the gate, and the Verifier checks the intent.
 
 ## 5. Reply
 
-Give the result, the root cause in one or two sentences with file and line, the confidence with the proofs that are missing, the log pattern, and the workaround.
+Give the result, the root cause in one or two sentences with file and line, the confidence with the proofs that are missing or given by trace, the log pattern, and the workaround.
 
 **The known issue** stays on this machine. From the threshold up, add the entry with its log pattern and its confidence, in the form that the file already has. For an entry that matched, add this ticket and any proof that it lacked. Below the threshold, show the entry in your reply and wait until the user confirms it, such as with `add it`. Only then write it, with the note that they confirmed it.
 
