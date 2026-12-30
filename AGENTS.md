@@ -8,7 +8,7 @@ This file is for agents that change this repository. It is installed at `~/.agen
 - **`repo.md` is the only file of a repository that the agents and workflows may count on.** They find everything else through it. What each thing must be able to do is in `skills/setup/references/contract.md`.
 - **The roles are Orchestrator, Generator, and Verifier**, the names in Anthropic's articles. Don't add an agent for a kind of work, such as a planner, a tester, or a reviewer.
 - **The Verifier never runs on a model from the vendor that wrote the work.** The model IDs are in `agents/*.agent.md`, in the text of `agents/orchestrator.agent.md`, in `skills/how`, in `skills/pr-review`, and as names in the README. Change them together.
-- **The Generator proves its work, the Verifier checks it against the ticket, and CI runs everything.** The Verifier blocks only on a gap or a functional problem that it can show, there is one round of fixes, and the user settles the rest. An 8-line change once took 103 minutes, so don't add a second run, a third round, or a Verifier where the table in `agents/orchestrator.agent.md` has none.
+- **The Orchestrator distributes, the Generator checks its own work, the Verifier looks for critical and high problems, and CI runs everything.** That is the Orchestrator-subagent pattern with a Generator-verifier loop. The Orchestrator never judges the work, changes a verdict, or settles a dispute, because it runs on the vendor of the Generator. There is one round of fixes, and the user settles the rest. An 8-line change once took 103 minutes, so don't add a second run, a third round, or a Verifier where the table in `agents/orchestrator.agent.md` has none.
 - **`skills/principles/SKILL.md` stays word for word as in its source.** To narrow a rule, say so in the agent file.
 - **No file about a ticket.** The ticket is in the tracker, the work is in the worktree, and the rest is in the session. Agents hand over through the prompt and the reply. The user gets a short reply in the session of the worktree, and reviews there with the tools of VS Code.
 - **Nothing leaves the machine until the user asks for it.** A worktree and its branch are called by the ticket ID. A pull request that is reviewed, or that has no ticket, uses its number.
@@ -46,7 +46,7 @@ The reader is a software engineer. Leave out what they know, such as how to upda
 
 Measured on 29 December 2026 on the Copilot runtime 1.0.129, and read in the source of VS Code 1.152:
 
-- When no model of an agent file is available, a subagent runs on the model of the session, and nobody is told. A model that is named in the call is used, or the call fails. So the Orchestrator names it in every call. The models on offer differ between machines: one had Claude Opus 5.5 and not 5.6.
+- When no model of an agent file is available, a subagent runs on the model of the session, and nobody is told. A model that is named in the call is used, or the call fails. So the Orchestrator names it in every call. The models on offer depend on the subscription. This one has Claude Opus 5.5 and Sonnet 5.5, and not 5.6.
 - A subagent sees neither the chat nor the repository's `AGENTS.md`.
 - A subagent's reply of 20,000 characters arrives complete. The runtime saves a much longer one to a temporary file and tells the Orchestrator where.
 - `tools:` leaves out everything that it doesn't name, MCP tools included. So the Generator, the Verifier, and `explore` can't reach the tracker. `general-purpose` can, so nobody starts it.

@@ -1,13 +1,13 @@
 # .agents
 
-Global agents for the VS Code Agents window that take a ticket, a defect, or a pull request to a verified result in any repository. The pattern is [Orchestrator-subagent with a Generator-verifier loop](https://claude.com/resources/articles/multi-agent-coordination-patterns): Claude Opus does the work and proves it, GPT-6.2 Sol checks code changes against the ticket, and nothing leaves your machine until you ask for it.
+Global agents for the VS Code Agents window that take a ticket, a defect, or a pull request to a verified result in any repository. The pattern is [Orchestrator-subagent with a Generator-verifier loop](https://claude.com/resources/articles/multi-agent-coordination-patterns): the Orchestrator distributes the work, Claude does it and checks it, GPT-6.2 Sol looks for critical and high problems in code changes, and nothing leaves your machine until you ask for it.
 
 ```mermaid
 flowchart LR
   feature([Feature]) --> orc[Orchestrator] --> gen[Generator] <--> ver[Verifier] --> you([Your review]) --> pr([PR or comment])
   defect([Defect]) --> orc
   research([POC or research]) --> orc
-  orc --> you
+  gen --> you
   comments([PR comments]) --> orc
   review([PR review]) --> ver
   classDef user fill:#1F1F1F,stroke:#B180D7,stroke-width:2px,color:#B180D7
@@ -41,7 +41,7 @@ Per repository, in a session on `{repo path}/<repo>` with **Branch** and the **o
 | Develop a feature from a ticket | `/workflow-feature <ticket>` | Generator, Verifier | Jira ticket, worktree, gate for the affected tests, commit template |
 | Find the root cause of a defect and triage it | `/workflow-defect <ticket>` | Generator, Verifier | Jira ticket, DLT log pattern, `known-issues.md`, Git history |
 | Triage a defect and fix it | `/workflow-defect <ticket> fix` | Generator, Verifier | The same, plus the reproduction as a test, gate for the affected tests, commit template |
-| Research options for a ticket or a POC, without code | `/workflow-research <ticket or question>` | Orchestrator | Web, code, ticket, a source for each claim |
+| Research options for a ticket or a POC, without code | `/workflow-research <ticket or question>` | Generator | Web, code, ticket, a source for each claim |
 | Answer the comments on your PR | `/pr-reply <PR>` | Generator, and the Verifier if code changed | Open threads, original ticket, worktree, gate for the affected tests, reply template |
 | Review a PR at gate and intent level | `/pr-review <PR>` | One Verifier per level | Gate: CI checks, and the local gate only if they aren't green. Intent: original ticket |
 | Add or leave out the check by a second model | any of these with `verify` or `no verify` | Verifier | Ticket and acceptance criteria |

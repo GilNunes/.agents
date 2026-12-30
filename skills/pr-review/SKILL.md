@@ -30,16 +30,16 @@ Running anything here runs the author's code on this machine. If the pull reques
 
 If the checks are green, start only the Verifier for the intent level.
 
-Otherwise start one Verifier for each level, because they need different context. They share the worktree, so run them one after the other. These models are for work by a person or by Claude. For other authors, replace the model of the author's vendor with `claude-opus-5.6`.
+Otherwise start one Verifier for each level, because they need different context. They share the worktree, so run them one after the other. These models are for work by a person or by Claude. For other authors, replace the model of the author's vendor with `claude-opus-5.5`.
 
 | Level | Model | The question |
 | --- | --- | --- |
 | Gate | `gemini-4-neon` | Does it pass what a contribution here must pass, and did it weaken a check? |
 | Intent | `gpt-6.2-sol` | Does its logic do what the ticket asked, all of it, and nothing else? |
 
-A blocker in a verdict becomes `must fix`. A note becomes `should fix` or a question, or you drop it.
+A blocker in a verdict becomes `must fix`. A note becomes `should fix`, or a question. Put the verdicts together, merge what is in both, and don't add findings of your own.
 
-Then check every finding yourself. Run its input, or follow the path through the code. Drop what you can't confirm, or turn it into a question if it matters. That makes two models behind each comment. In a study of 10,191 pull requests, developers rejected 56% of an AI reviewer's comments, mostly for false positives and for missing the intent.
+Each finding has to be shown by the Verifier that raised it, with an input that it ran or a path that it followed through the code. Ask that Verifier for what is missing, and leave the finding out if it can't give it. In a study of 10,191 pull requests, developers rejected 56% of an AI reviewer's comments, mostly for false positives and for missing the intent.
 
 Leave out style, whatever a linter covers, and what somebody has already said. Finding nothing is a normal result.
 

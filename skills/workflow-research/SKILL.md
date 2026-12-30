@@ -19,24 +19,26 @@ The method is `~/.agents/skills/deep-research/SKILL.md`. Read it first. The resu
 
 ## 2. Collect
 
-Most questions are small: a few options and a few facts. Do sections 2 to 4 of the method yourself.
+Start one Generator for the whole question. It collects, compares, and recommends. Only when the parts are broad and independent, start one for each part, all at once, and one more that puts their tables together and recommends. That is safe here, because they write nothing in the repository.
 
-Only when the parts are broad and independent, start one Generator for each, all at once. That is safe here, because they write nothing in the repository. The brief of each one has the question, the musts, its own part, what the others cover, and this:
+The brief has the question, the musts, the wishes, what you found in the ticket and the tracker, and this:
 
 ```text
-Guide: ~/.agents/skills/deep-research/SKILL.md, sections 2 and 3
-Deliver: the table of claims, and what you couldn't find. No recommendation, no commit.
+Guide: ~/.agents/skills/deep-research/SKILL.md
+Deliver: the complete answer in the form of section 4, and what you couldn't find. No commit.
 ```
+
+For one part of several, it delivers the table of claims from sections 2 and 3, without a recommendation, and the brief says what the others cover.
 
 If a Generator has no tool for the web, search yourself and give it the addresses or the text.
 
-Put the tables together. Where two of them disagree, or a cell of the comparison is empty, send that one question back. Then write the answer in the form of section 4.
+If the answer misses a must, or a cell of the comparison is empty, send that one question back.
 
 ## 3. Check
 
-Before you answer, open the source of each claim that decides the recommendation once more, and look for the strongest reason against it.
+The Generator checks its own answer before it hands over: it opens the source of each claim that decides the recommendation once more, and looks for the strongest reason against it. Put that into the brief.
 
-There is no Verifier, unless the user typed `verify`. That is worth it for a choice that is hard to take back, such as a library that the product will depend on for years. Then start one with `Level: claims`, the ticket, the musts, the complete answer, and the tables of claims. Correct what holds, and show the rest as open. There is one round.
+There is no Verifier, unless the user typed `verify`. That is worth it for a choice that is hard to take back, such as a library that the product will depend on for years. Then start one with `Level: claims`, the ticket, the musts, the complete answer, and the tables of claims. A REJECT goes to the Generator, as in every loop.
 
 ## 4. Reply
 
