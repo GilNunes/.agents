@@ -1,10 +1,3 @@
----
-name: ux-better-ui
-description: "Polish the surfaces and icons of an HTML interface with exact values: border radius, optical alignment, shadows, image outlines, and icon states. Use for /ux-better-ui."
-argument-hint: "<file or component> [review]"
-disable-model-invocation: true
----
-
 # UI polish
 
 This skill holds the visual polish for surfaces and icons, with the exact value each detail takes. It applies once the underlying interaction is sound, and a polish finding never outranks a broken interaction.
@@ -15,9 +8,9 @@ The values below are exact, not ranges to approximate. An outline at `oklch(0 0 
 
 Keep the project's component library, tokens and density. A deliberate and consistent project convention, such as a style with no shadows, is a preference and not a finding. The same detail done two ways within the project is a finding.
 
-Text wrapping, font rendering, tabular numbers and text spacing belong to `better-typography`. Hit areas, keyboard support, ARIA and the reduced-motion requirement belong to `better-accessibility`. Grouping, section spacing, breakpoints and spatial RTL belong to `better-layout`, except directional icon mirroring. Color tokens and contrast measurement belong to `better-colors`. Transitions, enters and exits, icon swaps and every other animation belong to `ux-better-motion`.
+Text wrapping, font rendering, tabular numbers and text spacing belong to `better-typography`. Hit areas, keyboard support, ARIA and the reduced-motion requirement belong to `better-accessibility`. Grouping, section spacing, breakpoints and spatial RTL belong to `better-layout`, except directional icon mirroring. Color tokens and contrast measurement belong to `better-colors`. Transitions, enters and exits, icon swaps and every other animation belong to `better-motion`.
 
-Of these, only `ux-better-motion` is in this repository, at `~/.agents/skills/ux-better-motion/SKILL.md`. What belongs to one of the others is out of scope here. Leave it as it is, and in a review say that nobody checked it.
+Of these, only `better-motion` is in this repository, at `~/.agents/skills/ux/better-motion/guide.md`. What belongs to one of the others is out of scope here. Leave it as it is, and in a review say that nobody checked it.
 
 ## Outer radius equals inner radius plus padding
 

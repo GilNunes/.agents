@@ -1,15 +1,8 @@
----
-name: ux-interaction-design
-description: "Choose and build an interaction pattern for an HTML interface: loading states, toggles, feedback, gestures, page changes, and scroll effects. Most examples are React with Framer Motion. Use for /ux-interaction-design."
-argument-hint: "<interaction, and in which file>"
-disable-model-invocation: true
----
-
 # Interaction Design
 
 Create engaging, intuitive interactions through motion, feedback, and thoughtful state transitions that enhance usability and delight users.
 
-Where a value differs from the one in `~/.agents/skills/ux-better-motion/SKILL.md`, such as a duration, the scale of a press, or a bounce, take the one there.
+Where a value differs from the one in `~/.agents/skills/ux/better-motion/guide.md`, such as a duration, the scale of a press, or a bounce, take the one there.
 
 ## When to Use This Skill
 

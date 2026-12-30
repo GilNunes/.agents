@@ -1,10 +1,3 @@
----
-name: ux-usability-foundations
-description: "Judge or improve how usable an interface is: what looks clickable, feedback, labels, navigation, forms, errors, and recovery. About use in general, not about animation. Use for /ux-usability-foundations."
-argument-hint: "<screen, file, or flow> [review]"
-disable-model-invocation: true
----
-
 # UX Usability Foundations
 
 ## Purpose

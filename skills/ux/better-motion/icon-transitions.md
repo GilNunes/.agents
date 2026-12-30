@@ -1,6 +1,6 @@
 # Icon transitions
 
-Cross-fade recipes for an icon that swaps on a state change, with and without a motion library. Icon weight, color and direction belong to `ux-better-ui`.
+Cross-fade recipes for an icon that swaps on a state change, with and without a motion library. Icon weight, color and direction belong to `better-ui`.
 
 ## Which library
 

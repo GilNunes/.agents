@@ -16,9 +16,9 @@ This file is for agents that change this repository. It is installed at `~/.agen
 - **The Orchestrator ends every reply with its status table.**
 - **A report from `/setup dry-run` is the input for changes here.** The user pastes it. Change a shared file only for what holds for a kind of repository. What holds for one repository belongs in its own `.agents/`. Knowledge about one stack goes into its own file in `skills/setup/references/`, which `/setup` opens only when it finds that stack. Never copy a name from somebody's project into this repository.
 - **A dry run stays under 45 minutes.** One took over two hours in a C++ repository with dozens of CI jobs, and the user had to stop it. What you add to it has to fit.
-- **The `ux-` skills are guides for HTML, CSS, and SVG that other people wrote.** The Orchestrator names one in the brief, and the Generator reads it. The commit that added them is the source with the headers, links, and notes that this repository needs, and without scripts. Corrections come in commits of their own. Run an example before you correct it, and write into the commit what failed.
-- **The name says what a skill is.** `workflow-<name>` sends agents to work on a ticket or a pull request. `ux-<name>` is a guide for HTML, CSS, and SVG.
-- **Every skill has `disable-model-invocation: true`**, so that none of them starts by itself in another chat.
+- **The guides in `skills/ux/` were written by other people.** `ux/SKILL.md` picks among them, and the Orchestrator gives its path to the Generator. The commit that added them is the source with the headers, links, and notes that this repository needs, and without scripts. Corrections come in commits of their own. Run an example before you correct it, and write into the commit what failed.
+- **The name says what a skill is.** `workflow-<name>` sends agents to work on a ticket or a pull request. Everything for HTML, CSS, and SVG is in `ux`.
+- **Every skill has `disable-model-invocation: true`**, so that none of them starts by itself in another chat. The one exception is `ux`, which also starts when somebody asks for HTML or SVG. Its description is in every chat, so keep it short.
 - **Quote a `description` that contains a colon.** Copilot drops a file with a broken header and says nothing.
 - **No emojis**, in files, commits, and in what the agents write.
 
@@ -27,19 +27,19 @@ This file is for agents that change this repository. It is installed at `~/.agen
 The reader is a software engineer. Leave out what they know, such as how to update a clone.
 
 - One diagram, a short setup, the daily usage as a table without text around it, and the references. No images, no other documentation, and no `docs/` folder.
-- The `ux-` skills are not in it.
+- `/ux` is not in it.
 - The diagram is a Mermaid flowchart from left to right, with one or two words in each box: the types of input, the three agents, the user's review, and what is sent. No sentences, no labels on the arrows, and no `/setup`.
 - The colour of a box says who acts. The user is purple, the Orchestrator is blue, the Generator is green, and the Verifier is orange. These are the `charts.*` colours of VS Code on its editor background, `#1F1F1F`. Look at a change in light and in dark mode.
 - Paths are `{repo path}/<repo>` and `{repo path}/<repo>.worktrees`. A ticket is `<ticket>`, and a pull request is `<PR>`. Don't make up names for them.
 
-## Sources of the `ux-` skills
+## Sources of the guides in `skills/ux/`
 
-| Skill | Source | Commit |
+| Guide | Source | Commit |
 | --- | --- | --- |
-| `ux-better-ui`, `ux-better-motion` | [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | `46f3c57` |
-| `ux-interaction-design` | [wshobson/agents](https://github.com/wshobson/agents/tree/main/plugins/ui-design/skills/interaction-design) | `6bd8827` |
-| `ux-usability-foundations` | [hueyexe/frontend-agent-skills](https://github.com/hueyexe/frontend-agent-skills/tree/main/ux-usability-foundations) | `2841c07` |
-| `ux-web-animation` | [iart-ai/web-animation-skills](https://github.com/iart-ai/web-animation-skills). Its nine skills are the guides in `references/`. | `4aeef54` |
+| `better-ui`, `better-motion` | [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | `46f3c57` |
+| `interaction-design` | [wshobson/agents](https://github.com/wshobson/agents/tree/main/plugins/ui-design/skills/interaction-design) | `6bd8827` |
+| `usability-foundations` | [hueyexe/frontend-agent-skills](https://github.com/hueyexe/frontend-agent-skills/tree/main/ux-usability-foundations) | `2841c07` |
+| `web-animation` | [iart-ai/web-animation-skills](https://github.com/iart-ai/web-animation-skills). It is a pack of nine skills. | `4aeef54` |
 
 ## What the runtime does
 

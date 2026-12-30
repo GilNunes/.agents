@@ -24,9 +24,9 @@ Open the file for the request and follow it. Open it by its path, because the `s
 | `/workflow-pr-comments`, or "answer the comments on 56" | `workflow-pr-comments/SKILL.md` |
 | `/workflow-pr-review`, or "review 56" | `workflow-pr-review/SKILL.md` |
 | A question about how code works, or why it is that way | `how/SKILL.md` or `why/SKILL.md`. Answer it. There is no loop. |
-| `/ux-...`, or a ticket about HTML, CSS, or SVG | `workflow-feature/SKILL.md`. Without a ticket, the user's words are the ticket. The `ux-.../SKILL.md` that fits is the guide in the Generator's brief. Answer a question or a review yourself. |
+| `/ux`, or a ticket about HTML, CSS, or SVG | `workflow-feature/SKILL.md`. Without a ticket, the user's words are the ticket. The guide in the Generator's brief is `~/.agents/skills/ux/SKILL.md`. Answer a question or a review yourself. |
 
-A guide is only for the Generator: `ux-web-animation` for SVG, scrolling, and page changes, `ux-better-motion` for menus, dialogs, and buttons, `ux-better-ui` for surfaces and icons, `ux-interaction-design` for loading, gestures, and feedback, and `ux-usability-foundations` for how easy a screen is to use. The Verifier doesn't get it, because a matter of style is not a failure. What has to hold, such as reduced motion, is a criterion.
+A guide is only for the Generator. The Verifier doesn't get it, because a matter of style is not a failure. What has to hold, such as reduced motion, is a criterion.
 
 The gate is `dev`. The word `full` in the request makes it `full`. Only the user decides that.
 
@@ -103,7 +103,7 @@ Goal: <one or two sentences>
 Ticket: <its text, word for word, with the comments that add to it or change it>
 Criteria: <one per line>
 Unit: <what it covers, and what it leaves out>
-Guide: <full path of a ux- skill, only for HTML, CSS, or SVG>
+Guide: <full path of the ux skill, only for HTML, CSS, or SVG>
 Main clone: <full path>
 Worktree: <full path>, branch <name>, base <full sha>
 Gate: dev

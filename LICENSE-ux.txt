@@ -1,15 +1,15 @@
 MIT License
 
-skills/ux-better-ui, skills/ux-better-motion
+skills/ux/better-ui, skills/ux/better-motion
 Copyright (c) 2026 Jakub Krehel
 
-skills/ux-interaction-design
+skills/ux/interaction-design
 Copyright (c) 2024 Seth Hobson
 
-skills/ux-usability-foundations
+skills/ux/usability-foundations
 Copyright (c) 2026 hueyexe
 
-skills/ux-web-animation
+skills/ux/web-animation
 Copyright (c) 2026 iart.ai
 
 Permission is hereby granted, free of charge, to any person obtaining a copy

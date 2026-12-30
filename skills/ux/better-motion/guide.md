@@ -1,10 +1,3 @@
----
-name: ux-better-motion
-description: "Decide what should move in an HTML interface and build it with exact values for duration, easing, scale, and distance: transitions, enters and exits, icon swaps, layout changes, and drag. Use for /ux-better-motion."
-argument-hint: "<file or component> [review]"
-disable-model-invocation: true
----
-
 # Motion
 
 This skill decides whether an element should move and gives the values and recipes for when it should. It covers transitions, springs, enters and exits, icon swaps, shared layout animation, animated height and drag.
@@ -17,9 +10,9 @@ The values come in two kinds. The press scale, the icon cross-fade, the stagger 
 
 Keep the project's motion library, tokens and curves, and match its motion language wherever no principle here gives a value. A deliberate and consistent project convention is a preference and not a finding. That covers a value too, so a project that presses to `0.95` on every button keeps it. The same detail done two ways within the project is a finding.
 
-The reduced-motion requirement, pause controls and the single-pointer alternative to a drag belong to `better-accessibility`. Surfaces, icon weight and color and hover gating belong to `ux-better-ui`. The layout an animation moves between belongs to `better-layout`.
+The reduced-motion requirement, pause controls and the single-pointer alternative to a drag belong to `better-accessibility`. Surfaces, icon weight and color and hover gating belong to `better-ui`. The layout an animation moves between belongs to `better-layout`.
 
-Of these, only `ux-better-ui` is in this repository, at `~/.agents/skills/ux-better-ui/SKILL.md`. For reduced motion and pause controls, read `~/.agents/skills/ux-web-animation/references/accessible-animation.md`. The rest is out of scope here.
+Of these, only `better-ui` is in this repository, at `~/.agents/skills/ux/better-ui/guide.md`. For reduced motion and pause controls, read `~/.agents/skills/ux/web-animation/accessible-animation.md`. The rest is out of scope here.
 
 ## How often it is seen decides whether it moves
 
