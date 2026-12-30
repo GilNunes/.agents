@@ -20,7 +20,7 @@ Many runs are wasted on a ticket that is vague, already done, or waiting for som
 
 ## 2. Write the brief
 
-- **Criteria.** Turn each acceptance criterion of the ticket into at least one line that a command can fail. Add the cases you found, and mark those as yours.
+- **Criteria.** Turn each acceptance criterion of the ticket, and each thing that its text asks for beyond them, into at least one line that a command can fail. None may get lost, because the Verifier compares the result with the ticket and not with your list. Add the cases you found, and mark those as yours.
 - **Units.** Usually one. A person has to review the result in one sitting. If it won't fit, propose how to split the ticket, and start with the first part.
 - **Risk.** If the change touches a risk area from `repo.md`, name it in your reply at the end.
 
@@ -28,7 +28,7 @@ Show the goal, the criteria, and the assumptions in a few lines. Then go on with
 
 ## 3. Run the loop
 
-Create the worktree and move this chat into it. The Generator delivers commits. The Verifier judges both levels, gate and intent.
+Create the worktree and move this chat into it. The Generator delivers commits and runs the gate. One Verifier then checks the intent: is every acceptance criterion met, and is there a functional problem or a gap?
 
 ## 4. Send what the user asks for
 

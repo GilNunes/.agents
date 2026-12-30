@@ -41,7 +41,7 @@ This is one unit of work. In the brief, `Ticket` is the full path of `references
 
 ## 3. Prove
 
-The Verifier judges the intent level with these criteria. It tries the command for reviews on the number of the last merged pull request that has no worktree yet, because that also proves that it can fetch one. Then it checks out the tip of the base in that worktree, without a branch. At the end it removes every worktree and local branch of the trial.
+The Verifier judges the scripts and `repo.md` with these criteria, at the level gate, because here the gate itself is the work. Only a script or a fact that is wrong is a blocker. It tries the command for reviews on the number of the last merged pull request that has no worktree yet, because that also proves that it can fetch one. Then it checks out the tip of the base in that worktree, without a branch. At the end it removes every worktree and local branch of the trial.
 
 - Creating a worktree gives the same folder when it runs twice, and refuses the name `my-feature`. When the worktree of a review is put on an older commit, the command brings it back to the newest state. For the ID of a ticket that has a branch on the server, it starts from that branch.
 - The `dev` gate passes on the untouched base, in that fresh worktree.

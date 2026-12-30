@@ -62,7 +62,7 @@ What you create gets these names, so that the user finds the same things in ever
 
 ## Standing criteria
 
-The Verifier holds every commit to these. One line is one check that can fail.
+The Generator checks every commit against these before it hands over. The Verifier blocks only if a broken one leads to a gap in the ticket or a functional problem. One line is one check that can fail.
 
 - The gate passes on the commit, on a clean tree.
 - Every new or changed behaviour has a test that fails when the change is taken out.

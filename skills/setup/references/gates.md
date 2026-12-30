@@ -11,7 +11,7 @@ If you aren't sure about a gate, put it in `full` and tell the user.
 | --- | --- |
 | It votes, or the contributing guide asks for it. And it runs on an ordinary machine, without secrets, in minutes. Usually that is format, lint, types, build, unit tests, and documentation. | Everything else, such as integration, other platforms, other repositories, packaging, performance, and what doesn't vote |
 
-If one gate takes most of the time of `dev`, leave it in, and ask the user at the end of the setup whether it moves to `full`. Every attempt of the loop runs `dev` at least twice, so one slow gate can make the loop useless.
+If one gate takes most of the time of `dev`, leave it in, and ask the user at the end of the setup whether it moves to `full`. The Generator runs it for every unit and every fix, so one slow gate can make the loop useless.
 
 ## 1. List everything that exists
 

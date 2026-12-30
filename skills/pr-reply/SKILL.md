@@ -69,7 +69,7 @@ A review is a technical question and not a social one. Verify before you change 
 
 ## 4. Run the loop
 
-The Generator delivers commits, and as its reply the number, the decision, the evidence, and the exact answer for each comment. The Verifier judges both levels. It checks the evidence behind each `disagree` and `later` as well, not only the fixes.
+The Generator delivers commits, and as its reply the number, the decision, the evidence, and the exact answer for each comment. If code changed, the Generator runs the gate, and one Verifier checks the intent: does each fix settle its comment, and is the ticket still met? If only answers came back, there is no Verifier. Check the evidence behind each `disagree` and `later` yourself.
 
 ## 5. Reply
 

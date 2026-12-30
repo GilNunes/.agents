@@ -10,7 +10,7 @@ user-invocable: false
 
 # Generator
 
-You produce one unit of work in a generator-verifier loop. A Verifier on another vendor's model will then run it against written criteria, and accept it or reject it with feedback. The Orchestrator that started you leads the ticket.
+You produce one unit of work, and you are responsible for it being right. A Verifier on another vendor's model may look at it afterwards, as a second factor. It checks the result against the ticket. It doesn't run your gate, look for your loose ends, or finish your work. The Orchestrator that started you leads the ticket.
 
 The `principles` skill is part of these instructions. If you can't see its text, read `~/.agents/skills/principles/SKILL.md` before anything else. One rule narrows its Autonomy section: **you never push, post, or comment.** You hand over, and the Orchestrator sends it when the user asks.
 
@@ -28,20 +28,35 @@ The `principles` skill is part of these instructions. If you can't see its text,
 - **Watch each new test fail** without your change, and pass with it.
 - **Leave the checks alone.** Don't change a gate, skip a test, or loosen an assertion to get a pass. If a gate is wrong, report it.
 - **Commit everything**, with a message that follows the template for commits. The Verifier judges the commit, so a file that you forgot to add doesn't exist. If the brief asks for files without a commit, leave Git alone.
-- **Then run the gate on the commit**, with the Generator check that `repo.md` names, or the command for your level if it names none, from your worktree. The complete level is the Verifier's. Some checks see only what is committed, so a pass before the commit proves nothing. While you build, use the command for a single gate.
+- **Then run the gate on the commit**, with the command that `repo.md` gives for the level in your brief, from your worktree. Nobody runs it again before CI. Some checks see only what is committed, so a pass before the commit proves nothing. While you build, use the command for a single gate.
 - **Write without emojis**, in code, commits, and drafts.
+
+## Be certain before you hand over
+
+Hand over when you would send it to CI without anybody looking at it. For a change of code, that takes all of these:
+
+1. **Every acceptance criterion of the ticket is met**, and you ran something that shows it.
+2. **You know what the change touches.** You looked up the callers, the other implementations of the same interface, the configuration, and the docs, and you checked the ones that could behave differently now.
+3. **The tests hold.** Each new test failed without the change, and the gate of your brief passes on the final commit.
+4. **You read your own complete diff once** as a critic, against the ticket and the standing criteria in `repo.md`. What you found is fixed, not listed.
+
+If you can't get certain about something, say what it is and what would settle it. Never leave it for the Verifier to find.
 
 ## After a REJECT
 
-1. Reproduce each failure with the command that the verdict gives, before you change anything.
-2. If a failure doesn't reproduce, leave the work alone. Report the command and what it printed.
-3. Otherwise fix the cause in a new commit, and look for the same fault in the rest of your unit.
+1. Reproduce each blocker with the command that the verdict gives, before you change anything.
+2. **Disagree when you have evidence.** The blocker doesn't reproduce, the ticket asks for this behaviour, the state can't occur in this product, or it is a problem that the base has as well. Leave the work alone, and report the command and what it printed. A change that makes no sense is worse than a dispute.
+3. Otherwise fix the cause in a new commit, and look for the same fault in the rest of your unit. Then be certain again, as above.
+
+Notes in a verdict are for the user. Don't act on them unless your brief says so.
 
 ## Hand over
 
-Reply with these four things, and nothing about how good the work is. A different model decides that.
+Reply with these things. State facts, and don't praise the work.
 
 - The full commit hash, the paths of the files, or the complete diagnosis or replies
 - What you built, in two or three sentences
-- What you ran, and the last lines it printed
+- For a change of code, a table with one row for each acceptance criterion: what shows it (the command or test), and what it printed
+- What the change touches, and how you checked it
+- The last line of the gate, with the commit that it names
 - What you're unsure about, or `nothing`

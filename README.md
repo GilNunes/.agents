@@ -1,12 +1,13 @@
 # .agents
 
-Global agents for the VS Code Agents window that take a ticket, a defect, or a pull request to a verified result in any repository. The pattern is [Orchestrator-subagent with a Generator-verifier loop](https://claude.com/resources/articles/multi-agent-coordination-patterns): Claude Opus does the work, GPT-6.2 Sol has to accept it, and nothing leaves your machine until you ask for it.
+Global agents for the VS Code Agents window that take a ticket, a defect, or a pull request to a verified result in any repository. The pattern is [Orchestrator-subagent with a Generator-verifier loop](https://claude.com/resources/articles/multi-agent-coordination-patterns): Claude Opus does the work and proves it, GPT-6.2 Sol checks code changes against the ticket, and nothing leaves your machine until you ask for it.
 
 ```mermaid
 flowchart LR
   feature([Feature]) --> orc[Orchestrator] --> gen[Generator] <--> ver[Verifier] --> you([Your review]) --> pr([PR or comment])
   defect([Defect]) --> orc
   research([POC or research]) --> orc
+  orc --> you
   comments([PR comments]) --> orc
   review([PR review]) --> ver
   classDef user fill:#1F1F1F,stroke:#B180D7,stroke-width:2px,color:#B180D7
@@ -37,14 +38,17 @@ Per repository, in a session on `{repo path}/<repo>` with **Branch** and the **o
 
 | Activity | Type | Agent responsible | Uses |
 | --- | --- | --- | --- |
-| Develop a feature from a ticket | `/workflow-feature <ticket>` | Generator, Verifier | Jira ticket, worktree, `dev` gate, commit template |
+| Develop a feature from a ticket | `/workflow-feature <ticket>` | Generator, Verifier | Jira ticket, worktree, gate for the affected tests, commit template |
 | Find the root cause of a defect and triage it | `/workflow-defect <ticket>` | Generator, Verifier | Jira ticket, DLT log pattern, `known-issues.md`, Git history |
-| Triage a defect and fix it | `/workflow-defect <ticket> fix` | Generator, Verifier | The same, plus the reproduction as a test, `dev` gate, commit template |
-| Research options for a ticket or a POC, without code | `/workflow-research <ticket or question>` | Generators, Verifier | Web, code, ticket, a source for each claim |
-| Answer the comments on your PR | `/pr-reply <PR>` | Generator, Verifier | Open threads, original ticket, worktree, `dev` gate, reply template |
-| Review a PR at gate and intent level | `/pr-review <PR>` | One Verifier per level | Gate: CI checks, and the `dev` gate only if they aren't green. Intent: original ticket |
-| Run every gate, not only `dev` | any of these with `full` | Verifier | All CI jobs that can run here, such as Zuul `check` and `gate` |
+| Triage a defect and fix it | `/workflow-defect <ticket> fix` | Generator, Verifier | The same, plus the reproduction as a test, gate for the affected tests, commit template |
+| Research options for a ticket or a POC, without code | `/workflow-research <ticket or question>` | Orchestrator | Web, code, ticket, a source for each claim |
+| Answer the comments on your PR | `/pr-reply <PR>` | Generator, and the Verifier if code changed | Open threads, original ticket, worktree, gate for the affected tests, reply template |
+| Review a PR at gate and intent level | `/pr-review <PR>` | One Verifier per level | Gate: CI checks, and the local gate only if they aren't green. Intent: original ticket |
+| Add or leave out the check by a second model | any of these with `verify` or `no verify` | Verifier | Ticket and acceptance criteria |
+| Run every gate, not only the affected tests | any of these with `full` | Generator | All CI jobs that can run here, such as Zuul `check` and `gate` |
 | Ask for a change | feedback on a line in **Changes**, or a message | Generator, Verifier | Your words, the same worktree |
+| Fix something the Verifier only noted | `fix note 2` | Generator | The note, the same worktree |
+| Push, open a draft PR, and wait for CI | `ship` | Orchestrator | PR template, Zuul |
 | Create the PR | `create the PR` | Orchestrator | PR template, `git push`, code host |
 | Comment on the ticket or answer on the PR | `comment on the ticket`, `reply to 1 and 3` | Orchestrator | Defect comment and reply templates, Jira, code host |
 | Confirm a known issue with low confidence | `add it` | Orchestrator | `known-issues.md`, confidence and threshold in percent |
