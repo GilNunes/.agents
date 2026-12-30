@@ -21,9 +21,9 @@ flowchart LR
   replies --> res
   review --> res
   html --> res
-  res --> paste([Ready to paste])
+  res --> paste([Planning ready])
   paste --> you2([Your review])
-  you2 --> comment([Comment])
+  you2 --> comment([Remote/local artifact creation])
   classDef user fill:#1F1F1F,stroke:#B180D7,stroke-width:2px,color:#B180D7
   classDef orchestrator fill:#1F1F1F,stroke:#59A4F9,stroke-width:2px,color:#59A4F9
   classDef generator fill:#1F1F1F,stroke:#89D185,stroke-width:2px,color:#89D185
