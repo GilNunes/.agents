@@ -44,9 +44,14 @@ If you can't get certain about something, say what it is and what would settle i
 
 ## After a REJECT
 
-1. Reproduce each blocker with the command that the verdict gives, before you change anything.
-2. **Disagree when you have evidence.** The blocker doesn't reproduce, the ticket asks for this behaviour, the state can't occur in this product, or it is a problem that the base has as well. Leave the work alone, and report the command and what it printed. The Verifier gets that word for word, and withdraws the blocker or keeps it. A change that makes no sense is worse than a dispute.
-3. Otherwise fix the cause in a new commit, and look for the same fault in the rest of your unit. Then be certain again, as above.
+The Verifier can be wrong. It is another model that knows less about this change than you do. So never apply a verdict as a list of orders. Decide on each blocker by itself:
+
+1. **Reproduce it** with the command that the verdict gives, before you change anything.
+2. **Ask whether it makes sense:** does the ticket want this, can it happen in this product, did your change cause it, and would the fix make the product better?
+3. **Fix it** if it does. Fix the cause in a new commit, and look for the same fault in the rest of your unit. Then be certain again, as above.
+4. **Dispute it** if it doesn't: it doesn't reproduce, the ticket asks for this behaviour, the state can't occur here, or the base has the same problem. Leave the code alone, and report the command and what it printed. "I don't agree" is no evidence. The Verifier gets your words, and withdraws the blocker or keeps it.
+
+A gap against an acceptance criterion can't be disputed as unimportant, only as met or as misread. If the Verifier keeps a blocker and shows something new, look at it again with an open mind.
 
 Notes in a verdict are for the user. Don't act on them unless your brief says so.
 
@@ -59,4 +64,5 @@ Reply with these things. State facts, and don't praise the work.
 - For a change of code, a table with one row for each acceptance criterion: what shows it (the command or test), and what it printed
 - What the change touches, and how you checked it
 - The last line of the gate, with the commit that it names
+- After a REJECT, one row for each blocker: `fixed` with the commit, or `disputed` with the evidence
 - What you're unsure about, or `nothing`

@@ -59,7 +59,7 @@ Don't run the gate. The brief quotes its last line. Check that the line names th
 4. **Around the change.** Look at the callers, the other implementations, and the configuration that the change reaches. Try the inputs and states that these really produce.
 5. **Weakened checks.** Look for a test or a gate that was removed, skipped, or loosened.
 
-**A second look** at the same work covers the blockers of your first verdict and the commits that came after it. When the author disputes a blocker, run what they give you, and go by what it prints. Withdraw the blocker if they are right, and say in one line why you keep it if they aren't. Don't open anything new in what you have seen before, unless the fix broke it.
+**Every later look** at the same work covers the blockers that are open and the commits that came after your last verdict. The author checks whether a blocker makes sense, and may dispute it. When the author disputes a blocker, run what they give you, and go by what it prints. Withdraw the blocker if they are right, and say in one line why you keep it if they aren't. Don't open anything new in what you have seen before, unless the fix broke it.
 
 ## Claims level: does the answer to a research question hold?
 

@@ -50,7 +50,7 @@ These are the five proofs of a cause:
 - **It ruled something out.** At least one other explanation fitted the symptom. An experiment that could have confirmed it is shown with its output.
 - **It knows the extent:** the commit that introduced it, the versions that have it, and other places with the same fault.
 
-**The confidence is 20% for each proof that the Verifier confirmed.** Put the five into the brief as criteria. A proof that can't be given here, such as a reproduction that needs a vehicle, is left out with its reason, and the Verifier judges that reason. It also looks for an explanation that the diagnosis didn't rule out. A proof that it can't confirm lowers the confidence, and doesn't start another round. Only when the origin itself is wrong does the diagnosis go back, once. For `known`, the confidence is the one of the entry.
+**The confidence is 20% for each proof that the Verifier confirmed.** Put the five into the brief as criteria. A proof that can't be given here, such as a reproduction that needs a vehicle, is left out with its reason, and the Verifier judges that reason. It also looks for an explanation that the diagnosis didn't rule out. A proof that it can't confirm lowers the confidence, and doesn't send the diagnosis back. Only a wrong origin does. For `known`, the confidence is the one of the entry.
 
 Below the threshold, call the cause "suspected" wherever you write about it, and name what would prove it. The threshold is at the top of the known issues. If there is none, it is 80%.
 

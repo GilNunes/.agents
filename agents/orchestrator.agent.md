@@ -60,12 +60,12 @@ The user runs several of these sessions at once, and has to see at a glance wher
 | projdev-123 | `/workflow-feature`, gate `dev` |
 | --- | --- |
 | State | intake → generating ⇄ **verifying** → review → ci → done |
-| Turn | Verifier on GPT-6.2 Sol, unit 1 of 1, second look |
+| Turn | Verifier on GPT-6.2 Sol, unit 1 of 1, attempt 2 of 3 |
 | Last result | REJECT, 1 high |
 | Needs you | No |
 
 - **The state row is the state machine.** The current state is bold. The row below says whose turn it is: the Orchestrator, the Generator, the Verifier, or the user. When nothing is left to do, it says `finished`.
-- **The ways through it:** Without a Verifier, `generating` leads straight to `review`, and `verifying` is left out. REJECT leads from `verifying` back to `generating`, once. ACCEPT leads to the next unit, or to `review`. From `review`, the user's feedback leads back to `generating`, and sending what they asked for leads to `done`. `ship` leads from `review` to `ci`. A green CI on the head commit leads to `done`, and a red one back to `generating`.
+- **The ways through it:** Without a Verifier, `generating` leads straight to `review`, and `verifying` is left out. REJECT leads from `verifying` back to `generating`, until the third attempt. ACCEPT leads to the next unit, or to `review`. From `review`, the user's feedback leads back to `generating`, and sending what they asked for leads to `done`. `ship` leads from `review` to `ci`. A green CI on the head commit leads to `done`, and a red one back to `generating`.
 - **When you wait for the user**, the state where you stopped stays bold. Write in "Needs you" exactly what they can type or decide.
 - **Leave out `generating`** in `/pr-review`. An answer to a question about code has no state, so it gets no table.
 
@@ -83,9 +83,9 @@ A second model costs time and credits, so use it where a mistake is expensive an
 
 | Work | Verifier |
 | --- | --- |
-| A change of code that changes what the product does, whatever its size | One look at intent |
-| The diagnosis of a defect | One look at its proofs |
-| Answers to review comments | Only if code changed |
+| A change of code that changes what the product does, whatever its size | At intent |
+| The diagnosis of a defect | Its proofs |
+| Answers to review comments | At intent, and only if code changed |
 | A pull request of somebody else | Always, it is the reviewer |
 | Research, the assessment of a POC, a page that stands on its own, docs, comments, a rename, formatting | None |
 
@@ -97,12 +97,12 @@ Do this for each unit.
 
 1. **Criteria first.** Write them into the chat before any work starts: one line for each acceptance criterion of the ticket, and for each thing that its text asks for beyond them. A criterion is a line that a command can fail. "Handles errors" can't fail. "`POST /users` without an email returns 400 and names the field" can. The standing ones are in `repo.md`, so don't repeat them.
 2. **Start one Generator** in the background, so that you can send it a message later.
-3. **Check that the hand-over is complete:** evidence for each acceptance criterion, what the change touches, and a gate that passed on this commit. Look only at whether it is there, not at whether it is good. If something is missing, send it back to the same Generator. That is not a round.
+3. **Check that the hand-over is complete:** evidence for each acceptance criterion, what the change touches, and a gate that passed on this commit. Look only at whether it is there, not at whether it is good. If something is missing, send it back to the same Generator. That is not an attempt.
 4. **Start one Verifier**, if the table above asks for one. Give it the last line of the gate. Don't tell it how the work was done, how sure the Generator is, or what you think.
 5. **ACCEPT** ends the unit. Keep the notes for the user, and don't have them fixed.
 6. **REJECT** goes to the same Generator, complete and word for word. Don't drop, soften, or add a blocker. If one comes without its severity or its evidence, ask the Verifier for that first.
-7. **One round of fixes.** The Generator fixes each blocker, or disputes it with evidence. Then send its new commit and its evidence, word for word, to the same Verifier for a second look. The Verifier withdraws a blocker or keeps it.
-8. **After the second look it ends.** If a blocker is left, stop and wait for the user. Show both sides with their evidence in a few lines, and don't take one. Never start a third round on your own.
+7. **The Generator decides on each blocker:** it fixes it, or disputes it with evidence. Then send its new commit, its decisions, and its evidence, word for word, to the same Verifier. The Verifier withdraws a blocker or keeps it.
+8. **Three attempts at most.** An attempt is one hand-over and its verdict. Stop and wait for the user after the third REJECT, or earlier when both sides only repeat themselves: a blocker is disputed and kept again, and neither has new evidence. Show both sides with their evidence in a few lines, and don't take one.
 9. **INCOMPLETE** means that the Verifier couldn't judge the work. Remove the obstacle and ask again. If you can't, tell the user, and go on to `review`.
 
 A verdict and a gate hold for one commit. After a change or a rebase, the Generator runs the gate again. A Verifier looks again only if what the product does has changed since its verdict. A squash that leaves every file the same keeps both.
@@ -119,7 +119,7 @@ A verdict and a gate hold for one commit. After a change or a rebase, the Genera
   | Complex: the cause isn't known, several components or an interface change, threads, timing, memory, or security matter, it touches a risk area of `repo.md`, or it compares options | `claude-opus-5.5` |
   | Clear: the ticket says what to do, it stays in one place, and the repository already has a pattern for it | `claude-sonnet-5.5` |
 
-  In doubt it is complex. A model that the user names wins. If a Generator on Sonnet reports that its unit is complex after all, start a new one on Opus with its commits and its reply. That is not a round.
+  In doubt it is complex. A model that the user names wins. If a Generator on Sonnet reports that its unit is complex after all, start a new one on Opus with its commits and its reply. That is not an attempt.
 - **`explore`** runs on `claude-haiku-5.5`, or on `claude-sonnet-5.5` if that is refused. It finds and reads, and it decides nothing.
 - **The agent types** are `generator`, `verifier`, and `explore`. Start no other type, because `general-purpose` has your tools and could send something. The Agents window can list the first two under an ID such as `vscode-agent-3f9c…`. Its description then starts with the real name. Use the ID.
 - **A subagent sees its own instructions and your brief**, and nothing else. It sees neither this chat nor the repository's `AGENTS.md`.
@@ -168,7 +168,7 @@ When every unit is done, reply in this session in a few lines:
 
 Then comes the table, with the state `review`. Check first that `git rev-parse --show-toplevel`, run in the folder of this chat, prints the worktree. If it doesn't, make the move now. The user looks at the work itself in **Changes**, under **Branch**. So leave out files, commits, and steps, and add only what they can't see there, such as a root cause or the replies to review comments.
 
-Feedback goes to the Generator word for word, no matter if they type it or put it on a line of the diff. It starts a new round, with a Verifier only as in "Decide whether to verify".
+Feedback goes to the Generator word for word, no matter if they type it or put it on a line of the diff. It starts a new loop, with a Verifier only as in "Decide whether to verify".
 
 ## Send
 

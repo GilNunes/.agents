@@ -2,23 +2,46 @@
 
 Global agents for the VS Code Agents window that take a ticket, a defect, or a pull request to a verified result in any repository. The pattern is [Orchestrator-subagent with a Generator-verifier loop](https://claude.com/resources/articles/multi-agent-coordination-patterns): the Orchestrator distributes the work, Claude does it and checks it, GPT-6.2 Sol looks for critical and high problems in code changes, and nothing leaves your machine until you ask for it.
 
+**Checked by a Verifier, in up to three attempts**
+
 ```mermaid
 flowchart LR
   feature([Feature]) --> orc[Orchestrator] --> gen[Generator] <--> ver[Verifier] --> you([Your review]) --> pr([PR or comment])
   defect([Defect]) --> orc
-  research([POC or research]) --> orc
-  gen --> you
-  comments([PR comments]) --> orc
+  comments([PR comment fixes]) --> orc
   review([PR review]) --> ver
   classDef user fill:#1F1F1F,stroke:#B180D7,stroke-width:2px,color:#B180D7
   classDef orchestrator fill:#1F1F1F,stroke:#59A4F9,stroke-width:2px,color:#59A4F9
   classDef generator fill:#1F1F1F,stroke:#89D185,stroke-width:2px,color:#89D185
   classDef verifier fill:#1F1F1F,stroke:#D18616,stroke-width:2px,color:#D18616
-  class feature,defect,research,comments,review,you user
+  class feature,defect,comments,review,you user
   class orc,pr orchestrator
   class gen generator
   class ver verifier
 ```
+
+**Without a Verifier**
+
+```mermaid
+flowchart LR
+  research([POC or research]) --> orc[Orchestrator] --> gen[Generator] --> you([Your review]) --> pr([PR or comment])
+  docs([Docs or renames]) --> orc
+  replies([PR comment replies]) --> orc
+  classDef user fill:#1F1F1F,stroke:#B180D7,stroke-width:2px,color:#B180D7
+  classDef orchestrator fill:#1F1F1F,stroke:#59A4F9,stroke-width:2px,color:#59A4F9
+  classDef generator fill:#1F1F1F,stroke:#89D185,stroke-width:2px,color:#89D185
+  class research,docs,replies,you user
+  class orc,pr orchestrator
+  class gen generator
+```
+
+| Agent | Model | Used for |
+| --- | --- | --- |
+| Orchestrator | Claude Sonnet 5.5 | Divides the work, picks the models, passes on results and verdicts |
+| Generator, complex work | Claude Opus 5.5 | Unknown cause, several components, interfaces, threads, memory, security, comparing options |
+| Generator, clear work | Claude Sonnet 5.5 | One place, described in the ticket, with a pattern in the repository |
+| Verifier | GPT-6.2 Sol, or Gemini 4 Neon | Ticket and acceptance criteria, critical and high problems. No gate, no nitpicks |
+| `explore` | Claude Haiku 5.5, or Claude Sonnet 5.5 | Searches code, logs, and history |
 
 ## Setup
 
