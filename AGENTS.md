@@ -8,8 +8,9 @@ This file is for agents that change this repository. It is installed at `~/.agen
 - **This repository is public.** Nothing that says whose work it is used for goes in: no names of companies, products, suites, or components, and no logs.
 - **`repo.md` is the only file of a repository that the agents and workflows may count on.** They find everything else through it. What each thing must be able to do is in `skills/setup/references/contract.md`.
 - **The roles are Orchestrator, Generator, and Verifier**, the names in Anthropic's articles. Don't add an agent for a kind of work, such as a planner, a tester, or a reviewer.
-- **The Verifier never runs on a model from the vendor that wrote the work.** The model IDs are in `agents/*.agent.md`, in the text of `agents/orchestrator.agent.md`, in `skills/how`, in `skills/pr-review`, and as names in the README. Change them together.
+- **The Verifier never runs on a model from the vendor that wrote the work.** The model IDs are in `agents/*.agent.md`, in `opencode/agents/`, in the text of `agents/orchestrator.agent.md`, in `skills/how`, in `skills/pr-review`, and as names in the README. Change them together.
 - **The Orchestrator distributes, the Generator checks its own work, the Verifier looks for critical and high problems, and CI runs everything.** That is the Orchestrator-subagent pattern with a Generator-verifier loop. The Orchestrator never judges the work, changes a verdict, or settles a dispute, because it runs on the vendor of the Generator. There are three attempts at most, and the user settles the rest. That is affordable only because the Verifier runs no gate and reports no nitpicks. The Generator checks whether a blocker makes sense before it changes anything. An 8-line change once took 103 minutes, so don't add a second run of the gate, or a Verifier where the table in `agents/orchestrator.agent.md` has none. Before you change the loop, the models, or that table, ask the user for the `runs/log.md` of their repositories, and name the rows that the change rests on.
+- **The files in `opencode/agents/` hold only a header and what is different in OpenCode.** What a role does stays in `agents/`, and they send the agent there. `generator-clear` and `verifier-gemini` are not new roles. They exist because a call in OpenCode can't name a model.
 - **`skills/principles/SKILL.md` stays word for word as in its source.** To narrow a rule, say so in the agent file.
 - **One file about a ticket, and only the Orchestrator writes it.** It holds the state of the loop, so that a new session can go on, and it is deleted at the end. The ticket is in the tracker, the work is in the worktree, and the rest is in the session. Agents hand over through the prompt and the reply. The user gets a short reply in the session of the worktree, and reviews there with the tools of VS Code.
 - **Nothing leaves the machine until the user asks for it.** A worktree and its branch are called by the ticket ID. A pull request that is reviewed, or that has no ticket, uses its number.
@@ -30,9 +31,9 @@ This file is for agents that change this repository. It is installed at `~/.agen
 
 The reader is a software engineer. Leave out what they know, such as how to update a clone.
 
-- Two diagrams, the table of the models, a short setup, the daily usage as a table without text around it, and the references. No images, no other documentation, and no `docs/` folder.
+- One diagram, the table of the models, a short setup, the daily usage as a table without text around it, and the references. No images, no other documentation, and no `docs/` folder.
 - `/ux` is not in it.
-- The first diagram has the work that a Verifier checks, and the second the work that goes to the user without one. They match the table in `agents/orchestrator.agent.md`. Each is a Mermaid flowchart from left to right, with one or two words in each box: the types of input, the agents, the user's review, and what is sent. No sentences, no labels on the arrows, and no `/setup`.
+- The diagram shows the flow that the Orchestrator applies, and matches the table in `agents/orchestrator.agent.md`. Its inputs are Feature, Defect, PR comment application, PR comment replies, POCs, and PR review, and no others. All of them go to the Orchestrator. The line says which way they take: solid with a Generator and a Verifier, dotted without a Verifier, and thick with only a Verifier. It is a Mermaid flowchart from left to right, with a few words in each box. No sentences, no labels on the arrows, and no `/setup`.
 - The colour of a box says who acts. The user is purple, the Orchestrator is blue, the Generator is green, and the Verifier is orange. These are the `charts.*` colours of VS Code on its editor background, `#1F1F1F`. Look at a change in light and in dark mode.
 - Paths are `{repo path}/<repo>` and `{repo path}/<repo>.worktrees`. A ticket is `<ticket>`, and a pull request is `<PR>`. Don't make up names for them.
 
@@ -59,3 +60,16 @@ Measured on 29 December 2026 on the Copilot runtime 1.0.129, and read in the sou
 - **Changes**, **Create PR**, and **Sync Changes** work on the folder of the session. In a session on a folder, **Create PR** is offered only while the branch has no upstream with commits to push. **Sync Changes** pushes to the upstream, whatever it is.
 - With **Allow all**, VS Code answers its own question, and that of a hook that says `ask`. A hook that says `deny` still holds. [GitHub's reference](https://docs.github.com/en/copilot/reference/hooks-reference) says that a hook that takes too long lets the call through, and that one that crashes refuses it.
 - A hook gets `agentId` only for the call of a subagent. The messages of the user are in `~/.copilot/session-state/<session>/events.jsonl`, and those from a machine have a `source`. The guard relies on both.
+
+## What OpenCode does
+
+Measured on 30 December 2026 with OpenCode 1.19.6 and scripted models. V2 wasn't tried. Its documentation says that it still reads this form of the header.
+
+- A link to a file of `agents/` stops OpenCode from starting, because `model` and `tools` are lists there.
+- It reads `~/.agents/skills` by itself, and each skill is a slash command.
+- The `task` tool can't name a model. A call with the `task_id` of a finished subagent wakes it with its memory.
+- A model that isn't available makes the call fail with "Model not found". It doesn't fall back.
+- The last rule that matches wins, so the order of the lines under `permission` matters. A subagent is refused a push, and the Orchestrator's push asks the user. `opencode run` refuses whatever would ask.
+- With `--auto`, the question is answered with yes. The rules that say `deny` still hold.
+- `opencode run --command` takes the default model and not the one of the agent, so add `-m`.
+- An agent file for the built-in `explore` replaces its whole prompt, so an empty one leaves it without any.

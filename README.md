@@ -1,40 +1,33 @@
 # .agents
 
-Global agents for the VS Code Agents window that take a ticket, a defect, or a pull request to a verified result in any repository. The pattern is [Orchestrator-subagent with a Generator-verifier loop](https://claude.com/resources/articles/multi-agent-coordination-patterns): the Orchestrator distributes the work, Claude does it and checks it, GPT-6.2 Sol looks for critical and high problems in code changes, and nothing leaves your machine until you ask for it. A hook enforces that.
-
-**Checked by a Verifier, in up to three attempts**
+Global agents for the VS Code Agents window and OpenCode that take a ticket, a defect, or a pull request to a verified result in any repository. The pattern is [Orchestrator-subagent with a Generator-verifier loop](https://claude.com/resources/articles/multi-agent-coordination-patterns): the Orchestrator distributes the work, Claude does it and checks it, GPT-6.2 Sol looks for critical and high problems in code changes, and nothing leaves your machine until you ask for it. In VS Code a hook enforces that, and in OpenCode a question to you.
 
 ```mermaid
 flowchart LR
-  feature([Feature]) --> orc[Orchestrator] --> gen[Generator] <--> ver[Verifier] --> you([Your review]) --> pr([PR or comment])
+  feature([Feature]) --> orc[Orchestrator]
   defect([Defect]) --> orc
-  comments([PR comment fixes]) --> orc
-  review([PR review]) --> ver
-  refactor([Refactor or build]) --> orc
+  fixes([PR comment application]) --> orc
+  replies([PR comment replies]) -.-> orc
+  poc([POCs]) -.-> orc
+  review([PR review]) ==> orc
+  orc --> gen[Generator]
+  orc -.-> gen
+  orc ==> ver[Verifier]
+  gen <--> ver
+  gen -.-> you([Your review])
+  ver --> you
+  you --> pr([PR or comment])
   classDef user fill:#1F1F1F,stroke:#B180D7,stroke-width:2px,color:#B180D7
   classDef orchestrator fill:#1F1F1F,stroke:#59A4F9,stroke-width:2px,color:#59A4F9
   classDef generator fill:#1F1F1F,stroke:#89D185,stroke-width:2px,color:#89D185
   classDef verifier fill:#1F1F1F,stroke:#D18616,stroke-width:2px,color:#D18616
-  class feature,defect,comments,review,refactor,you user
+  class feature,defect,fixes,replies,poc,review,you user
   class orc,pr orchestrator
   class gen generator
   class ver verifier
 ```
 
-**Without a Verifier**
-
-```mermaid
-flowchart LR
-  research([POC or research]) --> orc[Orchestrator] --> gen[Generator] --> you([Your review]) --> pr([PR or comment])
-  docs([Docs or tests]) --> orc
-  replies([PR comment replies]) --> orc
-  classDef user fill:#1F1F1F,stroke:#B180D7,stroke-width:2px,color:#B180D7
-  classDef orchestrator fill:#1F1F1F,stroke:#59A4F9,stroke-width:2px,color:#59A4F9
-  classDef generator fill:#1F1F1F,stroke:#89D185,stroke-width:2px,color:#89D185
-  class research,docs,replies,you user
-  class orc,pr orchestrator
-  class gen generator
-```
+Solid: the Generator and the Verifier, in up to three attempts. Dotted: no Verifier. Thick: only the Verifier.
 
 | Agent | Model | Used for |
 | --- | --- | --- |
@@ -56,7 +49,16 @@ ln -sf ~/.agents/hooks/guard.json ~/.copilot/hooks/
 
 The guard needs `python3`. It holds for every Copilot chat on the machine: a push or a comment goes out only if your last message starts with `ship`, `push`, `create the PR`, `comment on`, `reply to`, `post`, or the like.
 
-Per repository, in a session on `{repo path}/<repo>` with **Branch** and the **orchestrator** agent, like every later session:
+For OpenCode, with GitHub Copilot as the provider:
+
+```bash
+mkdir -p ~/.config/opencode/agents
+ln -sf ~/.agents/opencode/agents/*.md ~/.config/opencode/agents/
+```
+
+Start `opencode` in the repository, and pick **orchestrator** with Tab. It finds the skills by itself, and the commands below are the same. With another provider, change the `model:` lines. `opencode models` lists what you have. Don't start it with `--auto`, because that answers yes to every push.
+
+Per repository, in VS Code in a session on `{repo path}/<repo>` with **Branch** and the **orchestrator** agent, like every later session:
 
 - `/setup` writes `{repo path}/<repo>/.agents/`, with `repo.md` as the entry point. Then you correct what is wrong.
 - `/setup dry-run` leaves the repository as it is, and ends with a report without project names for improving this baseline.
