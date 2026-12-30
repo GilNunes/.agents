@@ -36,9 +36,9 @@ Choose Claude Opus at medium effort, open a new chat for each task, and type it:
 | File | What it does |
 | --- | --- |
 | [`instructions.md`](instructions.md) | Principles, autonomy, and how a task runs. In every chat |
-| [`skills/setup`](skills/setup/SKILL.md) | `/setup`: links that page, turns subagents off, and writes your choices to `.git/agent.md` of the repository |
+| [`skills/setup`](skills/setup/SKILL.md) | `/setup`: links that page, turns subagents off, and writes your choices to `AGENTS.md` in the root of the repository |
 
-It stays at these two. When something goes wrong twice, fix it in the repository where it happened, with a test, a check in CI, or a line in its `agent.md`.
+It stays at these two. When something goes wrong twice, fix it in the repository where it happened, with a test, a check in CI, or a line in its `AGENTS.md`.
 
 ## References
 

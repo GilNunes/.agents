@@ -20,26 +20,31 @@ If your `task` tool offers other agents, add them to the list. If a file is ther
 
 ## 2. This repository
 
-Read the CI configuration, the contributing guide, and the last three merged pull requests with their checks. Then ask, as far as it isn't clear:
+Its rules stand in `AGENTS.md` in its root, for every tool and every person who works there. Read it if it exists, with `CLAUDE.md`, `.github/copilot-instructions.md`, the contributing guide, the CI configuration, and the last three merged pull requests with their checks. Then ask, as far as it isn't clear:
 
 - **Check:** what runs here before a push. Offer sets with their minutes, such as "build and the tests of what changed, 8 min" or "only the format check, CI does the rest, 1 min". Documentation gets its own build.
-- **Stop after:** 20, 45, or 90 minutes of work, without the wait for CI.
 - **CI start:** the label or the comment that starts it on a draft.
+- **Contradictions:** one question for each, with both lines as the choices. The answer goes into `AGENTS.md`, and the other file loses its line.
+- **How the file gets in:** a draft pull request (recommended, it holds after the merge), or only on this machine, with `/AGENTS.md` in `.git/info/exclude`. A file that Git tracks already changes only by pull request.
 
-Write the answers to `agent.md` in the folder that `git rev-parse --git-common-dir` prints. Git never commits that file, and every worktree finds it. Use the shell, because editors protect that folder. At most 15 lines, and nothing that the repository says itself:
+Create `AGENTS.md`, or add to it what is missing and keep the rest. Write at most 30 lines of your own, only what an agent has to do differently here, and no overview of the repository. For example:
 
-```text
-Base: main
-Check, code: cmake --build --preset gcc && ctest --preset gcc --no-tests=error -R '<tests of what changed>'
-Check, documentation: make docs
-CI start: comment "recheck" after each push
-CI wait: gh pr checks <number> --watch
-Tickets: <the tool that reads them>
-Stop after: 45 min
+```markdown
+# AGENTS.md
+
+## Check before a push
+
+- Code: `cmake --build --preset gcc && ctest --preset gcc --no-tests=error -R '<tests of what changed>'`, 8 min
+- Documentation: `make docs`, 2 min
+
+## Pull requests
+
+- Base: `main`. The branch is called by the ticket ID.
+- CI starts with the comment `recheck` after each push. Wait with `gh pr checks <number> --watch`.
 ```
 
 ## 3. Try it
 
-Run each `Check` once on the untouched base, in a worktree that you remove afterwards, and write its minutes behind it. Read one real ticket and one pull request. If something isn't connected, say which one command connects it.
+Run each check once on the untouched base, in a worktree that you remove afterwards, and write its minutes behind it. Read one real ticket and one pull request. If something isn't connected, say which one command connects it.
 
-Close with `agent.md` as it is now, and "Start a new chat, and type a task."
+Close with `AGENTS.md` as it is now, the link if it is in a pull request, and "Start a new chat, and type a task."
