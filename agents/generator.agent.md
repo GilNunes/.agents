@@ -1,7 +1,7 @@
 ---
 name: generator
 description: "Produces one unit of work from a written brief: code with its tests, a diagnosis, or drafts of replies. Commits locally and hands over. Never pushes or posts."
-model: ['claude-opus-5.5', 'claude-sonnet-5.5']
+model: ['claude-opus-5.6', 'claude-opus-5.5', 'claude-sonnet-5.5']
 reasoning-effort: medium
 skills: ['principles']
 tools: ['read', 'search', 'edit', 'execute', 'web', 'web_search', 'todo']

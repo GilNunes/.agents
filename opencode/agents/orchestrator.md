@@ -68,11 +68,11 @@ If you can't read them, stop and say so. They were written for VS Code. This is 
 
 - **Each agent has its model and effort in its own file.** A call of `task` can't name them, so give only the agent as `subagent_type`:
 
-  | Work | Agent | Model |
-  | --- | --- | --- |
-  | A unit of work | `generator` | Claude Opus 5.5, medium |
-  | A check, at every level | `verifier` | GPT-6.2 Sol, medium |
-  | A search | `explore` | Claude Haiku 5.5, low |
+  | Work | Agent |
+  | --- | --- |
+  | A unit of work | `generator` |
+  | A check, at every level | `verifier` |
+  | A search | `explore` |
 
   There is no second choice. If a model isn't available, or GPT wrote the work that has to be checked, tell the user and wait.
 

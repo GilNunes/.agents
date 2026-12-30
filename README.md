@@ -31,20 +31,22 @@ Solid: the Generator and the Verifier, in up to three attempts. Dotted: no Verif
 
 | Agent | Indicated model | Token use |
 | --- | --- | --- |
-| **Orchestrator** | **Claude Opus 5.5, medium (default)** | **27%** |
-| | Claude Opus 5.5, low | 12% |
-| | Claude Opus 5.6, medium | 17% |
+| **Orchestrator** | **Claude Opus 5.6, medium (default when available)** | **17%** |
+| | **Claude Opus 5.5, medium (default until then)** | **27%** |
 | | Claude Opus 5.6, low | 15% |
-| **Generator** | **Claude Opus 5.5, medium (default)** | **27%** |
-| | Claude Opus 5.6, medium | 17% |
+| | Claude Opus 5.5, low | 12% |
+| **Generator** | **Claude Opus 5.6, medium (default when available)** | **17%** |
+| | **Claude Opus 5.5, medium (default until then)** | **27%** |
 | | Claude Sonnet 5.6, medium | 16% |
+| | Claude Sonnet 5.5, high | 37% |
 | **Verifier** | **GPT-6.2 Sol, medium (default)** | **8%** |
 | | Gemini 4 Neon, medium | 28% |
 | **`explore`** | **Claude Haiku 5.5, low (default)** | **20%** |
+| | Claude Sonnet 5.6, low | 12% |
 | | Claude Sonnet 5.5, low | 14% |
 | Reference | Claude Opus 5.6, max | 100% |
 
-The agents run on the default in bold. In VS Code, Gemini 4 Neon as the Verifier, and Sonnet 5.5 for the others, step in when the default is refused. The others are for comparison. The percentage says how many output tokens, thinking included, a task takes at that effort, compared with the 200,000 of the reference. It doesn't include the price of a token, and Haiku has the cheapest by far. The numbers are the averages per task of the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/leaderboards/models) v5.1.1 on 30 December 2026.
+The agents run on the default in bold. In VS Code they take Opus 5.6 by themselves once your subscription has it. In OpenCode, change the `model:` lines from 5.5 to 5.6 when `opencode models` lists it. The others are for comparison, or step in when a default is refused. The percentage says how many output tokens, thinking included, a task takes at that effort, compared with the 200,000 of the reference. It doesn't include the price of a token, and Haiku has the cheapest by far. The numbers are the averages per task of the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/leaderboards/models) v5.1.1 on 30 December 2026.
 
 ## Setup
 

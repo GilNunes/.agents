@@ -30,7 +30,7 @@ Running anything here runs the author's code on this machine. If the pull reques
 
 If the checks are green, start only the Verifier for the intent level.
 
-Otherwise start one Verifier for each level, because they need different context. They share the worktree, so run them one after the other. These models are for work by a person or by Claude. For other authors, replace the model of the author's vendor with `claude-opus-5.5`. All of them run at `medium`.
+Otherwise start one Verifier for each level, because they need different context. They share the worktree, so run them one after the other. These models are for work by a person or by Claude. For other authors, replace the model of the author's vendor with `claude-opus-5.6`, or with `claude-opus-5.5` if that is refused. All of them run at `medium`.
 
 | Level | Model | The question |
 | --- | --- | --- |
