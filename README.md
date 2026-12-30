@@ -6,17 +6,12 @@ Global agents for the VS Code Agents window and OpenCode that take a ticket, a d
 flowchart LR
   intake([Intake]) --> orc[Orchestrator]
   orc --> feature(Feature)
-  orc --> fix(Defect fix)
-  orc --> apply(PR comment application)
   orc --> ticket(Ticket creation)
   orc --> defect(Defect analysis)
-  orc --> replies(PR comment replies)
-  orc --> poc(POC without code)
+  orc --> replies(Reply to PR comments)
   orc --> review(PR review)
-  orc --> html(HTML presentation)
+  orc --> html(HTML/POC)
   feature --> gen[Generator]
-  fix --> gen
-  apply --> gen
   gen <--> ver[Verifier]
   ver --> draft([Draft PR])
   draft --> green([Green checks])
@@ -24,7 +19,6 @@ flowchart LR
   ticket --> res[Researcher]
   defect --> res
   replies --> res
-  poc --> res
   review --> res
   html --> res
   res --> paste([Ready to paste])
@@ -41,7 +35,7 @@ flowchart LR
   class gen generator
   class ver verifier
   class res researcher
-  class feature,fix,apply,ticket,defect,replies,poc,review,html type
+  class feature,ticket,defect,replies,review,html type
 ```
 
 | Agent | Indicated model | Credit use |
