@@ -16,8 +16,7 @@ flowchart LR
   ver --> draft([Draft PR])
   draft --> green([Green checks])
   green --> you1([Your review])
-  draft --> red([Red checks])
-  red --> gen
+  green --> gen
   ticket --> res[Researcher]
   defect --> res
   replies --> res
@@ -33,7 +32,7 @@ flowchart LR
   classDef researcher fill:#1F1F1F,stroke:#CCA700,stroke-width:2px,color:#CCA700
   classDef type fill:#1F1F1F,stroke:#CCCCCC,stroke-width:1px,color:#CCCCCC
   class intake,you1,you2 user
-  class orc,draft,green,red,paste,comment orchestrator
+  class orc,draft,green,paste,comment orchestrator
   class gen generator
   class ver verifier
   class res researcher
