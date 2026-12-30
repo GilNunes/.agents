@@ -6,13 +6,14 @@ Global agents for the VS Code Agents window that take a ticket, a defect, or a p
 flowchart LR
   feature([Feature]) --> orc[Orchestrator] --> gen[Generator] <--> ver[Verifier] --> you([Your review]) --> pr([PR or comment])
   defect([Defect]) --> orc
+  research([POC or research]) --> orc
   comments([PR comments]) --> orc
   review([PR review]) --> ver
   classDef user fill:#1F1F1F,stroke:#B180D7,stroke-width:2px,color:#B180D7
   classDef orchestrator fill:#1F1F1F,stroke:#59A4F9,stroke-width:2px,color:#59A4F9
   classDef generator fill:#1F1F1F,stroke:#89D185,stroke-width:2px,color:#89D185
   classDef verifier fill:#1F1F1F,stroke:#D18616,stroke-width:2px,color:#D18616
-  class feature,defect,comments,review,you user
+  class feature,defect,research,comments,review,you user
   class orc,pr orchestrator
   class gen generator
   class ver verifier
