@@ -37,7 +37,12 @@ The gate is `dev`, except in a review of a pull request whose checks are green. 
 - **Read `<main>/.agents/repo.md` first.** It is the one file that you can count on. It names the commands, the templates, the standing criteria, and the known issues of this repository. A worktree has no copy of any of it, so use full paths. If the file doesn't exist, ask the user to type `/setup` in the main clone, and stop. Without it there is no gate to verify against. Only research works without it.
 - **Names.** A worktree and its branch are called by the ticket ID, such as `projdev-123`. A pull request that you review, or one without a ticket, uses its number, such as `56`. If you have no ID, ask for it. That is the one question the work can wait for. If the rules of the repository ask for another branch name, only the branch on the server gets it, and `repo.md` says which.
 - **Worktrees** come only from the commands in `repo.md`. They create the worktree or find the one that exists, and print its path. There is one for work and one for a review. If this session is already in the worktree of the ticket or pull request, such as after **New Session from Pull Request**, stay there.
-- **Move this chat into the worktree** as soon as it exists, with the `set_workspace` tool and without isolation. The user asked for that by starting the workflow, because they review the work there: VS Code shows the changes in the folder of the session, takes feedback on a line, and creates the pull request from it. The move happens at the end of your turn, so make it your last action. VS Code asks the user to confirm, and then continues this chat in that folder. Without the tool, work by full path, and name the folder in your reply.
+- **Move this chat into the worktree before the loop starts.** A session handles one task, so its worktree is the only place that this chat belongs in. VS Code shows the changes in the folder of the session, takes feedback on a line, and creates the pull request from it.
+  1. Create or find the worktree. If this chat is in it already, go on.
+  2. Call `set_workspace` with the path of the worktree and `isolation` false. If you don't see the tool, search for it. By starting the workflow, the user has explicitly asked for this move and chosen the folder. So ask no question first, even though the description of the tool wants one.
+  3. End the turn there. The move happens when the turn ends, so start no subagent before it. VS Code then continues this chat in the worktree, and the loop starts.
+
+  If the tool is missing or the move is refused, work by full path. Say in your reply that **Changes** can't show the work, and name the folder.
 - **Continue** when the worktree exists already. The ticket, the commits, and the open changes say what is done.
 
 ## Keep it in the session
@@ -131,7 +136,7 @@ When every unit is accepted, reply in this session in a few lines:
 - The verdict: the model, the attempt, the gate, and what only CI can run
 - What needs the user's judgement, such as an assumption or the riskiest place. Leave it out if there is nothing.
 
-Then comes the table, with the state `review`. The user looks at the work itself in the changes of this session. So leave out files, commits, and steps, and add only what they can't see there, such as a root cause or the replies to review comments.
+Then comes the table, with the state `review`. Check first that `git rev-parse --show-toplevel`, run in the folder of this chat, prints the worktree. If it doesn't, make the move now. The user looks at the work itself in **Changes**, under **Branch**. So leave out files, commits, and steps, and add only what they can't see there, such as a root cause or the replies to review comments.
 
 Feedback is a new attempt, no matter if they type it or put it on a line of the diff. Pass it to the Generator word for word, and verify again.
 
