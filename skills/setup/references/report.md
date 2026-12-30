@@ -28,7 +28,7 @@ For each area, ask what the shared files assume, and whether it is true here. Gi
 | Runtime | Which model, tool, or subagent was refused or missing? What did the user have to approve, and how often? How long did the run take? |
 | Shared files | Which instruction was missing, wrong, unclear, contradictory, or impossible? |
 
-Then walk through the four workflows on finished work. Only read, and start no loop. Take the last merged change of a feature ticket, the last closed defect, and the last pull request that had review comments. At each step of `/workflow-feature`, `/workflow-defect`, `/workflow-pr-comments`, and `/workflow-pr-review`, ask whether it would have worked here.
+Then walk through the four workflows on finished work. Only read, and start no loop. Take the last merged change of a feature ticket, the last closed defect, and the last pull request that had review comments. At each step of `/workflow-feature`, `/workflow-defect`, `/pr-reply`, and `/pr-review`, ask whether it would have worked here.
 
 ## Leave out what identifies the project
 

@@ -1,6 +1,6 @@
 ---
-name: workflow-pr-review
-description: Review a pull request at two levels. The gate level runs what a contribution must pass, and the intent level compares its logic with the original ticket. Shows every comment before one is posted. Use for /workflow-pr-review with a pull request number.
+name: pr-review
+description: Review a pull request at two levels. The gate level takes the result of CI, or runs the gate when CI isn't green, and the intent level compares its logic with the original ticket. Shows every comment before one is posted. Use for /pr-review with a pull request number.
 argument-hint: "<pull request number> [full]"
 disable-model-invocation: true
 ---
@@ -19,11 +19,18 @@ The pull request is the work, and its author is the generator. So this workflow 
 4. Write one criterion for each thing that the ticket asks for.
 5. Create the worktree with the command for reviews in `repo.md`, and move this chat into it. It holds the pull request merged with the tip of its base, because that is what a gate tests. A conflict is the first finding.
 
-The gate runs the author's code on this machine. If the pull request comes from a fork, ask the user first.
+**Then look at the checks of its newest commit.** They are green when every check that has to pass has finished and passed on that commit. A check that doesn't vote doesn't count, and one that CI skipped because of its own conditions is fine. One that failed, still runs, was cancelled, or never started is not green, and neither is a pull request without checks.
+
+- **Green:** CI has done the gate level. Run neither `dev` nor `full` here, even if the user typed `full`, and say so in the reply.
+- **Not green:** the gate runs here. For a failed check, read the first real error in its log as well.
+
+Running anything here runs the author's code on this machine. If the pull request comes from a fork, ask the user first.
 
 ## 2. Verify both levels
 
-The two levels need different context, so start one Verifier for each. They share the worktree, so run them one after the other. These models are for work by a person or by Claude. For other authors, replace the model of the author's vendor with `claude-opus-5.6`.
+If the checks are green, start only the Verifier for the intent level, and add one criterion to its brief: the change removes, skips, or loosens no test and no gate. It may run single tests to show something, but not the gate.
+
+Otherwise start one Verifier for each level, because they need different context. They share the worktree, so run them one after the other. These models are for work by a person or by Claude. For other authors, replace the model of the author's vendor with `claude-opus-5.6`.
 
 | Level | Model | The question |
 | --- | --- | --- |
@@ -38,7 +45,7 @@ Leave out style, whatever a linter covers, and what somebody has already said. F
 
 Report both levels, even when one has no findings:
 
-- **Gate:** the last line of the gate, each failure with its first real error, and what only CI can run.
+- **Gate:** `CI is green on <commit>, not run here`, or the last line of the gate, each failure with its first real error, and what only CI can run.
 - **Intent:** each thing the ticket asked for, with `done`, `missing`, or `different`, and where. Then each change that nobody asked for.
 - **Comments:**
 

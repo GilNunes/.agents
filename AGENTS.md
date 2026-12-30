@@ -7,7 +7,7 @@ This file is for agents that change this repository. It is installed at `~/.agen
 - **No scripts, in any language, and no hooks.** Nobody knows what a repository uses before `/setup` has looked at it.
 - **`repo.md` is the only file of a repository that the agents and workflows may count on.** They find everything else through it. What each thing must be able to do is in `skills/setup/references/contract.md`.
 - **The roles are Orchestrator, Generator, and Verifier**, the names in Anthropic's articles. Don't add an agent for a kind of work, such as a planner, a tester, or a reviewer.
-- **The Verifier never runs on a model from the vendor that wrote the work.** The model IDs are in `agents/*.agent.md`, in the text of `agents/orchestrator.agent.md`, in `skills/how`, in `skills/workflow-pr-review`, and as names in the README. Change them together.
+- **The Verifier never runs on a model from the vendor that wrote the work.** The model IDs are in `agents/*.agent.md`, in the text of `agents/orchestrator.agent.md`, in `skills/how`, in `skills/pr-review`, and as names in the README. Change them together.
 - **`skills/principles/SKILL.md` stays word for word as in its source.** To narrow a rule, say so in the agent file.
 - **No file about a ticket.** The ticket is in the tracker, the work is in the worktree, and the rest is in the session. Agents hand over through the prompt and the reply. The user gets a short reply in the session of the worktree, and reviews there with the tools of VS Code.
 - **Nothing leaves the machine until the user asks for it.** A worktree and its branch are called by the ticket ID. A pull request that is reviewed, or that has no ticket, uses its number.
@@ -17,7 +17,7 @@ This file is for agents that change this repository. It is installed at `~/.agen
 - **A report from `/setup dry-run` is the input for changes here.** The user pastes it. Change a shared file only for what holds for a kind of repository. What holds for one repository belongs in its own `.agents/`. Knowledge about one stack goes into its own file in `skills/setup/references/`, which `/setup` opens only when it finds that stack. Never copy a name from somebody's project into this repository.
 - **A dry run stays under 45 minutes.** One took over two hours in a C++ repository with dozens of CI jobs, and the user had to stop it. What you add to it has to fit.
 - **The guides in `skills/ux/` were written by other people.** `ux/SKILL.md` picks among them, and the Orchestrator gives its path to the Generator. The commit that added them is the source with the headers, links, and notes that this repository needs, and without scripts. Corrections come in commits of their own. Run an example before you correct it, and write into the commit what failed.
-- **The name says what a skill is.** `workflow-<name>` sends agents to work on a ticket or a pull request. Everything for HTML, CSS, and SVG is in `ux`.
+- **The name says what a skill is.** `workflow-<name>` sends agents to work on a ticket, and `pr-<name>` on a pull request. Everything for HTML, CSS, and SVG is in `ux`.
 - **Every skill has `disable-model-invocation: true`**, so that none of them starts by itself in another chat. The one exception is `ux`, which also starts when somebody asks for HTML or SVG. Its description is in every chat, so keep it short.
 - **Quote a `description` that contains a colon.** Copilot drops a file with a broken header and says nothing.
 - **No emojis**, in files, commits, and in what the agents write.

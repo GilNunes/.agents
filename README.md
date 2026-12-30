@@ -39,8 +39,8 @@ Per repository, in a session on `{repo path}/<repo>` with **Branch** and the **o
 | Develop a feature from a ticket | `/workflow-feature <ticket>` | Generator, Verifier | Jira ticket, worktree, `dev` gate, commit template |
 | Find the root cause of a defect and triage it | `/workflow-defect <ticket>` | Generator, Verifier | Jira ticket, DLT log pattern, `known-issues.md`, Git history |
 | Triage a defect and fix it | `/workflow-defect <ticket> fix` | Generator, Verifier | The same, plus the reproduction as a test, `dev` gate, commit template |
-| Answer the comments on your PR | `/workflow-pr-comments <PR>` | Generator, Verifier | Open threads, original ticket, worktree, `dev` gate, reply template |
-| Review a PR at gate and intent level | `/workflow-pr-review <PR>` | One Verifier per level | Gate: PR merged into its base, `dev` gate. Intent: original ticket |
+| Answer the comments on your PR | `/pr-reply <PR>` | Generator, Verifier | Open threads, original ticket, worktree, `dev` gate, reply template |
+| Review a PR at gate and intent level | `/pr-review <PR>` | One Verifier per level | Gate: CI checks, and the `dev` gate only if they aren't green. Intent: original ticket |
 | Run every gate, not only `dev` | any of these with `full` | Verifier | All CI jobs that can run here, such as Zuul `check` and `gate` |
 | Ask for a change | feedback on a line in **Changes**, or a message | Generator, Verifier | Your words, the same worktree |
 | Create the PR | `create the PR` | Orchestrator | PR template, `git push`, code host |

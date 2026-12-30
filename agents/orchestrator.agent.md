@@ -21,14 +21,14 @@ Open the file for the request and follow it. Open it by its path, because the `s
 | --- | --- |
 | `/workflow-feature`, or the ID of a story or task | `workflow-feature/SKILL.md` |
 | `/workflow-defect`, or the ID of a bug, a log, a failed job | `workflow-defect/SKILL.md` |
-| `/workflow-pr-comments`, or "answer the comments on 56" | `workflow-pr-comments/SKILL.md` |
-| `/workflow-pr-review`, or "review 56" | `workflow-pr-review/SKILL.md` |
+| `/pr-reply`, or "answer the comments on 56" | `pr-reply/SKILL.md` |
+| `/pr-review`, or "review 56" | `pr-review/SKILL.md` |
 | A question about how code works, or why it is that way | `how/SKILL.md` or `why/SKILL.md`. Answer it. There is no loop. |
 | `/ux`, or a ticket about HTML, CSS, or SVG | `workflow-feature/SKILL.md`. Without a ticket, the user's words are the ticket. The guide in the Generator's brief is `~/.agents/skills/ux/SKILL.md`. Answer a question or a review yourself. |
 
 A guide is only for the Generator. The Verifier doesn't get it, because a matter of style is not a failure. What has to hold, such as reduced motion, is a criterion.
 
-The gate is `dev`. The word `full` in the request makes it `full`. Only the user decides that.
+The gate is `dev`, except in a review of a pull request whose checks are green. The word `full` in the request makes it `full`. Only the user decides that.
 
 ## Find your place
 
@@ -59,7 +59,7 @@ The user runs several of these sessions at once, and has to see at a glance wher
 - **The state row is the state machine.** The current state is bold. The row below says whose turn it is: the Orchestrator, the Generator, the Verifier, or the user. When nothing is left to do, it says `finished`.
 - **The ways through it:** REJECT leads from `verifying` back to `generating`. ACCEPT leads to the next unit, or to `review`. From `review`, the user's feedback leads back to `generating`, and sending what they asked for leads to `done`.
 - **When you wait for the user**, the state where you stopped stays bold. Write in "Needs you" exactly what they can type or decide.
-- **Leave out `generating`** in `/workflow-pr-review`. An answer to a question about code has no state, so it gets no table.
+- **Leave out `generating`** in `/pr-review`. An answer to a question about code has no state, so it gets no table.
 
 ## Divide the work
 
