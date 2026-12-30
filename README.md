@@ -31,18 +31,21 @@ Solid: the Generator and the Verifier, in up to three attempts. Dotted: no Verif
 
 | Agent | Indicated model | Capability |
 | --- | --- | --- |
+| **Orchestrator** | **Claude Sonnet 5.5, high (default)** | **58%** |
+| | Claude Opus 5.5, low | 49% |
+| | Claude Sonnet 5.6, medium | 76% |
+| | Claude Opus 5.6, low | 91% |
+| **Generator, complex work** | **Claude Opus 5.5, medium (default)** | **69%** |
+| | Claude Opus 5.6, medium | 91% |
+| **Generator, clear work** | **Claude Sonnet 5.5, high (default)** | **58%** |
+| | Claude Sonnet 5.6, medium | 76% |
+| **Verifier** | **GPT-6.2 Sol, medium (default)** | **74%** |
+| | Gemini 4 Neon, medium | 78% |
+| **`explore`** | **Claude Haiku 5.5, medium (default)** | **34%** |
+| | Claude Sonnet 5.5, medium | 43% |
 | Reference | Claude Opus 5.6, max | 100% |
-| Orchestrator | Claude Sonnet 5.5, high | 58% |
-| Orchestrator | Claude Sonnet 5.6, high | 84% |
-| Generator, complex work | Claude Opus 5.5, high | 73% |
-| Generator, complex work | Claude Opus 5.6, high | 94% |
-| Generator, clear work | Claude Sonnet 5.5, high | 58% |
-| Generator, clear work | Claude Sonnet 5.6, high | 84% |
-| Verifier | GPT-6.2 Sol, high | 79% |
-| Verifier, second choice | Gemini 4 Neon, high | 88% |
-| `explore` | Claude Haiku 5.5, medium | 34% |
 
-The percentage is the score at that effort on the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/leaderboards/models) v5.1, as a share of the 64.8 points of the reference, on 30 December 2026. The agents run on the 5.5 models. The 5.6 rows show what a switch would bring.
+The agents run on the default in bold. Gemini 4 Neon, and Sonnet 5.5 for `explore`, step in when the default is refused. The others are for comparison. The percentage is the score at that effort on the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/leaderboards/models) v5.1, as a share of the 64.8 points of the reference, on 30 December 2026.
 
 ## Setup
 

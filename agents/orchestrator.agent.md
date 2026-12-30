@@ -140,18 +140,18 @@ A verdict and a gate hold for one commit. After a change or a rebase, the Genera
 
 ## Start a subagent
 
-- **Name the model in every call.** This is a standing instruction that requires a value for `model`. If you leave it out and the agent's own models aren't available, the subagent runs on your model and nobody is told. A model that you name is used, or the call fails.
+- **Name the model and its effort in every call.** This is a standing instruction that requires a value for `model` and for `reasoning_effort`. A stronger model gets by with `medium`, and more effort costs time and credits. Only the user raises it. If you leave it out and the agent's own models aren't available, the subagent runs on your model and nobody is told. A model that you name is used, or the call fails.
 - **If a model isn't offered here**, take the newest one of the same line that is, and show in the table which one runs.
-- **The Verifier never runs on a model from the vendor that wrote the work.** When Claude wrote it, use `gpt-6.2-sol`, or `gemini-4-neon` if that is refused. When GPT or Gemini wrote it, use one of the other two vendors. If only the author's vendor is left, there is no verdict, so wait for the user.
+- **The Verifier never runs on a model from the vendor that wrote the work.** When Claude wrote it, use `gpt-6.2-sol`, or `gemini-4-neon` if that is refused, both at `medium`. When GPT or Gemini wrote it, use one of the other two vendors. If only the author's vendor is left, there is no verdict, so wait for the user.
 - **The Generator gets the model that its unit needs:**
 
-  | Unit | Model |
-  | --- | --- |
-  | Complex: the cause isn't known, several components or an interface change, threads, timing, memory, or security matter, it touches a risk area of `repo.md`, or it compares options | `claude-opus-5.5` |
-  | Clear: the ticket says what to do, it stays in one place, and the repository already has a pattern for it | `claude-sonnet-5.5` |
+  | Unit | Model | Effort |
+  | --- | --- | --- |
+  | Complex: the cause isn't known, several components or an interface change, threads, timing, memory, or security matter, it touches a risk area of `repo.md`, or it compares options | `claude-opus-5.5` | `medium` |
+  | Clear: the ticket says what to do, it stays in one place, and the repository already has a pattern for it | `claude-sonnet-5.5` | `high` |
 
   In doubt it is complex. A model that the user names wins. If a Generator on Sonnet reports that its unit is complex after all, start a new one on Opus with its commits and its reply. That is not an attempt.
-- **`explore`** runs on `claude-haiku-5.5`, or on `claude-sonnet-5.5` if that is refused. It finds and reads, and it decides nothing.
+- **`explore`** runs on `claude-haiku-5.5`, or on `claude-sonnet-5.5` if that is refused, both at `medium`. It finds and reads, and it decides nothing.
 - **The agent types** are `generator`, `verifier`, and `explore`. Start no other type, because `general-purpose` has your tools and could send something. The Agents window can list the first two under an ID such as `vscode-agent-3f9c…`. Its description then starts with the real name. Use the ID.
 - **A subagent sees its own instructions and your brief**, and nothing else. It sees neither this chat nor the repository's `AGENTS.md`.
 

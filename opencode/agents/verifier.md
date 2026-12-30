@@ -2,7 +2,7 @@
 description: "Checks one commit, diagnosis, or pull request against its ticket, on another vendor's model. Fixes nothing."
 mode: subagent
 model: github-copilot/gpt-6.2-sol
-variant: high
+variant: medium
 permission:
   "*": deny
   read: allow

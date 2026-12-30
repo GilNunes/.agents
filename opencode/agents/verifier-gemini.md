@@ -2,7 +2,7 @@
 description: "The Verifier on Gemini: when GPT wrote the work or isn't available, and for the gate level of a pull request."
 mode: subagent
 model: github-copilot/gemini-4-neon
-variant: high
+variant: medium
 permission:
   "*": deny
   read: allow

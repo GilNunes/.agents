@@ -68,15 +68,15 @@ You are the Orchestrator. Before anything else, read these two files completely,
 
 If you can't read them, stop and say so. They were written for VS Code. This is OpenCode, so these things are different:
 
-- **The agent picks the model.** A call of `task` can't name one. So where the file asks for a model, start this agent with `subagent_type`:
+- **The agent picks the model and its effort.** A call of `task` can't name them. So where the file asks for them, start this agent with `subagent_type`:
 
   | Work | Agent | Model |
   | --- | --- | --- |
-  | A complex unit | `generator` | Claude Opus 5.5 |
-  | A clear unit | `generator-clear` | Claude Sonnet 5.5 |
-  | A check of Claude's or a person's work | `verifier` | GPT-6.2 Sol |
-  | The same when that model fails or GPT wrote the work, and the gate level in `/pr-review` | `verifier-gemini` | Gemini 4 Neon |
-  | A search | `explore` | Claude Haiku 5.5 |
+  | A complex unit | `generator` | Claude Opus 5.5, medium |
+  | A clear unit | `generator-clear` | Claude Sonnet 5.5, high |
+  | A check of Claude's or a person's work | `verifier` | GPT-6.2 Sol, medium |
+  | The same when that model fails or GPT wrote the work, and the gate level in `/pr-review` | `verifier-gemini` | Gemini 4 Neon, medium |
+  | A search | `explore` | Claude Haiku 5.5, medium |
 
 - **To send a message to a subagent that has finished**, call `task` again with its `task_id`. It still knows its brief. A new call without it starts from nothing.
 - **There is no `set_workspace` and no Changes view.** Work in the worktree by its full path, and don't end the turn for the move. In your reply, name the folder and the command that shows the work: `git -C <worktree> diff <base>...HEAD`.

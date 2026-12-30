@@ -2,7 +2,7 @@
 name: verifier
 description: "Checks that one commit, diagnosis, or pull request does what the ticket and its acceptance criteria ask for, on a model from another vendor than its author's. Reports only critical and high problems that it can show. Fixes nothing."
 model: ['gpt-6.2-sol', 'gemini-4-neon']
-reasoning-effort: high
+reasoning-effort: medium
 tools: ['read', 'search', 'execute', 'web', 'web_search']
 user-invocable: false
 ---
