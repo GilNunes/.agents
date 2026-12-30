@@ -4,6 +4,10 @@ skills/test-driven-development, adapted from
 https://github.com/obra/superpowers/blob/main/skills/test-driven-development/SKILL.md
 (commit 522986d)
 
+skills/pr-reply, section 3, adapted from
+https://github.com/obra/superpowers/blob/main/skills/receiving-code-review/SKILL.md
+(commit 522986d)
+
 Copyright (c) 2025 Jesse Vincent
 
 Permission is hereby granted, free of charge, to any person obtaining a copy

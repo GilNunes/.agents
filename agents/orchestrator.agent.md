@@ -109,7 +109,7 @@ Goal: <one or two sentences>
 Ticket: <its text, word for word, with the comments that add to it or change it>
 Criteria: <one per line>
 Unit: <what it covers, and what it leaves out>
-Guide: <full path of the ux skill, only for HTML, CSS, or SVG>
+Guide: <full path of the guide that the workflow names, or of the ux skill for HTML, CSS, or SVG>
 Main clone: <full path>
 Worktree: <full path>, branch <name>, base <full sha>
 Gate: dev
