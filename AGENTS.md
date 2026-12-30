@@ -4,7 +4,7 @@ This file is for agents that change this repository. It is installed at `~/.agen
 
 ## Rules
 
-- **No scripts, in any language, and no hooks, with one exception.** Nobody knows what a repository uses before `/setup` has looked at it. The exception is `hooks/guard.py`, because a push is the same everywhere. It runs before every tool call of every Copilot session on the machine, so keep it small, and run `python3 hooks/test_guard.py` after each change. The words that open it are also in the section "Send" of the Orchestrator and in the README. Change them together.
+- **No scripts, in any language, and no hooks, with one exception.** Nobody knows what a repository uses before `/setup` has looked at it. The exception is `hooks/guard.py`, because a push is the same everywhere. It runs before every tool call of every Copilot session on the machine, so keep it small, and run `python3 hooks/test_guard.py` after each change. The words that open it are also in the section "Send" of the Orchestrator. Change them together. It works only where `hooks/guard.json` is linked in `~/.copilot/hooks/`, and the README leaves that out.
 - **This repository is public.** Nothing that says whose work it is used for goes in: no names of companies, products, suites, or components, and no logs.
 - **`repo.md` is the only file of a repository that the agents and workflows may count on.** They find everything else through it. What each thing must be able to do is in `skills/setup/references/contract.md`.
 - **The roles are Orchestrator, Generator, and Verifier**, the names in Anthropic's articles. Don't add an agent for a kind of work, such as a planner, a tester, or a reviewer.

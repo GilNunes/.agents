@@ -1,6 +1,6 @@
 # .agents
 
-Global agents for the VS Code Agents window and OpenCode that take a ticket, a defect, or a pull request to a verified result in any repository. The pattern is [Orchestrator-subagent with a Generator-verifier loop](https://claude.com/resources/articles/multi-agent-coordination-patterns): the Orchestrator distributes the work, Claude does it and checks it, GPT-6.2 Sol looks for critical and high problems in code changes, and nothing leaves your machine until you ask for it. In VS Code a hook enforces that, and in OpenCode a question to you.
+Global agents for the VS Code Agents window and OpenCode that take a ticket, a defect, or a pull request to a verified result in any repository. The pattern is [Orchestrator-subagent with a Generator-verifier loop](https://claude.com/resources/articles/multi-agent-coordination-patterns): the Orchestrator distributes the work, Claude does it and checks it, GPT-6.2 Sol looks for critical and high problems in code changes, and nothing leaves your machine until you ask for it.
 
 ```mermaid
 flowchart LR
@@ -52,12 +52,9 @@ The agents run on the default in bold. Gemini 4 Neon, and Sonnet 5.5 for `explor
 For VS Code:
 
 ```bash
-mkdir -p ~/.copilot/agents ~/.copilot/hooks
+mkdir -p ~/.copilot/agents
 ln -sf ~/.agents/agents/*.agent.md ~/.copilot/agents/
-ln -sf ~/.agents/hooks/guard.json ~/.copilot/hooks/
 ```
-
-The guard needs `python3`. It holds for every Copilot chat on the machine: a push or a comment goes out only if your last message starts with `ship`, `push`, `create the PR`, `comment on`, `reply to`, `post`, or the like.
 
 For OpenCode, with GitHub Copilot as the provider:
 
