@@ -1,6 +1,6 @@
 ---
-name: pr-review
-description: Review a pull request at two levels. The gate level runs what a contribution must pass, and the intent level compares its logic with the original ticket. Shows every comment before one is posted. Use for /pr-review with a pull request number.
+name: workflow-pr-review
+description: Review a pull request at two levels. The gate level runs what a contribution must pass, and the intent level compares its logic with the original ticket. Shows every comment before one is posted. Use for /workflow-pr-review with a pull request number.
 argument-hint: "<pull request number> [full]"
 disable-model-invocation: true
 ---

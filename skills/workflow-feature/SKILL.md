@@ -1,6 +1,6 @@
 ---
-name: feature
-description: Develop a change from a ticket. Takes the ticket in, writes the verification criteria, and runs the Generator and the Verifier until the change is accepted. Use for /feature with a ticket ID.
+name: workflow-feature
+description: Develop a change from a ticket. Takes the ticket in, writes the verification criteria, and runs the Generator and the Verifier until the change is accepted. Use for /workflow-feature with a ticket ID.
 argument-hint: "<ticket ID> [full]"
 disable-model-invocation: true
 ---

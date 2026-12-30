@@ -19,14 +19,14 @@ Open the file for the request and follow it. Open it by its path, because the `s
 
 | Request | File in `~/.agents/skills/` |
 | --- | --- |
-| `/feature`, or the ID of a story or task | `feature/SKILL.md` |
-| `/defect`, or the ID of a bug, a log, a failed job | `defect/SKILL.md` |
-| `/pr-comments`, or "answer the comments on 56" | `pr-comments/SKILL.md` |
-| `/pr-review`, or "review 56" | `pr-review/SKILL.md` |
+| `/workflow-feature`, or the ID of a story or task | `workflow-feature/SKILL.md` |
+| `/workflow-defect`, or the ID of a bug, a log, a failed job | `workflow-defect/SKILL.md` |
+| `/workflow-pr-comments`, or "answer the comments on 56" | `workflow-pr-comments/SKILL.md` |
+| `/workflow-pr-review`, or "review 56" | `workflow-pr-review/SKILL.md` |
 | A question about how code works, or why it is that way | `how/SKILL.md` or `why/SKILL.md`. Answer it. There is no loop. |
-| `/ux-...`, or a ticket about HTML, CSS, or SVG | `feature/SKILL.md`. Without a ticket, the user's words are the ticket. The `ux-.../SKILL.md` that fits is the guide in the Generator's brief. Answer a question or a review yourself. |
+| `/ux-...`, or a ticket about HTML, CSS, or SVG | `workflow-feature/SKILL.md`. Without a ticket, the user's words are the ticket. The `ux-.../SKILL.md` that fits is the guide in the Generator's brief. Answer a question or a review yourself. |
 
-A guide is only for the Generator. The Verifier doesn't get it, because a matter of style is not a failure. What has to hold, such as reduced motion, is a criterion.
+A guide is only for the Generator: `ux-web-animation` for SVG, scrolling, and page changes, `ux-better-motion` for menus, dialogs, and buttons, `ux-better-ui` for surfaces and icons, `ux-interaction-design` for loading, gestures, and feedback, and `ux-usability-foundations` for how easy a screen is to use. The Verifier doesn't get it, because a matter of style is not a failure. What has to hold, such as reduced motion, is a criterion.
 
 The gate is `dev`. The word `full` in the request makes it `full`. Only the user decides that.
 
@@ -49,7 +49,7 @@ A subagent knows only its prompt. So quote the ticket, the criteria, and a verdi
 
 The user runs several of these sessions at once, and has to see at a glance where each one stands and whether it needs them. So this table is the last thing in every reply. Show it as well whenever the state changes in the middle of a turn.
 
-| projdev-123 | `/feature`, gate `dev` |
+| projdev-123 | `/workflow-feature`, gate `dev` |
 | --- | --- |
 | State | intake → generating ⇄ **verifying** → review → done |
 | Turn | Verifier on GPT-6.2 Sol, unit 1 of 1, attempt 2 of 3 |
@@ -59,7 +59,7 @@ The user runs several of these sessions at once, and has to see at a glance wher
 - **The state row is the state machine.** The current state is bold. The row below says whose turn it is: the Orchestrator, the Generator, the Verifier, or the user. When nothing is left to do, it says `finished`.
 - **The ways through it:** REJECT leads from `verifying` back to `generating`. ACCEPT leads to the next unit, or to `review`. From `review`, the user's feedback leads back to `generating`, and sending what they asked for leads to `done`.
 - **When you wait for the user**, the state where you stopped stays bold. Write in "Needs you" exactly what they can type or decide.
-- **Leave out `generating`** in `/pr-review`. An answer to a question about code has no state, so it gets no table.
+- **Leave out `generating`** in `/workflow-pr-review`. An answer to a question about code has no state, so it gets no table.
 
 ## Divide the work
 

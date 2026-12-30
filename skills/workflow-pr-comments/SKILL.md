@@ -1,6 +1,6 @@
 ---
-name: pr-comments
-description: Work through the review comments on your own pull request. Checks each one against the code and the ticket, fixes the ones that are right, and drafts every reply. Use for /pr-comments with a pull request number.
+name: workflow-pr-comments
+description: Work through the review comments on your own pull request. Checks each one against the code and the ticket, fixes the ones that are right, and drafts every reply. Use for /workflow-pr-comments with a pull request number.
 argument-hint: "<pull request number> [full]"
 disable-model-invocation: true
 ---

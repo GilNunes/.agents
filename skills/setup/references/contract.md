@@ -94,7 +94,7 @@ Threshold: 80%. An entry with less confidence is added only after the user has c
 - Tickets: <ID and date of every defect that had it>
 ```
 
-`~/.agents/skills/defect/SKILL.md` says how the confidence is counted. Every entry needs a source, and an empty list is better than a guess. What you take over from the tracker or the documentation follows the same threshold, so collect the entries below it and ask the user.
+`~/.agents/skills/workflow-defect/SKILL.md` says how the confidence is counted. Every entry needs a source, and an empty list is better than a guess. What you take over from the tracker or the documentation follows the same threshold, so collect the entries below it and ask the user.
 
 ## The gate commands
 

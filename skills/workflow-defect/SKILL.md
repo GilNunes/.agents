@@ -1,6 +1,6 @@
 ---
-name: defect
-description: Find the root cause of a defect and triage it against the known issues. Starts from a ticket and its logs, and has another model repeat every proof. Fixes it only when asked. Use for /defect.
+name: workflow-defect
+description: Find the root cause of a defect and triage it against the known issues. Starts from a ticket and its logs, and has another model repeat every proof. Fixes it only when asked. Use for /workflow-defect.
 argument-hint: "<ticket ID, log file or job link> [fix] [full]"
 disable-model-invocation: true
 ---
@@ -67,4 +67,4 @@ Give the result, the root cause in one or two sentences with file and line, the 
 ## 6. Send what the user asks for
 
 - **The comment on the ticket**, in the template for defects that `repo.md` names.
-- **The pull request of a fix**, as in `~/.agents/skills/feature/SKILL.md`.
+- **The pull request of a fix**, as in `~/.agents/skills/workflow-feature/SKILL.md`.
