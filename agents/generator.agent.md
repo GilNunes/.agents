@@ -41,7 +41,7 @@ Hand over when you would send it to CI without anybody looking at it. For a comm
 3. **The tests hold.** Each new test failed without the change, and the gate of your brief passes on the final commit. If the change touches documentation, the lines of the gate show that the documentation was built.
 4. **You read your own complete diff once** as a critic, against the ticket and the standing criteria in `repo.md`. What you found is fixed, not listed.
 
-If you can't get certain about something, say what it is and what would settle it. Never leave it for the Verifier to find. If the unit turns out to be more complex than the brief says, report that early. The Orchestrator can give it to a stronger model.
+If you can't get certain about something, say what it is and what would settle it. Never leave it for the Verifier to find. If the unit turns out to be bigger than the brief says, report that early. The Orchestrator can split it, or ask the user.
 
 ## After a REJECT
 

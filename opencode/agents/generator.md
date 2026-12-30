@@ -1,5 +1,5 @@
 ---
-description: "Produces one complex unit of work from a written brief. Commits locally, and never pushes or posts."
+description: "Produces one unit of work from a written brief. Commits locally, and never pushes or posts."
 mode: subagent
 model: github-copilot/claude-opus-5.5
 variant: medium

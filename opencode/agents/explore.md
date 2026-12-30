@@ -2,7 +2,7 @@
 description: "Searches code, logs, and history, and answers with file and line. Changes nothing and decides nothing."
 mode: subagent
 model: github-copilot/claude-haiku-5.5
-variant: medium
+variant: low
 permission:
   "*": deny
   read: allow

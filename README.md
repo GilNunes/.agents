@@ -31,21 +31,20 @@ Solid: the Generator and the Verifier, in up to three attempts. Dotted: no Verif
 
 | Agent | Indicated model | Token use |
 | --- | --- | --- |
-| **Orchestrator** | **Claude Sonnet 5.5, high (default)** | **37%** |
+| **Orchestrator** | **Claude Opus 5.5, medium (default)** | **27%** |
 | | Claude Opus 5.5, low | 12% |
-| | Claude Sonnet 5.6, medium | 16% |
-| | Claude Opus 5.6, low | 15% |
-| **Generator, complex work** | **Claude Opus 5.5, medium (default)** | **27%** |
 | | Claude Opus 5.6, medium | 17% |
-| **Generator, clear work** | **Claude Sonnet 5.5, high (default)** | **37%** |
+| | Claude Opus 5.6, low | 15% |
+| **Generator** | **Claude Opus 5.5, medium (default)** | **27%** |
+| | Claude Opus 5.6, medium | 17% |
 | | Claude Sonnet 5.6, medium | 16% |
 | **Verifier** | **GPT-6.2 Sol, medium (default)** | **8%** |
 | | Gemini 4 Neon, medium | 28% |
-| **`explore`** | **Claude Haiku 5.5, medium (default)** | **35%** |
-| | Claude Sonnet 5.5, medium | 19% |
+| **`explore`** | **Claude Haiku 5.5, low (default)** | **20%** |
+| | Claude Sonnet 5.5, low | 14% |
 | Reference | Claude Opus 5.6, max | 100% |
 
-The agents run on the default in bold. Gemini 4 Neon, and Sonnet 5.5 for `explore`, step in when the default is refused. The others are for comparison. The percentage says how many output tokens, thinking included, a task takes at that effort, compared with the 200,000 of the reference. It doesn't include the price of a token. The numbers are the averages per task of the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/leaderboards/models) v5.1.1 on 30 December 2026.
+The agents run on the default in bold. In VS Code, Gemini 4 Neon as the Verifier, and Sonnet 5.5 for the others, step in when the default is refused. The others are for comparison. The percentage says how many output tokens, thinking included, a task takes at that effort, compared with the 200,000 of the reference. It doesn't include the price of a token, and Haiku has the cheapest by far. The numbers are the averages per task of the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/leaderboards/models) v5.1.1 on 30 December 2026.
 
 ## Setup
 
