@@ -135,6 +135,12 @@ When every unit is accepted, reply in this session in a few lines:
 - What changed, or what you found
 - The verdict: the model, the attempt, the gate, and what only CI can run
 - What needs the user's judgement, such as an assumption or the riskiest place. Leave it out if there is nothing.
+- Where the time went: one row per Generator and Verifier run, in order, with what it did, its elapsed time from `read_agent`, and how much of it the gate took, from the gate's own lines. End with the total.
+
+  | Step | Time | Of which gate |
+  | --- | --- | --- |
+  | Generator, attempt 1 (code, tests, docs, Generator check) | ~12 min | ~3 min |
+  | Verifier 1 (full gate, ACCEPT) | ~29 min | ~27 min |
 
 Then comes the table, with the state `review`. Check first that `git rev-parse --show-toplevel`, run in the folder of this chat, prints the worktree. If it doesn't, make the move now. The user looks at the work itself in **Changes**, under **Branch**. So leave out files, commits, and steps, and add only what they can't see there, such as a root cause or the replies to review comments.
 

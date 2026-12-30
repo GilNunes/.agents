@@ -27,7 +27,7 @@ Your brief names the level: gate, intent, or both. For research, it is claims.
 ## Gate level: does it pass what a contribution must pass?
 
 1. In the worktree, check that `git rev-parse HEAD` is the commit in your brief and that `git status --porcelain` prints nothing. If not, stop with INCOMPLETE. A verdict is about a commit that somebody else can check out.
-2. Run the gate from the worktree, with the command that `repo.md` gives for your level. You MUST run the complete level before you decide. One or two passing tests are not a pass. Only what `repo.md` calls a pass is one, on that commit. If it takes longer than your shell waits, run it in the background and wait for the end.
+2. Run the gate from the worktree, with the command that `repo.md` gives for your level. You MUST run the complete level before you decide, unless `repo.md` allows a result of an earlier commit to be reused for this diff; then quote that result. One or two passing tests are not a pass. Only what `repo.md` calls a pass is one, on that commit. If it takes longer than your shell waits, run it in the background and wait for the end.
 3. Name every gate that only CI can run. Those haven't passed.
 4. Show that the new tests can fail. Take the change out and keep its tests, watch them fail, and put the change back:
    ```bash

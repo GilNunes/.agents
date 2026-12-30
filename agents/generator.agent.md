@@ -28,7 +28,7 @@ The `principles` skill is part of these instructions. If you can't see its text,
 - **Watch each new test fail** without your change, and pass with it.
 - **Leave the checks alone.** Don't change a gate, skip a test, or loosen an assertion to get a pass. If a gate is wrong, report it.
 - **Commit everything**, with a message that follows the template for commits. The Verifier judges the commit, so a file that you forgot to add doesn't exist. If the brief asks for files without a commit, leave Git alone.
-- **Then run the gate on the commit**, with the command for your level, from your worktree. Some checks see only what is committed, so a pass before the commit proves nothing. While you build, use the command for a single gate.
+- **Then run the gate on the commit**, with the Generator check that `repo.md` names, or the command for your level if it names none, from your worktree. The complete level is the Verifier's. Some checks see only what is committed, so a pass before the commit proves nothing. While you build, use the command for a single gate.
 - **Write without emojis**, in code, commits, and drafts.
 
 ## After a REJECT
