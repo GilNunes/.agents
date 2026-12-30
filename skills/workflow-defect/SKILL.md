@@ -41,7 +41,7 @@ The diagnosis starts with one result. Each result needs its own evidence, as a c
 These are the five proofs of a cause:
 
 - **It names the origin.** The cause is the first place where the system did something wrong, with file and line, and with the chain from there to the symptom. The part that reports the error is named separately from the part that causes it. Without this proof there is no cause.
-- **It reproduces.** One command fails with the reported log pattern on the reported version. It runs without the retries of the gate, because they hide a defect that comes and goes. For such a defect, give the rate, such as 1 in 20 runs. Its test or script is a commit on the ticket's branch, so that the user can run it too.
+- **It reproduces.** One command fails with the reported log pattern on the reported version. It runs without the retries of the gate, because they hide a defect that comes and goes. For such a defect, give the rate, such as 1 in 20 runs. Its test or script stands in the basis, complete, so that the user can run it too.
 - **It flips.** Without the cause the symptom is gone. With the cause back, the symptom is back. If it came once in 20 runs, "gone" takes 60 runs without it.
 - **It ruled something out.** At least one other explanation fitted the symptom. An experiment that could have confirmed it is shown with its output.
 - **It knows the extent:** the commit that introduced it, the versions that have it, and other places with the same fault.
@@ -61,6 +61,12 @@ Below the threshold, call the cause "suspected" wherever you write about it, and
 
 ## 5. Show it and ask
 
-Show the comment for the ticket ready to paste, with the result, the root cause, the confidence with the proofs that are missing or given by trace, and the workaround. Below it comes the basis: each proof with its evidence, and the log pattern. Then ask whether to post it as a comment on the ticket. If the cause reproduces and flips, say that `fix` goes on with the fix.
+Show the comment for the ticket ready to paste, with the result, the root cause, the confidence with the proofs that are missing or given by trace, and the workaround. Below it comes the basis: each proof with its evidence, and the log pattern. Then ask what to create, as in the research route:
 
-**The known issue** stays on this machine. From the threshold up, add the entry with its log pattern and its confidence, in the form that the file already has. For an entry that matched, add this ticket and any proof that it lacked. Below the threshold, show the entry in your reply and wait until the user confirms it, such as with `add it`. Only then write it, with the note that they confirmed it.
+- a. Remote: the comment on the ticket
+- b. Local: the entry in the known issues, which you show as well, with its log pattern and its confidence. Say so if it is below the threshold.
+- c. Local: the reproduction as a commit on the ticket's branch, if there is one
+
+If the cause reproduces and flips, say that `fix` goes on with the fix. If the user typed `fix` at the start, go on with it, and ask about the rest at the end.
+
+**The known issue** stays on this machine, in the form that the file already has. For an entry that matched, propose to add this ticket and any proof that it lacked. An entry below the threshold gets the note that the user confirmed it.

@@ -32,4 +32,4 @@ If the answer misses a must, or a cell of the comparison is empty, send that one
 
 ## 3. Show it and ask
 
-Show the text ready to paste, and below it the complete answer, because it is the work. Mark what no source settled. If there is a ticket, ask whether to post the text as a comment on it. The step after that is the user's: `/workflow-feature <ticket>` builds the proof of concept.
+Show the text ready to paste, and below it the complete answer, because it is the work. Mark what no source settled. Then ask what to create, as in the research route: a comment on the ticket, if there is one, or a local file with the complete answer. The step after that is the user's: `/workflow-feature <ticket>` builds the proof of concept.

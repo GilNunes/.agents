@@ -32,6 +32,6 @@ Create the worktree and move this chat into it. This is the code route. The Gene
 
 ## 4. Bring it to a green pull request
 
-As soon as the Verifier accepts, open the draft pull request in the template that `repo.md` names, start its pipeline, and stay with it until the checks are green. Say in it which gates only CI could run. The user reviews it after that, with the small findings in this session.
+As soon as the Verifier accepts, open the draft pull request in the template that `repo.md` names, start its pipeline, and stay with it until the checks are green. A red check goes back to the Generator with its log, and the fix goes through the Verifier again. Say in it which gates only CI could run. The user reviews it after that, with the small findings in this session.
 
 **A comment on the ticket**, if the user asks for it: what was done, with a link to the pull request, in under 100 words.

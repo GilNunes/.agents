@@ -32,4 +32,4 @@ Quote the user's words and what you found, and name the template for tickets as 
 
 ## 4. Show it and ask
 
-Show the text ready to paste, as in the research route, and ask: "Should I create this ticket in <tracker>?" After a yes, report its link and its ID. The next step is the user's: `/workflow-feature <ID>`.
+Show the text ready to paste, and ask what to create, as in the research route: the ticket in the tracker, or a local file with the text. After a yes, report its link and its ID, or its path. The next step is the user's: `/workflow-feature <ID>`.

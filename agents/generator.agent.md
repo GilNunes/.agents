@@ -58,12 +58,22 @@ The Verifier can be wrong. It is another model that knows less about this change
 
 1. **Reproduce it** with the command that the verdict gives, before you change anything. If the verdict gives a path through the code instead, follow it step by step.
 2. **Ask whether it makes sense:** does the ticket want this, can it happen in this product, did your change cause it, and would the fix make the product better?
-3. **Fix it** if it does. Write the test that shows it, fix the cause in a new commit, and look for the same fault in the rest of your unit. Then do steps 3 and 4 again.
+3. **Fix it** if it does. Write the test that shows it, fix the cause in a new commit, and look for the same fault in the rest of your unit. Then validate and review again, as in the sections 3 and 4 above.
 4. **Dispute it** if it doesn't: it doesn't reproduce, the ticket asks for this behaviour, the state can't occur here, or the base has the same problem. Leave the code alone, and report the command and what it printed, or the step of the path that can't happen and why. "I don't agree" is no evidence. The Verifier gets your words, and withdraws the blocker or keeps it.
 
 A gap against an acceptance criterion can't be disputed as unimportant, only as met or as misread. If the Verifier keeps a blocker and shows something new, look at it again with an open mind.
 
 Notes in a verdict are for the user. Don't act on them unless your brief says so.
+
+## After red checks
+
+CI ran everything on your commit, and something failed. Your brief quotes the job and its log. Your gate passed, so find out what CI does differently, and don't guess from the last line of the log.
+
+1. **Find the first real error**, and the command that the job ran.
+2. **Reproduce it here** with that command, as `repo.md` describes it. If it can't run here, such as on another platform, follow the error through the code, and say that only CI can show the fix.
+3. **Decide whose fault it is.** If your change caused it, fix the cause in the code, with a test if a test can hold it, and never in the check. If it fails without your change too, or it comes and goes, show that, and leave the code alone.
+4. **Look for the same fault** in the rest of your unit, so that the next run doesn't find it.
+5. **Validate and review again**, as in the sections 3 and 4 above, and hand over. Say what your gate missed, so that it can catch it next time.
 
 ## Hand over
 
@@ -75,4 +85,5 @@ Reply with these things. State facts, and don't praise the work.
 - What the change touches, and how you checked it
 - The last line of the gate, with the commit that it names
 - After a REJECT, one row for each blocker: `fixed` with the commit, or `disputed` with the evidence
+- After red checks, one row for each failed job: the cause, and `fixed` with the commit, or `not from this change` with the evidence
 - What you're unsure about, or `nothing`

@@ -1,6 +1,6 @@
 ---
 name: pr-reply
-description: Work through the review comments on your own pull request. The Researcher checks each one against the code and the ticket and drafts every reply, and the Generator fixes the ones that are right. Use for /pr-reply with a pull request number.
+description: Work through the review comments on your own pull request. The Researcher checks each one against the code and the ticket and drafts every reply. After your review, the Generator applies the changes, and the replies are posted. Use for /pr-reply with a pull request number.
 argument-hint: "<pull request number> [full]"
 disable-model-invocation: true
 ---
@@ -63,24 +63,24 @@ A review is a technical question and not a social one. Verify before you change 
 | "I'll fix that right away", before you checked it | Nothing yet. Check it first. |
 | A long apology after you were wrong | "You were right: I checked X, and it does Y. Fixed in <commit>." |
 
-## 4. Apply the ones that need a change
+## 4. Show it and ask
 
-If a comment has `fix`, or a `clarify` that changes a line, go on with the code route. The comments, word for word, are the ticket, together with the original one. If none has, leave this out.
+Show the answers as the Researcher's table, with every row. Nothing has changed and nothing is posted yet. Then ask one question: which rows should you carry out, `all` or the numbers? For a row with `fix`, or a `clarify` that changes a line, that means the change, a push to the pull request, and the answer. For the others it means the answer.
 
-These are the criteria for the Generator and the Verifier:
+## 5. Apply the changes
+
+If a row that the user named needs a change, go on with the code route. The comments, word for word, are the ticket, together with the original one. These are the criteria for the Generator and the Verifier:
 
 - Each comment is settled in every place of this pull request that has the same problem, and each one is its own commit.
 - Nothing changed that no comment asked for, and the original ticket is still met.
 - The order: first what breaks something or is a security risk, then the simple ones, then the complex ones. One comment at a time, each with its test.
 
-If the Generator shows that a comment can't be applied as decided, send that one back to the Researcher once, with the evidence, for a new decision and a new answer. After the ACCEPT, put the hash of each commit into its answer. That is the only thing you change in it. Then push the commits to the pull request the way `repo.md` says for after a review, start its pipeline, and wait for green checks, as in "Open the draft pull request" of the Orchestrator. Usually the new commits go on top, and nothing on the server is rewritten. If this repository wants the one commit amended, that takes a force push, so ask first, and use `--force-with-lease`.
+As soon as the Verifier accepts, push the commits to the pull request the way `repo.md` says for after a review, start its pipeline, and wait for green checks, as in "Open the draft pull request" of the Orchestrator. Usually the new commits go on top, and nothing on the server is rewritten. If this repository wants the one commit amended, that takes a force push, so ask first, and use `--force-with-lease`.
 
-## 5. Show the answers and ask
+If the Generator shows that a comment can't be applied as decided, send that one back to the Researcher once, with the evidence, for a new decision and a new answer. Show that row again before you post it.
 
-Show the answers as the Researcher's table, with every row, and the commit in the answer. After a change, the small findings of the Verifier come below it. Then ask one question: should you post `all` of the answers, or only the numbers that they name?
+## 6. Post the answers
 
-## 6. Send what the user asks for
-
-Post each answer in its own thread. They go out under the user's name.
+When the checks are green, or at once if no row needs a change, put the hash of each commit into its answer. That is the only thing you change in it. Then post each answer that the user named in its own thread. They go out under the user's name. Reply with the links and the small findings of the Verifier.
 
 Leave the threads open. Whoever raised a point decides whether it is settled.

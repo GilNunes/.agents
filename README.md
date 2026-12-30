@@ -1,6 +1,6 @@
 # .agents
 
-Global agents for the VS Code Agents window and OpenCode that take a ticket, a defect, or a pull request to a verified result in any repository. The pattern is [Orchestrator-subagent with a Generator-verifier loop](https://claude.com/resources/articles/multi-agent-coordination-patterns): the Orchestrator takes a request in and distributes it. Code goes to the Generator, with a Verifier from another vendor, and ends in a draft pull request with green checks before you review it. Everything else goes to the Researcher, and ends in a text that is ready to paste. Nothing but that draft leaves your machine until you ask for it.
+Global agents for the VS Code Agents window and OpenCode that take a ticket, a defect, or a pull request to a verified result in any repository. The pattern is [Orchestrator-subagent with a Generator-verifier loop](https://claude.com/resources/articles/multi-agent-coordination-patterns): the Orchestrator takes a request in and distributes it. Code goes to the Generator, with a Verifier from another vendor, and ends in a draft pull request with green checks before you review it. Everything else goes to the Researcher, who shows you the finished text or the plan. After your review, it is created remotely or locally. Nothing but that draft leaves your machine until you ask for it.
 
 ```mermaid
 flowchart LR
@@ -16,6 +16,8 @@ flowchart LR
   ver --> draft([Draft PR])
   draft --> green([Green checks])
   green --> you1([Your review])
+  draft --> red([Red checks])
+  red --> gen
   ticket --> res[Researcher]
   defect --> res
   replies --> res
@@ -31,7 +33,7 @@ flowchart LR
   classDef researcher fill:#1F1F1F,stroke:#CCA700,stroke-width:2px,color:#CCA700
   classDef type fill:#1F1F1F,stroke:#CCCCCC,stroke-width:1px,color:#CCCCCC
   class intake,you1,you2 user
-  class orc,draft,green,paste,comment orchestrator
+  class orc,draft,green,red,paste,comment orchestrator
   class gen generator
   class ver verifier
   class res researcher
@@ -92,20 +94,19 @@ Per repository, in VS Code in a session on `{repo path}/<repo>` with **Branch** 
 | Take the draft away after your review | `mark it ready` | Orchestrator | A PR that others can review |
 | Fix one of the small findings | `fix 2` | Generator, Verifier | A new commit, and green checks again |
 | Ask for a change | feedback on a line in **Changes**, or a message | Generator, Verifier | A new commit, and green checks again |
-| Write a ticket | `/workflow-ticket <what it is about>` | Researcher | The ticket ready to paste, and the question to create it |
+| Write a ticket | `/workflow-ticket <what it is about>` | Researcher | The ticket ready to paste, and then in the tracker |
 | Find the root cause of a defect | `/workflow-defect <ticket>` | Researcher | The defect comment ready to paste, with its confidence in percent |
 | Find it and fix it | `/workflow-defect <ticket> fix` | Researcher, then Generator and Verifier | The same, and a draft PR as for a feature |
 | Fix a defect whose cause isn't proven | `fix anyway` | Generator, Verifier | A draft PR as for a feature |
-| Answer the comments on your PR | `/pr-reply <PR>` | Researcher, and Generator and Verifier for the changes | A table with the line and the answer for each comment, and green checks for the changes |
+| Answer the comments on your PR | `/pr-reply <PR>` | Researcher, and after your review Generator and Verifier for the changes | A table with the line and the answer for each comment, and then the changes and the answers on the PR |
 | Review a PR at gate and intent level | `/pr-review <PR>` | Researcher | A table with the line and the text of each comment |
 | Research options, or a POC without code | `/workflow-research <ticket or question>` | Researcher | A recommendation ready to paste, with its sources |
-| Make a simple HTML presentation | `/ux <what it shows>` | Researcher | The path of the page |
-| Post what was shown | `yes`, `all`, or `1 and 3` | Orchestrator | The link |
+| Make a simple HTML presentation | `/ux <what it shows>` | Researcher | The plan of the page, and then its path |
+| Create what was shown | `a`, `all`, or `1 and 3` | Orchestrator | The link or the path |
 | Run every gate, not only the affected tests | code with `full` | Generator | All CI jobs that can run here, such as Zuul `check` and `gate` |
 | Leave out the Verifier | code with `no verify` | Generator | `not verified`, and the question whether to open the draft PR |
 | Go on after a lost or closed chat | the same command again | Orchestrator | The state from `.agents/runs/<ticket>.md` |
 | See what the loop costs and finds | open `.agents/runs/log.md` | You | One row for each finished ticket |
-| Confirm a known issue with low confidence | `add it` | Orchestrator | A new entry in `known-issues.md` |
 | Ask how code works | `/how <question>` | Orchestrator, `explore` | An explanation |
 | Ask why it is that way | `/why <question>` | Orchestrator | The reasons, from the Git history, PRs, and tickets |
 | Research a question without the agents | `/deep-research <question>` | The agent of the chat | An answer with its sources |

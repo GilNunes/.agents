@@ -55,4 +55,4 @@ Leave out style, whatever a linter covers, and what somebody has already said. F
 
 ## 4. Show it and ask
 
-Show the table as it came, with the result of both levels in two lines above it. Then ask one question: should you post `all` of them, or only the numbers that they name, and as a comment, an approval, or a request for changes? Without a word about that, it is a comment. Post them as one review, with each comment on its line. Never push to the author's branch.
+Show the table as it came, with the result of both levels in two lines above it. Then ask one question: should you post `all` of them, or only the numbers that they name, and as a comment, an approval, or a request for changes? A local file with the table is the other choice. Without a word about that, it is a comment. Post them as one review, with each comment on its line. Never push to the author's branch.
