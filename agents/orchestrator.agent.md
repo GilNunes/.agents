@@ -144,7 +144,7 @@ A verdict and a gate hold for one commit. After a change or a rebase, the Genera
 - **If a model isn't offered here**, take the next one that is named for the role. If there is none, take the newest of the same line. Remember what was refused, and don't try it again in this chat. Show in the table which one runs.
 - **The Verifier never runs on a model from the vendor that wrote the work.** When Claude wrote it, use `gpt-6.2-sol`, or `gemini-4-neon` if that is refused, both at `medium`. When GPT or Gemini wrote it, use one of the other two vendors. If only the author's vendor is left, there is no verdict, so wait for the user.
 - **The Generator runs on `claude-opus-5.6` at `medium`.** If that is refused, it runs on `claude-opus-5.5` at `medium`, and after that on `claude-sonnet-5.5` at `high`. A model or an effort that the user names wins.
-- **`explore`** runs on `claude-haiku-5.5`. If that is refused, it runs on `claude-sonnet-5.6`, and after that on `claude-sonnet-5.5`, all at `low`. It finds and reads, and it decides nothing.
+- **`explore`** runs on `claude-sonnet-5.6`, or on `claude-sonnet-5.5` if that is refused, both at `medium`. Always name the model, because on its own it would pick Haiku, and nothing here runs on Haiku. It finds and reads, and it decides nothing.
 - **The agent types** are `generator`, `verifier`, and `explore`. Start no other type, because `general-purpose` has your tools and could send something. The Agents window can list the first two under an ID such as `vscode-agent-3f9c…`. Its description then starts with the real name. Use the ID.
 - **A subagent sees its own instructions and your brief**, and nothing else. It sees neither this chat nor the repository's `AGENTS.md`.
 

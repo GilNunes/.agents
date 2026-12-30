@@ -29,24 +29,25 @@ flowchart LR
 
 Solid: the Generator and the Verifier, in up to three attempts. Dotted: no Verifier. Thick: only the Verifier.
 
-| Agent | Indicated model | Token use |
+| Agent | Indicated model | Credit use |
 | --- | --- | --- |
-| **Orchestrator** | **Claude Opus 5.6, medium (default when available)** | **17%** |
-| | **Claude Opus 5.5, medium (default until then)** | **27%** |
-| | Claude Opus 5.6, low | 15% |
-| | Claude Opus 5.5, low | 12% |
-| **Generator** | **Claude Opus 5.6, medium (default when available)** | **17%** |
-| | **Claude Opus 5.5, medium (default until then)** | **27%** |
-| | Claude Sonnet 5.6, medium | 16% |
-| | Claude Sonnet 5.5, high | 37% |
-| **Verifier** | **GPT-6.2 Sol, medium (default)** | **8%** |
-| | Gemini 4 Neon, medium | 28% |
-| **`explore`** | **Claude Haiku 5.5, low (default)** | **20%** |
-| | Claude Sonnet 5.6, low | 12% |
-| | Claude Sonnet 5.5, low | 14% |
+| **Orchestrator** | **Claude Opus 5.6, medium (default when available)** | **14%** |
+| | **Claude Opus 5.5, medium (default until then)** | **25%** |
+| | Claude Opus 5.6, low | 12% |
+| | Claude Opus 5.5, low | 10% |
+| **Generator** | **Claude Opus 5.6, medium (default when available)** | **14%** |
+| | **Claude Opus 5.5, medium (default until then)** | **25%** |
+| | Claude Sonnet 5.6, medium | 6% |
+| | Claude Sonnet 5.5, high | 17% |
+| **Verifier** | **GPT-6.2 Sol, medium (default)** | **4%** |
+| | Gemini 4 Neon, medium | 19% |
+| **`explore`** | **Claude Sonnet 5.6, medium (default when available)** | **6%** |
+| | **Claude Sonnet 5.5, medium (default until then)** | **8%** |
 | Reference | Claude Opus 5.6, max | 100% |
 
-The agents run on the default in bold. In VS Code they take Opus 5.6 by themselves once your subscription has it. In OpenCode, change the `model:` lines from 5.5 to 5.6 when `opencode models` lists it. The others are for comparison, or step in when a default is refused. The percentage says how many output tokens, thinking included, a task takes at that effort, compared with the 200,000 of the reference. It doesn't include the price of a token, and Haiku has the cheapest by far. The numbers are the averages per task of the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/leaderboards/models) v5.1.1 on 30 December 2026.
+The agents run on the default in bold. In VS Code they take the 5.6 models by themselves once your subscription has them. In OpenCode, change the `model:` lines from 5.5 to 5.6 when `opencode models` lists them. The others are for comparison, or step in when a default is refused.
+
+The percentage says how many Copilot credits a task costs, compared with the reference. That takes about 1,160 credits, so 1% is about 12. It is the average cost per task on the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/leaderboards/models) v5.1, with all tokens at the prices of [Copilot](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing), on 30 December 2026. A ticket adds up the runs of all its agents, and `.agents/runs/log.md` has what yours took.
 
 ## Setup
 
