@@ -27,7 +27,7 @@ What you create gets these names, so that the user finds the same things in ever
 
 `<main>` is the full path of the main clone. Run the gates in the worktree.
 
-- Gate `affected` (the default): `<command> --affected <base>`. It passed locally when <the last line, with `PARTIAL`, and exit code 0>. It builds the documentation when the change touches <paths>. The full proof is CI on the PR's head commit after `ship`.
+- Gate `affected` (the default): `<command> --affected <base>`. It passed locally when <the last line, with `PARTIAL`, and exit code 0>. It builds the documentation when the change touches <paths>. The full proof is CI on the head commit of the draft PR.
 - Gate `dev`: `<command>`. It passed when <what it prints or returns then>.
 - Gate `full`: `<command>`. It passed when <what it prints or returns then>.
 - One gate, while building: `<command>`
@@ -35,7 +35,7 @@ What you create gets these names, so that the user finds the same things in ever
 - Create or find a worktree: `<command, with the branch for a pull request>`. It prints <the path>.
 - Create or update a worktree for a review: `<command, with the base of the pull request>`. It prints <the path>.
 - Remove a worktree: `<command>`
-- CI: how a run starts (by itself, or a comment such as `recheck`), and the CI duration from a recent PR's job times
+- CI: how a run starts on a draft PR (by itself, with the label `<name>`, or with a comment such as `recheck`), after it is opened and after each push. How to see that it has started. The CI duration from a recent PR's job times
 
 ## Templates
 

@@ -73,15 +73,14 @@ These are the criteria for the Generator and the Verifier:
 - Nothing changed that no comment asked for, and the original ticket is still met.
 - The order: first what breaks something or is a security risk, then the simple ones, then the complex ones. One comment at a time, each with its test.
 
-If the Generator shows that a comment can't be applied as decided, send that one back to the Researcher once, with the evidence, for a new decision and a new answer. After the ACCEPT, put the hash of each commit into its answer. That is the only thing you change in it.
+If the Generator shows that a comment can't be applied as decided, send that one back to the Researcher once, with the evidence, for a new decision and a new answer. After the ACCEPT, put the hash of each commit into its answer. That is the only thing you change in it. Then push the commits to the pull request the way `repo.md` says for after a review, start its pipeline, and wait for green checks, as in "Open the draft pull request" of the Orchestrator. Usually the new commits go on top, and nothing on the server is rewritten. If this repository wants the one commit amended, that takes a force push, so ask first, and use `--force-with-lease`.
 
 ## 5. Show the answers and ask
 
-Show the answers as the Researcher's table, with every row, and the commit in the answer. After a change, the small findings of the Verifier come below it. Then ask one question: should you push, and post `all` of the answers, or only the numbers that they name?
+Show the answers as the Researcher's table, with every row, and the commit in the answer. After a change, the small findings of the Verifier come below it. Then ask one question: should you post `all` of the answers, or only the numbers that they name?
 
 ## 6. Send what the user asks for
 
-1. **Push** the way `repo.md` says for after a review. Usually the new commits go on top, and nothing on the server is rewritten. If this repository wants the one commit amended, that takes a force push. Use `--force-with-lease`, and only on the branch of this pull request.
-2. **The answers**, each in its own thread. They go out under the user's name.
+Post each answer in its own thread. They go out under the user's name.
 
 Leave the threads open. Whoever raised a point decides whether it is settled.

@@ -4,7 +4,7 @@ What earlier setups got wrong or found missing, as rules for the gate script and
 
 ## Gate levels
 
-- **`affected` is the default level.** The Generator runs it locally, once for each commit that it hands over, and the Verifier doesn't repeat it. The full proof is CI on the pull request, after the user types `ship` for that ticket. `dev` and `full` run only when the user asks for them. On one ticket, the full local `dev` gate cost 78 of 103 minutes for an 8-line change, while CI ran the same checks and more anyway.
+- **`affected` is the default level.** The Generator runs it locally, once for each commit that it hands over, and the Verifier doesn't repeat it. The full proof is CI on the draft pull request, which is opened as soon as the Verifier accepts. `dev` and `full` run only when the user asks for them. On one ticket, the full local `dev` gate cost 78 of 103 minutes for an 8-line change, while CI ran the same checks and more anyway.
 - **The gate decides what is affected, not an agent.** An agent that picks tests by reading the code picks what it thinks matters. Let the build tool decide:
   1. Build as usual.
   2. Write a timestamp file, wait one second, and touch every compiled source and header that changed since the base. For a changed build file in a subdirectory, touch every source in that directory.
@@ -35,7 +35,7 @@ What earlier setups got wrong or found missing, as rules for the gate script and
 
 ## CI
 
-- **Find out how CI starts.** Some projects start `check` only after a comment such as `recheck`, after the PR is opened and after every push. If no file in the repository says so, ask the user, and record who stated it and when.
+- **Find out how CI starts, and whether it runs on a draft.** Some projects start `check` only after a label or a comment such as `recheck`, after the PR is opened and after every push. Some skip drafts until a label is set. The Orchestrator does it without asking, so write down the exact label or comment. If no file in the repository says so, ask the user, and record who stated it and when.
 - **Record how long CI takes.** Read the job times of a recent merged pull request with the CI tool, and write the longest job and the total into `repo.md` as the CI duration. The Orchestrator waits that long before its first check, and then checks every 15 minutes.
 - **A CI result counts only for the PR's head commit.**
 

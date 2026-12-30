@@ -30,7 +30,14 @@ permission:
     explore: allow
   bash:
     "*": allow
-    "git push*": ask
+    "git push*": allow
+    "git push*main*": ask
+    "git push*master*": ask
+    "git push*--force*": ask
+    "git push* -f*": ask
+    "git push*--delete*": ask
+    "git push*--mirror*": ask
+    "git push*--all*": ask
     "git -C * push*": ask
     "git -C * commit *": allow
     "git review*": ask
@@ -39,6 +46,12 @@ permission:
     "gh pr list*": allow
     "gh pr diff*": allow
     "gh pr checks*": allow
+    "gh pr create*--draft*": allow
+    "gh pr edit*--add-label*": allow
+    'gh pr comment* --body recheck': allow
+    'gh pr comment* --body "recheck"': allow
+    'gh pr comment* -b recheck': allow
+    'gh pr comment* -b "recheck"': allow
     "gh issue view*": allow
     "gh issue list*": allow
     "gh run view*": allow
@@ -80,5 +93,5 @@ If you can't read them, stop and say so. They were written for VS Code. This is 
 
 - **To send a message to a subagent that has finished**, call `task` again with its `task_id`. It still knows its brief. A new call without it starts from nothing.
 - **There is no `set_workspace` and no Changes view.** Work in the worktree by its full path, and don't end the turn for the move. In your reply, name the folder and the command that shows the work: `git -C <worktree> diff <base>...HEAD`.
-- **OpenCode asks the user** before a push, a pull request, or a comment, unless it runs with `--auto`. That question doesn't replace their request: send only what they asked for in this chat, as in the section "Send". If a call is refused, stop and tell them.
+- **OpenCode asks the user** before a comment, a ticket, or a force push, unless it runs with `--auto`. It doesn't ask before a push of the branch, a draft pull request, a label, or a comment that is only `recheck`. So push from the folder of the worktree with `git push`, and not with `git -C`. The question doesn't replace the user's request: send only what the sections "Open the draft pull request" and "Send" allow. If a call is refused, stop and tell them.
 - **Leave out what you can't measure here**, such as the time of a subagent, and write `-`.

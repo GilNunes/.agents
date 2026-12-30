@@ -1,38 +1,48 @@
 # .agents
 
-Global agents for the VS Code Agents window and OpenCode that take a ticket, a defect, or a pull request to a verified result in any repository. The pattern is [Orchestrator-subagent with a Generator-verifier loop](https://claude.com/resources/articles/multi-agent-coordination-patterns): the Orchestrator takes a request in and distributes it. Code goes to the Generator, with a Verifier from another vendor, and ends in a pull request with green checks. Everything else goes to the Researcher, and ends in a text that is ready to paste. Nothing leaves your machine until you ask for it.
+Global agents for the VS Code Agents window and OpenCode that take a ticket, a defect, or a pull request to a verified result in any repository. The pattern is [Orchestrator-subagent with a Generator-verifier loop](https://claude.com/resources/articles/multi-agent-coordination-patterns): the Orchestrator takes a request in and distributes it. Code goes to the Generator, with a Verifier from another vendor, and ends in a draft pull request with green checks before you review it. Everything else goes to the Researcher, and ends in a text that is ready to paste. Nothing but that draft leaves your machine until you ask for it.
 
 ```mermaid
 flowchart LR
-  feature([Feature]) --> orc[Orchestrator]
-  fix([Defect fix]) --> orc
-  apply([PR comment application]) --> orc
-  ticket([Ticket creation]) -.-> orc
-  defect([Defect analysis]) -.-> orc
-  replies([PR comment replies]) -.-> orc
-  poc([POCs]) -.-> orc
-  review([PR review]) -.-> orc
-  html([HTML presentation]) -.-> orc
-  orc --> gen[Generator]
+  intake([Intake]) --> orc[Orchestrator]
+  orc --> feature(Feature)
+  orc --> fix(Defect fix)
+  orc --> apply(PR comment application)
+  orc --> ticket(Ticket creation)
+  orc --> defect(Defect analysis)
+  orc --> replies(PR comment replies)
+  orc --> poc(POC without code)
+  orc --> review(PR review)
+  orc --> html(HTML presentation)
+  feature --> gen[Generator]
+  fix --> gen
+  apply --> gen
   gen <--> ver[Verifier]
-  ver --> ship([Your review])
-  ship --> pr([Green PR])
-  orc -.-> res[Researcher]
-  res -.-> paste([Ready to paste])
-  paste -.-> comment([Comment])
+  ver --> draft([Draft PR])
+  draft --> green([Green checks])
+  green --> you1([Your review])
+  ticket --> res[Researcher]
+  defect --> res
+  replies --> res
+  poc --> res
+  review --> res
+  html --> res
+  res --> paste([Ready to paste])
+  paste --> you2([Your review])
+  you2 --> comment([Comment])
   classDef user fill:#1F1F1F,stroke:#B180D7,stroke-width:2px,color:#B180D7
   classDef orchestrator fill:#1F1F1F,stroke:#59A4F9,stroke-width:2px,color:#59A4F9
   classDef generator fill:#1F1F1F,stroke:#89D185,stroke-width:2px,color:#89D185
   classDef verifier fill:#1F1F1F,stroke:#D18616,stroke-width:2px,color:#D18616
   classDef researcher fill:#1F1F1F,stroke:#CCA700,stroke-width:2px,color:#CCA700
-  class feature,fix,apply,ticket,defect,replies,poc,review,html,ship,paste user
-  class orc,pr,comment orchestrator
+  classDef type fill:#1F1F1F,stroke:#CCCCCC,stroke-width:1px,color:#CCCCCC
+  class intake,you1,you2 user
+  class orc,draft,green,paste,comment orchestrator
   class gen generator
   class ver verifier
   class res researcher
+  class feature,fix,apply,ticket,defect,replies,poc,review,html type
 ```
-
-Solid: code, with a Verifier in up to three attempts. Dotted: research, without a Verifier.
 
 | Agent | Indicated model | Credit use |
 | --- | --- | --- |
@@ -72,7 +82,7 @@ mkdir -p ~/.config/opencode/agents
 ln -sf ~/.agents/opencode/agents/*.md ~/.config/opencode/agents/
 ```
 
-Start `opencode` in the repository, and pick **orchestrator** with Tab. It finds the skills by itself, and the commands below are the same. With another provider, change the `model:` lines. `opencode models` lists what you have. Don't start it with `--auto`, because that answers yes to every push.
+Start `opencode` in the repository, and pick **orchestrator** with Tab. It finds the skills by itself, and the commands below are the same. With another provider, change the `model:` lines. `opencode models` lists what you have. Don't start it with `--auto`, because that answers yes to every question.
 
 Per repository, in VS Code in a session on `{repo path}/<repo>` with **Branch** and the **orchestrator** agent, like every later session:
 
@@ -84,21 +94,21 @@ Per repository, in VS Code in a session on `{repo path}/<repo>` with **Branch** 
 
 | Activity | Type | Agent responsible | What you get |
 | --- | --- | --- | --- |
-| Develop a feature from a ticket | `/workflow-feature <ticket>` | Generator, Verifier | Commits, the small findings, and the question to ship |
-| Push, open a draft PR, and wait for CI | `ship` | Orchestrator | A PR with green checks |
-| Fix one of the small findings | `fix 2` | Generator, Verifier | A new commit |
-| Ask for a change | feedback on a line in **Changes**, or a message | Generator, Verifier | A new commit |
+| Develop a feature from a ticket | `/workflow-feature <ticket>` | Generator, Verifier | A draft PR with green checks, and the small findings |
+| Take the draft away after your review | `mark it ready` | Orchestrator | A PR that others can review |
+| Fix one of the small findings | `fix 2` | Generator, Verifier | A new commit, and green checks again |
+| Ask for a change | feedback on a line in **Changes**, or a message | Generator, Verifier | A new commit, and green checks again |
 | Write a ticket | `/workflow-ticket <what it is about>` | Researcher | The ticket ready to paste, and the question to create it |
 | Find the root cause of a defect | `/workflow-defect <ticket>` | Researcher | The defect comment ready to paste, with its confidence in percent |
-| Find it and fix it | `/workflow-defect <ticket> fix` | Researcher, then Generator and Verifier | The same, and commits as for a feature |
-| Fix a defect whose cause isn't proven | `fix anyway` | Generator, Verifier | Commits as for a feature |
-| Answer the comments on your PR | `/pr-reply <PR>` | Researcher, and Generator and Verifier for the changes | A table with the line and the answer for each comment |
+| Find it and fix it | `/workflow-defect <ticket> fix` | Researcher, then Generator and Verifier | The same, and a draft PR as for a feature |
+| Fix a defect whose cause isn't proven | `fix anyway` | Generator, Verifier | A draft PR as for a feature |
+| Answer the comments on your PR | `/pr-reply <PR>` | Researcher, and Generator and Verifier for the changes | A table with the line and the answer for each comment, and green checks for the changes |
 | Review a PR at gate and intent level | `/pr-review <PR>` | Researcher | A table with the line and the text of each comment |
 | Research options, or a POC without code | `/workflow-research <ticket or question>` | Researcher | A recommendation ready to paste, with its sources |
 | Make a simple HTML presentation | `/ux <what it shows>` | Researcher | The path of the page |
 | Post what was shown | `yes`, `all`, or `1 and 3` | Orchestrator | The link |
 | Run every gate, not only the affected tests | code with `full` | Generator | All CI jobs that can run here, such as Zuul `check` and `gate` |
-| Leave out the Verifier | code with `no verify` | Generator | `not verified` in the reply |
+| Leave out the Verifier | code with `no verify` | Generator | `not verified`, and the question whether to open the draft PR |
 | Go on after a lost or closed chat | the same command again | Orchestrator | The state from `.agents/runs/<ticket>.md` |
 | See what the loop costs and finds | open `.agents/runs/log.md` | You | One row for each finished ticket |
 | Confirm a known issue with low confidence | `add it` | Orchestrator | A new entry in `known-issues.md` |

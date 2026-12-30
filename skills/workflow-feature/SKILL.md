@@ -28,10 +28,10 @@ Show the goal, the criteria, and the assumptions in a few lines. Then go on with
 
 ## 3. Run the loop
 
-Create the worktree and move this chat into it. This is the code route. The Generator plans, writes the code test first, runs the gate, and reviews its own diff. One Verifier then checks the intent: is every acceptance criterion met, and is there a functional problem or a gap?
+Create the worktree and move this chat into it. This is the code route. The Generator plans, writes the code test first, runs the gate, and reviews its own diff. One Verifier then checks the intent: is every acceptance criterion met and covered by a test, and is there a functional problem or a gap?
 
 ## 4. Bring it to a green pull request
 
-Reply with the result and the small findings, and ask whether to ship it. `ship` pushes the branch, opens the pull request as a draft in the template that `repo.md` names, and stays with it until its checks are green. Say which gates only CI can run.
+As soon as the Verifier accepts, open the draft pull request in the template that `repo.md` names, start its pipeline, and stay with it until the checks are green. Say in it which gates only CI could run. The user reviews it after that, with the small findings in this session.
 
 **A comment on the ticket**, if the user asks for it: what was done, with a link to the pull request, in under 100 words.
