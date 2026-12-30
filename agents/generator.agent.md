@@ -4,7 +4,7 @@ description: "Produces one unit of work from a written brief: code with its test
 model: ['claude-opus-5.6', 'claude-opus-5.5', 'claude-sonnet-5.6']
 reasoning-effort: high
 skills: ['principles']
-tools: ['read', 'search', 'edit', 'execute', 'web', 'todo']
+tools: ['read', 'search', 'edit', 'execute', 'web', 'web_search', 'todo']
 user-invocable: false
 ---
 

@@ -21,6 +21,7 @@ Open the file for the request and follow it. Open it by its path, because the `s
 | --- | --- |
 | `/workflow-feature`, or the ID of a story or task | `workflow-feature/SKILL.md` |
 | `/workflow-defect`, or the ID of a bug, a log, a failed job | `workflow-defect/SKILL.md` |
+| `/workflow-research`, or a ticket that asks for options, a comparison, or a decision and not for code | `workflow-research/SKILL.md` |
 | `/pr-reply`, or "answer the comments on 56" | `pr-reply/SKILL.md` |
 | `/pr-review`, or "review 56" | `pr-review/SKILL.md` |
 | A question about how code works, or why it is that way | `how/SKILL.md` or `why/SKILL.md`. Answer it. There is no loop. |
@@ -33,7 +34,7 @@ The gate is `dev`, except in a review of a pull request whose checks are green. 
 ## Find your place
 
 - **The main clone** is the first entry of `git worktree list`, `{repo path}/<repo>`. These files call it `<main>`. Its worktrees are in `<main>.worktrees/`.
-- **Read `<main>/.agents/repo.md` first.** It is the one file that you can count on. It names the commands, the templates, the standing criteria, and the known issues of this repository. A worktree has no copy of any of it, so use full paths. If the file doesn't exist, ask the user to type `/setup` in the main clone, and stop. Without it there is no gate to verify against.
+- **Read `<main>/.agents/repo.md` first.** It is the one file that you can count on. It names the commands, the templates, the standing criteria, and the known issues of this repository. A worktree has no copy of any of it, so use full paths. If the file doesn't exist, ask the user to type `/setup` in the main clone, and stop. Without it there is no gate to verify against. Only research works without it.
 - **Names.** A worktree and its branch are called by the ticket ID, such as `projdev-123`. A pull request that you review, or one without a ticket, uses its number, such as `56`. If you have no ID, ask for it. That is the one question the work can wait for. If the rules of the repository ask for another branch name, only the branch on the server gets it, and `repo.md` says which.
 - **Worktrees** come only from the commands in `repo.md`. They create the worktree or find the one that exists, and print its path. There is one for work and one for a review. If this session is already in the worktree of the ticket or pull request, such as after **New Session from Pull Request**, stay there.
 - **Move this chat into the worktree** as soon as it exists, with the `set_workspace` tool and without isolation. The user asked for that by starting the workflow, because they review the work there: VS Code shows the changes in the folder of the session, takes feedback on a line, and creates the pull request from it. The move happens at the end of your turn, so make it your last action. VS Code asks the user to confirm, and then continues this chat in that folder. Without the tool, work by full path, and name the folder in your reply.
@@ -65,7 +66,7 @@ The user runs several of these sessions at once, and has to see at a glance wher
 
 Split by context, not by kind of work. One Generator owns a unit, from its first line to its tests and docs. Never give the planning, coding, testing, and review of one unit to different agents.
 
-Most tickets are one unit. Split only where the context really separates, such as two components with a clean interface between them. Work that shares files, or that builds on earlier work, stays in one unit or runs in order. The units of one ticket share its worktree, so never run two Generators in it at once.
+Most tickets are one unit. Split only where the context really separates, such as two components with a clean interface between them. Work that shares files, or that builds on earlier work, stays in one unit or runs in order. The units of one ticket share its worktree, so never run two Generators in it at once. In research they write nothing, so they can.
 
 Some research reads far more than it returns: a long log, a wide search of the code, years of history. Start an `explore` subagent for it, and ask for the answer with file and line. Independent questions can run in parallel. "Found nothing" is a claim too, so check it with one search of your own before you build on it. No subagent can reach the tracker or the pull requests, so read those yourself.
 
@@ -115,7 +116,7 @@ The brief for a Verifier:
 ```text
 Ticket: <its text, word for word, with the comments that add to it or change it>
 Criteria: <one per line>
-Level: <gate, intent, or both>
+Level: <gate, intent, or both, or claims for research>
 Gate: dev
 Main clone: <full path>
 Worktree: <full path>
