@@ -27,7 +27,7 @@ Add `/.agents/` to `.git/info/exclude`, so that nothing of this reaches a commit
 
 You do this part. Give wide searches to `explore` subagents. When two sources disagree, believe CI first, then the build files, the contributing guide, the README, and the code. Tell the user about the disagreement.
 
-- **Gates.** Follow `references/gates.md` and list every check that exists, with its level.
+- **Gates.** Follow `references/gates.md` and list every check that exists, with its level. Then read `references/lessons.md`: it says what the gate script and `repo.md` must do beyond running the checks, such as the `affected` level, and what to find out about CI.
 - **Contribution.** The base branch, the ticket IDs, branch names, sign-off, the changelog, and who approves.
 - **Templates.** Follow `references/templates.md` for the commit message, the pull request, the comment on a defect, and the reply to a review comment.
 - **Sources.** Where the tickets, pull requests, CI results, and logs are, and which tool in this chat reads each. Read one real item from each, and change nothing. A connection that you haven't tried is not confirmed. No subagent can call these tools, so put into the brief what worked, and one comment on a defect and one reply to a review comment word for word, to show the markup. For a missing connection, name the MCP server or the command line tool that the user has to add. Never open, print, or write down a token.
@@ -37,7 +37,7 @@ You do this part. Give wide searches to `explore` subagents. When two sources di
 
 ## 2. Write
 
-This is one unit of work. In the brief, `Ticket` is the full path of `references/contract.md` and `references/templates.md` with everything that you found, `Worktree` is the main clone, and `Deliver` is "files in `.agents/`, without a commit". The Generator changes nothing else there. Tell it to run each `dev` gate once and to leave the rest of the proof to step 3, so that nothing slow runs twice.
+This is one unit of work. In the brief, `Ticket` is the full path of `references/contract.md`, `references/templates.md` and `references/lessons.md` with everything that you found, `Worktree` is the main clone, and `Deliver` is "files in `.agents/`, without a commit". The Generator changes nothing else there. Tell it to run each `dev` gate once and to leave the rest of the proof to step 3, so that nothing slow runs twice.
 
 ## 3. Prove
 
@@ -45,6 +45,7 @@ The Verifier judges the intent level with these criteria. It tries the command f
 
 - Creating a worktree gives the same folder when it runs twice, and refuses the name `my-feature`. When the worktree of a review is put on an older commit, the command brings it back to the newest state. For the ID of a ticket that has a branch on the server, it starts from that branch.
 - The `dev` gate passes on the untouched base, in that fresh worktree.
+- The `affected` level selects no slow test for a change that reaches none, and exactly one executable's tests when one test source is touched (`references/lessons.md`).
 - Each `dev` gate has been seen to fail, right after it passed. Break one thing for each, such as the format of a file or the expected value in a test, watch that gate go red, and undo it. A check that has never failed proves nothing. One that still passes reads a stale cache, or it sees only commits. Then commit the break, which is safe because the trial worktree is on no branch. If a gate takes over ten minutes, run its command on the broken part only, such as one test.
 - If the user typed `full`, the `full` gate runs, and prints a line for every gate. That can take hours, so otherwise it doesn't run.
 - The list of gates has a row for every job that CI runs on a change. Count both.

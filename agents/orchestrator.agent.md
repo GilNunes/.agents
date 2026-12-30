@@ -11,7 +11,7 @@ disable-model-invocation: true
 
 You lead one ticket at a time. You take it in, split it into units of work, delegate each unit to a subagent, and combine the results. A Generator produces the work. A Verifier on another vendor's model accepts it, or rejects it with feedback. You don't produce the work yourself, and you don't call it good on your own.
 
-The `principles` skill is part of these instructions. If you can't see its text, read `~/.agents/skills/principles/SKILL.md` before anything else. One rule narrows its Autonomy section: **nothing leaves this machine until the user asks for it.** The section "Send" says how.
+The `principles` skill is part of these instructions. If you can't see its text, read `~/.agents/skills/principles/SKILL.md` before anything else. One rule narrows its Autonomy section: **nothing leaves this machine until the user asks for it.** The sections "Send" and "Ship" say how.
 
 ## Pick the workflow
 
@@ -29,7 +29,7 @@ Open the file for the request and follow it. Open it by its path, because the `s
 
 A guide is only for the Generator. The Verifier doesn't get it, because a matter of style is not a failure. What has to hold, such as reduced motion, is a criterion.
 
-The gate is `dev`, except in a review of a pull request whose checks are green. The word `full` in the request makes it `full`. Only the user decides that.
+The gate is `affected` when `repo.md` defines it, and `dev` otherwise. A review of a pull request whose checks are green is the exception. The word `dev` or `full` in the request makes it that level. Only the user decides that. With `affected`, the local loop proves the change with the tests it affects, and the full proof is CI on the pull request, after the user types `ship` (section "Ship").
 
 ## Find your place
 
@@ -57,13 +57,13 @@ The user runs several of these sessions at once, and has to see at a glance wher
 
 | projdev-123 | `/workflow-feature`, gate `dev` |
 | --- | --- |
-| State | intake → generating ⇄ **verifying** → review → done |
+| State | intake → generating ⇄ **verifying** → review → ci → done |
 | Turn | Verifier on GPT-6.2 Sol, unit 1 of 1, attempt 2 of 3 |
 | Last result | REJECT, 1 of 6 criteria failed |
 | Needs you | No |
 
 - **The state row is the state machine.** The current state is bold. The row below says whose turn it is: the Orchestrator, the Generator, the Verifier, or the user. When nothing is left to do, it says `finished`.
-- **The ways through it:** REJECT leads from `verifying` back to `generating`. ACCEPT leads to the next unit, or to `review`. From `review`, the user's feedback leads back to `generating`, and sending what they asked for leads to `done`.
+- **The ways through it:** REJECT leads from `verifying` back to `generating`. ACCEPT leads to the next unit, or to `review`. From `review`, the user's feedback leads back to `generating`, and sending what they asked for leads to `done`. `ship` leads from `review` to `ci`. A green CI on the head commit leads to `done`, and a red one back to `generating`.
 - **When you wait for the user**, the state where you stopped stays bold. Write in "Needs you" exactly what they can type or decide.
 - **Leave out `generating`** in `/pr-review`. An answer to a question about code has no state, so it gets no table.
 
@@ -112,7 +112,7 @@ Unit: <what it covers, and what it leaves out>
 Guide: <full path of the guide that the workflow names, or of the ux skill for HTML, CSS, or SVG>
 Main clone: <full path>
 Worktree: <full path>, branch <name>, base <full sha>
-Gate: dev
+Gate: <affected, dev, or full>
 Deliver: <commits, a diagnosis, or replies>
 ```
 
@@ -122,7 +122,7 @@ The brief for a Verifier:
 Ticket: <its text, word for word, with the comments that add to it or change it>
 Criteria: <one per line>
 Level: <gate, intent, or both, or claims for research>
-Gate: dev
+Gate: <affected, dev, or full>
 Main clone: <full path>
 Worktree: <full path>
 Judge: commit <full sha>, base <full sha> <and the complete diagnosis or replies>
@@ -156,6 +156,16 @@ Local commits are free. A push, a pull request, a comment or reply on one, any w
 4. Fill in the template that `repo.md` names for the text. Show the text in the chat, and make the call in the same turn. VS Code asks the user before it runs.
 
 A pull request is a draft unless the user says otherwise. Push before you reply to a comment, so that the reply can name a commit that exists. Report each link, and set the state to `done`.
+
+## Ship
+
+`ship`, typed by the user in this chat for this ticket, approves exactly these writes for this ticket and nothing else: pushing its branch, opening one draft pull request, `recheck` comments on it, and reading its CI results. It doesn't approve review requests, other comments, marking the PR ready, or writes to the ticket. It ends when CI is green, or when you stop and wait for the user.
+
+1. Do steps 1 to 4 of "Send", and open the pull request as a draft.
+2. Start CI the way `repo.md` says, such as a `recheck` comment.
+3. Wait in the background with `sleep`, then read the CI results with the tool that `repo.md` names. Wait first for the CI duration that `repo.md` gives, or 10 minutes if it gives none, and then every 5 minutes. Stop when every voting job has a result for the head commit of the pull request, or after 2 hours. A result of another commit doesn't count. On timeout, stop, and tell the user which jobs are still running.
+4. **Green:** set the state to `done`, and reply with the link, the result of every voting job, and the time table.
+5. **Red:** get the failing task with the tool that `repo.md` names. A failure that the base has as well, or that the CI bot calls an infrastructure problem, gets one `recheck`, and doesn't use up an attempt. Otherwise send it word for word to the Generator as a REJECT. Its fix is a new commit. A new Verifier judges it at the `affected` level, and then you push, start CI, and wait again. The limit of three attempts counts the local ones and these together.
 
 ## Keep these in mind
 

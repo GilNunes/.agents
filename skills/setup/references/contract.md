@@ -26,6 +26,7 @@ What you create gets these names, so that the user finds the same things in ever
 
 `<main>` is the full path of the main clone. Run the gates in the worktree.
 
+- Gate `affected` (the default): `<command> --affected <base>`. It passed locally when <the last line and exit code>. The full proof is CI on the PR's head commit after `ship`.
 - Gate `dev`: `<command>`. It passed when <what it prints or returns then>.
 - Gate `full`: `<command>`. It passed when <what it prints or returns then>.
 - One gate, while building: `<command>`
@@ -33,6 +34,7 @@ What you create gets these names, so that the user finds the same things in ever
 - Create or find a worktree: `<command, with the branch for a pull request>`. It prints <the path>.
 - Create or update a worktree for a review: `<command, with the base of the pull request>`. It prints <the path>.
 - Remove a worktree: `<command>`
+- CI: how a run starts (by itself, or a comment such as `recheck`), and the CI duration from a recent PR's job times
 
 ## Templates
 
@@ -104,6 +106,7 @@ A pass has to mean that every gate of the level ran on this commit and none of t
 | --- | --- |
 | `dev` | Runs every gate of the level `dev` |
 | `full` | Runs `dev`, and everything else that can run here |
+| `dev --affected <base>` | Runs every gate of `dev`, with the slow tests limited to those that the change since `<base>` affects (`lessons.md`). The last line says `PARTIAL` |
 | `dev <name> …` | Runs only these gates, for use while building |
 | `--list` | Prints every gate, and runs nothing |
 
