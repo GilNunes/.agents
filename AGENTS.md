@@ -68,10 +68,10 @@ Measured on 29 December 2026 on the Copilot runtime 1.0.129, and read in the sou
 
 ## What OpenCode does
 
-Measured on 30 December 2026 and 1 January 2027 with OpenCode 1.19.6 and scripted models. V2 is the current release, in the npm package `@opencode/cli`, and wasn't tried. Its documentation says that it still reads this form of the header, and that `task` is now `subagent` and `bash` is `shell`.
+Measured on 30 December 2026 and 1 January 2027 with OpenCode 1.19.6 and scripted models. The user runs V2, which comes from the npm package `@opencode/cli`. What is below "In V2" is from its documentation, and wasn't tried. `opencode/agents/` is written for V2.
 
 - A link to a file of `agents/` stops OpenCode from starting, because `model` and `tools` are lists there.
-- It reads `~/.agents/skills` by itself, and each skill is a slash command. It ignores `disable-model-invocation`, so the descriptions of all skills are in every chat of an agent that may use `skill`, such as `build`. The documentation of V2 says that V2 follows it. A `deny` for `skill` in `opencode.json` hides them, and the slash commands still work.
+- It reads `~/.agents/skills` by itself, and each skill is a slash command. It ignores `disable-model-invocation`, so the descriptions of all skills are in every chat of an agent that may use `skill`, such as `build`. A `deny` for `skill` in `opencode.json` hides them, and the slash commands still work.
 - There is no `websearch` with Copilot as the provider until `OPENCODE_ENABLE_EXA=1` is set, whatever `permission` says.
 - A command is stopped after 120 seconds, unless the call has a longer `timeout`.
 - The `task` tool can't name a model. A call with the `task_id` of a finished subagent wakes it with its memory.
@@ -80,3 +80,13 @@ Measured on 30 December 2026 and 1 January 2027 with OpenCode 1.19.6 and scripte
 - With `--auto`, the question is answered with yes. The rules that say `deny` still hold.
 - `opencode run --command` takes the default model and not the one of the agent, so add `-m`.
 - An agent file for the built-in `explore` replaces its whole prompt, so an empty one leaves it without any.
+
+In V2:
+
+- It translates the V1 header of an agent file, with `variant` and `permission`. Don't mix in fields of V2, because a file with `permissions` is read as V2 and its old fields are ignored.
+- `bash` is called `shell`, and `task` is called `subagent`. A subagent always runs in the background, and its `sessionID` wakes it again. A subagent without a model takes the one of its parent.
+- It follows `disable-model-invocation`. The documentation loads such a skill with `@<skill>` in the prompt, and doesn't say whether `/<skill>` still works.
+- MCP tools are called through `execute`, and each still asks for its own permission.
+- Web search needs no variable. The first one asks for a provider.
+- `opencode_session_move` moves a chat to another folder.
+- Todos are off until `experimental.todo` is set.

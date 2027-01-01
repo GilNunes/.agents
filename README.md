@@ -65,7 +65,7 @@ The percentage says how many Copilot credits a task costs, compared with the ref
 
 Link the files once, with the commands at the [end of this page](#links).
 
-In OpenCode, start `opencode` in the repository, and pick **orchestrator** with Tab. It finds the skills by itself, and the commands below are the same. With another provider, change the `model:` lines. `opencode models` lists what you have. Don't start it with `--auto`, because that answers yes to every question. OpenCode 1 has no web search until you start it with `OPENCODE_ENABLE_EXA=1`, which sends the searches to Exa.
+In OpenCode 2, start `opencode` in the repository, and pick **orchestrator** with Tab. It finds the skills by itself, and the commands below are the same. With another provider, change the `model:` lines. `opencode models` lists what you have. Don't start it with `--auto`, because that answers yes to every question. The first web search asks you which provider to use.
 
 Per repository, in VS Code in a session on `{repo path}/<repo>` with **Branch** and the **orchestrator** agent, like every later session:
 
