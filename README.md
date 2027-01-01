@@ -57,7 +57,7 @@ opencode api PATCH /api/experimental/config --data '{"agents": {
 }}'
 ```
 
-Then ask the `researcher` one question that needs the web. The first search asks you for a provider and keeps your choice. Without it, the first ticket that needs a search would wait for you. Your queries go to that company, so choose one yourself, and not `random`.
+Then ask the `researcher` one question that needs the web. The first search asks you for a provider. Pick **Choose another provider**, and then one that may see your queries, because **Allow** takes a random one. OpenCode keeps your choice. If nobody answers, as in a ticket that runs alone, the search is cancelled after a minute, and the researcher works without the web.
 
 Change a subagent's model later in **Settings**, **Roles**, which the experiment **Model roles** turns on. Keep the reviewer on another vendor than the coder. The model of the PO is in `agents/po.md`. Don't add a `model:` line to the other files, because it would win over the setting without a word.
 

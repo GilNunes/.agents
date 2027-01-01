@@ -70,7 +70,7 @@ Take the plain text where it exists, such as the raw file of a repository.
 3. **For a question about the outside,** search wide and then read deep. Use short searches with different words, and never the same one twice. Always include what the repository already has, and doing without. Then open the primary source of the version in use: documentation, release notes, source code, issues. A snippet or a blog only tells you where to look. Two articles with the same text are one source.
 4. **Look for the opposite:** open bugs, limits, and people who moved away from your favourite.
 5. **Try it** when no source settles the point: the smallest program, in a folder from `mktemp -d`, with the compiler and flags of this repository.
-6. **Stop** when the question is answered, when new sources repeat what you have, or after about 15 calls. "Not found" is a result. Say where you looked.
+6. **Stop** when the question is answered, when new sources repeat what you have, or after about 15 calls. "Not found" is a result. Say where you looked, and say it first if the web search didn't work.
 
 Answer in this form:
 
