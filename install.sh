@@ -38,17 +38,20 @@ fi
 mkdir -p "$oc/agents" "$oc/commands"
 clean "$oc"
 ln -sf "$src"/agents/*.md "$oc/agents/"
+# The same coder on a stronger model. Its name is the name of the link.
+ln -sf "$src/agents/coder.md" "$oc/agents/coder-hard.md"
 ln -sf "$src"/commands/*.md "$oc/commands/"
 principles "$oc/AGENTS.md"
 echo "  linked"
 
 # The models belong to you after the first run: Settings, Roles.
-if cat "$oc"/opencode.json* 2>/dev/null | grep -q '"reviewer"'; then
+if cat "$oc"/opencode.json* 2>/dev/null | grep -q '"coder-hard"'; then
   echo "  kept your models"
 else
   opencode api PATCH /api/experimental/config --data '{"agents": {
-    "coder":      {"model": "github-copilot/claude-opus-5.5#medium"},
-    "reviewer":   {"model": "github-copilot/gpt-6.2-sol#medium"},
+    "coder":      {"model": "github-copilot/claude-sonnet-5.5#high"},
+    "coder-hard": {"model": "github-copilot/claude-opus-5.5#medium"},
+    "reviewer":   {"model": "github-copilot/gpt-6.2-sol#high"},
     "researcher": {"model": "github-copilot/gpt-6.2-sol#medium"},
     "explore":    {"model": "github-copilot/claude-sonnet-5.5#medium"}
   }}'

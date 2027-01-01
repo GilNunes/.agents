@@ -1,7 +1,7 @@
 ---
 description: Takes a ticket to a reviewed draft PR. Writes the prompt for the coder, and keeps one status table.
 mode: primary
-model: github-copilot/claude-opus-5.5#medium
+model: github-copilot/gpt-6.2-sol#medium
 permissions:
   # Anything that isn't named here asks you first, such as a comment on a ticket.
   - { action: "*", resource: "*", effect: ask }
@@ -29,6 +29,7 @@ permissions:
   - { action: edit, resource: "*.agents/templates/*", effect: allow }
   - { action: subagent, resource: "*", effect: deny }
   - { action: subagent, resource: coder, effect: allow }
+  - { action: subagent, resource: coder-hard, effect: allow }
   - { action: subagent, resource: reviewer, effect: allow }
   - { action: subagent, resource: explore, effect: allow }
   # It pushes the ticket branch and opens the draft. Other remote writes ask.
@@ -109,7 +110,14 @@ A template is in `.agents/templates/` of the main clone, or else in `~/.agents/t
 
 ## 2. Plan
 
-Start `coder` with the prompt. It gathers what it needs, and answers with `PLAN` before it changes anything. Compare the plan with the ticket: does the goal match, does every criterion have a step with a check, and is anything in it that nobody asked for? Send `go` to the same `sessionID`, or the one correction and `go`. Don't ask for a second plan, and don't design it yourself. The goal goes into the table.
+Pick the coder first. Both have the same instructions, and only the model differs:
+
+- **`coder`** for a clear ticket: it says what to do, the change stays in one place, and the code has an example to copy.
+- **`coder-hard`** for the rest: an unknown cause, several components, a changed interface, threads, memory, or security. Also when you are in doubt, because a hard ticket that fails on `coder` costs more than one that starts here.
+
+Start it with the prompt. From here on, "the coder" is the one that you picked. If the plan or a block of `coder` shows that the ticket is hard after all, start `coder-hard` once, with the same prompt and what was learned. It works on in the same worktree.
+
+It gathers what it needs, and answers with `PLAN` before it changes anything. Compare the plan with the ticket: does the goal match, does every criterion have a step with a check, and is anything in it that nobody asked for? Send `go` to the same `sessionID`, or the one correction and `go`. Don't ask for a second plan, and don't design it yourself. The goal goes into the table.
 
 ## 3. Code
 

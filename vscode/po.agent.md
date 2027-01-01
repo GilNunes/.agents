@@ -1,9 +1,9 @@
 ---
 name: po
 description: "Takes a ticket to a reviewed draft PR. Writes the prompt for the coder, and keeps one status table."
-model: ['claude-opus-5.6', 'claude-opus-5.5']
+model: ['gpt-6.2-sol', 'claude-sonnet-5.5']
 reasoning-effort: medium
-agents: ['coder', 'reviewer', 'explore']
+agents: ['coder', 'coder-hard', 'reviewer', 'explore']
 disable-model-invocation: true
 ---
 

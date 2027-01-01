@@ -1,8 +1,8 @@
 ---
 name: coder
 description: "Turns one prompt into one working commit. Gathers, plans with a goal, implements the plan, and runs the affected tests. Never pushes."
-model: ['claude-opus-5.6', 'claude-opus-5.5']
-reasoning-effort: medium
+model: ['claude-sonnet-5.6', 'claude-sonnet-5.5']
+reasoning-effort: high
 tools: ['read', 'search', 'edit', 'execute', 'web', 'web_search', 'agent', 'skill']
 agents: ['researcher']
 user-invocable: false

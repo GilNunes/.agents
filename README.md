@@ -25,12 +25,26 @@ flowchart LR
   class research researcher
 ```
 
-| Agent | You can start it | What it does | Model |
-| --- | --- | --- | --- |
-| **PO** | Yes | Writes the prompt, checks the plan, opens the draft PR, and shows a status table all the way | Claude Opus 5.5 |
-| **Coder** | No, the PO does | Plans with one goal, codes, and runs only the affected tests | Claude Opus 5.5 |
-| **Reviewer** | Yes | Reviews the coder's work, your branch, or anybody's PR | GPT-6.2 Sol |
-| **Researcher** | Yes | Answers questions with sources, for you or the coder | GPT-6.2 Sol |
+| Agent | You can start it | What it does |
+| --- | --- | --- |
+| **PO** | Yes | Writes the prompt, checks the plan, opens the draft PR, and shows a status table all the way |
+| **Coder** | No, the PO does | Plans with one goal, codes, and runs only the affected tests |
+| **Reviewer** | Yes | Reviews the coder's work, your branch, or anybody's PR |
+| **Researcher** | Yes | Answers questions with sources, for you or the coder |
+
+## Models
+
+| Role | Model | Effort | Quality | Cost |
+| --- | --- | --- | --- | --- |
+| **PO** | GPT-6.2 Sol | medium | 108% | 17% |
+| **Coder**, clear ticket | Claude Sonnet 5.5 | high | 94% | 50% |
+| **Coder**, hard ticket | Claude Opus 5.5 | medium | 100% | 100% |
+| **Reviewer** | GPT-6.2 Sol | high | 116% | 56% |
+| **Researcher** | GPT-6.2 Sol | medium | not compared | not compared |
+
+Claude Opus 5.5 in the same role is 100%. The numbers come from public benchmarks, a different one for each role, so they don't add up to the cost of a ticket. The PO's is a general score, and the reviewer's was measured at medium effort.
+
+The PO picks the coder. On hard tasks Sonnet drops to 75%, and a second try on Opus then costs more than starting there.
 
 ## Use
 
