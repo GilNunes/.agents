@@ -57,29 +57,9 @@ The PO doesn't stop to ask on the way. Comments on tickets and PRs wait for your
 
 ## Setup
 
-Clone this branch to `~/.agents`, and paste the block for what you use. Running it again is fine.
-
-**OpenCode**
+Installs for VS Code, and for OpenCode if you have it. Run it again after a pull that adds files.
 
 ```bash
-mkdir -p ~/.config/opencode/agents ~/.config/opencode/commands
-find ~/.config/opencode -maxdepth 2 -xtype l -lname '*/.agents/*' -delete
-ln -sf ~/.agents/agents/*.md ~/.config/opencode/agents/
-ln -sf ~/.agents/commands/*.md ~/.config/opencode/commands/
-[ -e ~/.config/opencode/AGENTS.md ] || ln -s ~/.agents/instructions.md ~/.config/opencode/AGENTS.md
-opencode api PATCH /api/experimental/config --data '{"agents": {
-  "coder":      {"model": "github-copilot/claude-opus-5.5#medium"},
-  "reviewer":   {"model": "github-copilot/gpt-6.2-sol#medium"},
-  "researcher": {"model": "github-copilot/gpt-6.2-sol#medium"},
-  "explore":    {"model": "github-copilot/claude-sonnet-5.5#medium"}
-}}'
-```
-
-**VS Code**
-
-```bash
-mkdir -p ~/.copilot/agents
-find ~/.copilot -maxdepth 2 -xtype l -lname '*/.agents/*' -delete
-ln -sf ~/.agents/vscode/*.agent.md ~/.copilot/agents/
-[ -e ~/.copilot/copilot-instructions.md ] || ln -s ~/.agents/instructions.md ~/.copilot/copilot-instructions.md
+git clone -b new https://github.com/GilNunes/.agents ~/.agents
+~/.agents/install.sh
 ```
