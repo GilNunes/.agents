@@ -20,7 +20,6 @@ permissions:
   - { action: question, resource: "*", effect: allow }
   - { action: skill, resource: how, effect: allow }
   - { action: skill, resource: why, effect: allow }
-  - { action: skill, resource: cpp, effect: allow }
   # Reports go here, and never into a repository.
   - { action: edit, resource: "*", effect: deny }
   - { action: edit, resource: "~/research/*", effect: allow }

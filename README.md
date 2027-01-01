@@ -28,7 +28,6 @@ flowchart LR
 | --- | --- | --- |
 | `how`, or `/how` | You, and all agents | How something in the code works, and where something should live |
 | `why`, or `/why` | You, and all agents | Why it is that way, from commits, PRs, and tickets |
-| `cpp` | Coder, reviewer, researcher | Writing and reviewing C++ |
 | `setup` | PO | The `AGENTS.md` of a repository |
 
 All of them, and every other OpenCode session, work by the principles in [`instructions.md`](instructions.md).
@@ -89,7 +88,5 @@ Start `opencode` in the main clone of a repository, and pick the agent with Shif
 | Gather, plan, and only then implement. Go back to the plan when the code proves it wrong | [Research-Plan-Implement and where it fails](https://agentpatterns.ai/workflows/research-plan-implement/) |
 | A check that the agent can run, evidence instead of "done", and a fresh reviewer that skips style | [Claude Code best practices](https://code.claude.com/docs/en/best-practices) |
 | `check` after each file: missing includes are 57% of the compile errors in C++ from models, and accesses out of bounds 60% of the runtime errors | [Unreliable in Practice?](https://arxiv.org/abs/2608.00661) |
-| What a C++ review looks at first: includes, definitions in headers, copies, and missing moves | [AI-generated C++ in production](https://arxiv.org/abs/2608.06640) |
-| The C++ rules | [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines) |
 
 The principles, and the idea of `/how` and `/why`, are from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, under the [MIT license](LICENSE-pstack.txt).

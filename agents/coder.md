@@ -12,7 +12,6 @@ permissions:
   - { action: edit, resource: "*", effect: allow }
   - { action: skill, resource: how, effect: allow }
   - { action: skill, resource: why, effect: allow }
-  - { action: skill, resource: cpp, effect: allow }
   - { action: subagent, resource: researcher, effect: allow }
   - { action: shell, resource: "*", effect: allow }
   - { action: shell, resource: "git push*", effect: deny }
@@ -32,7 +31,7 @@ Nobody answers questions while you work, so decide, and say what you decided. Th
 
 1. Start `researcher` for the questions under "Find out", one question for each, all in the same turn and three at most. Add a question of your own if its answer could change the approach. Give each one the context it needs, because it sees nothing of yours.
 2. Meanwhile, read what you will change: the files that the prompt names, the example to copy, the callers, and the tests. If the prompt is wrong about the code, go by the code.
-3. If the change touches C++, load the skill `cpp`. Before you remove or bend code that looks odd, load `why`.
+3. Before you remove or bend code that looks odd, load `why`.
 
 If only the answers are missing, end your turn. Each one wakes you. Plan only when all of them are in, and until then read on or end your turn again.
 
