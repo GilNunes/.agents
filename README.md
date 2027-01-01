@@ -62,8 +62,8 @@ Clone this branch to `~/.agents`, and paste the block for what you use. Running 
 **OpenCode**
 
 ```bash
-find ~/.config/opencode -maxdepth 2 -xtype l -lname '*/.agents/*' -delete
 mkdir -p ~/.config/opencode/agents ~/.config/opencode/commands
+find ~/.config/opencode -maxdepth 2 -xtype l -lname '*/.agents/*' -delete
 ln -sf ~/.agents/agents/*.md ~/.config/opencode/agents/
 ln -sf ~/.agents/commands/*.md ~/.config/opencode/commands/
 [ -e ~/.config/opencode/AGENTS.md ] || ln -s ~/.agents/instructions.md ~/.config/opencode/AGENTS.md
@@ -78,8 +78,8 @@ opencode api PATCH /api/experimental/config --data '{"agents": {
 **VS Code**
 
 ```bash
-find ~/.copilot -maxdepth 2 -xtype l -lname '*/.agents/*' -delete
 mkdir -p ~/.copilot/agents
+find ~/.copilot -maxdepth 2 -xtype l -lname '*/.agents/*' -delete
 ln -sf ~/.agents/vscode/*.agent.md ~/.copilot/agents/
 [ -e ~/.copilot/copilot-instructions.md ] || ln -s ~/.agents/instructions.md ~/.copilot/copilot-instructions.md
 ```
