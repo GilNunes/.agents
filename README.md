@@ -1,6 +1,6 @@
 # .agents
 
-Give it a ticket, get a reviewed draft PR. Four agents for [OpenCode 2](https://dev.opencode.ai/v2/docs/agents), in any repository.
+Give it a ticket, get a reviewed draft PR. Four agents for [OpenCode 2](https://dev.opencode.ai/v2/docs/agents) and [VS Code](https://code.visualstudio.com/docs/agents/run/subagents), in any repository.
 
 ```mermaid
 flowchart LR
@@ -34,7 +34,7 @@ flowchart LR
 
 ## Use
 
-Start `opencode` in your repository, and pick the agent with Shift+Tab.
+Open your repository, and pick the agent: with Shift+Tab in OpenCode, or in the agent menu of a Copilot session in VS Code.
 
 | Agent | Type | You get |
 | --- | --- | --- |
@@ -51,7 +51,9 @@ The PO doesn't stop to ask on the way. Comments on tickets and PRs wait for your
 
 ## Install
 
-Clone this branch to `~/.agents`, and run:
+Clone this branch to `~/.agents`, and run the block for what you use.
+
+**OpenCode**
 
 ```bash
 # remove the broken links that another branch left behind
@@ -75,7 +77,20 @@ opencode api PATCH /api/experimental/config --data '{"agents": {
 
 Then ask the researcher something that needs the web, and pick **Choose another provider** when it asks. **Allow** sends your searches to a random one.
 
-To change a model, use **Settings**, **Roles** for the coder, reviewer, and researcher, and `agents/po.md` for the PO. Keep the coder and the reviewer on different vendors.
+**VS Code**
+
+```bash
+# remove the broken links that another branch left behind
+find ~/.copilot -maxdepth 2 -xtype l -lname '*/.agents/*' -delete
+
+mkdir -p ~/.copilot/agents
+ln -sf ~/.agents/vscode/*.agent.md ~/.copilot/agents/
+[ -e ~/.copilot/copilot-instructions.md ] || ln -s ~/.agents/instructions.md ~/.copilot/copilot-instructions.md
+```
+
+VS Code has no permission rules for an agent. What the agents may send is only written in their instructions, so keep its question before a command, or trust them.
+
+To change a model in OpenCode, use **Settings**, **Roles** for the coder, reviewer, and researcher, and `agents/po.md` for the PO. In VS Code, it is in `vscode/`. Keep the coder and the reviewer on different vendors.
 
 ## Credits
 
