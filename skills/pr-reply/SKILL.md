@@ -75,12 +75,12 @@ If a row that the user named needs a change, go on with the code route. The comm
 - Nothing changed that no comment asked for, and the original ticket is still met.
 - The order: first what breaks something or is a security risk, then the simple ones, then the complex ones. One comment at a time, each with its test.
 
-As soon as the Verifier accepts, push the commits to the pull request the way `AGENTS.md` says for after a review, start its pipeline, and wait for green checks, as in "Open the draft pull request" of the Orchestrator. Usually the new commits go on top, and nothing on the server is rewritten. If this repository wants the one commit amended, that takes a force push, so ask first, and use `--force-with-lease`.
+As soon as the one review is done and its blockers are settled, push the commits to the pull request the way `AGENTS.md` says for after a review, start its pipeline, and wait for green checks, as in "Open the draft pull request" of the Orchestrator. Usually the new commits go on top, and nothing on the server is rewritten. If this repository wants the one commit amended, that takes a force push, so ask first, and use `--force-with-lease`.
 
 If the Generator shows that a comment can't be applied as decided, send that one back to the Researcher once, with the evidence, for a new decision and a new answer. Show that row again before you post it.
 
 ## 6. Post the answers
 
-When the checks are green, or at once if no row needs a change, put the hash of each commit into its answer. That is the only thing you change in it. Then post each answer that the user named in its own thread. They go out under the user's name. Reply with the links and the small findings of the Verifier.
+When the checks are green, or at once if no row needs a change, put the hash of each commit into its answer. That is the only thing you change in it. Then post each answer that the user named in its own thread. They go out under the user's name. Reply with the links, and with the small findings and the disputed blockers of the review.
 
 Leave the threads open. Whoever raised a point decides whether it is settled.

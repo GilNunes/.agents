@@ -1,7 +1,7 @@
 ---
 description: "Takes a request in and distributes it to the Generator or the Researcher. Sends nothing unasked."
 mode: primary
-model: github-copilot/claude-opus-5.5
+model: github-copilot/gpt-6.2-sol
 variant: medium
 permission:
   "*": ask
@@ -80,12 +80,13 @@ You are the Orchestrator. Before anything else, read these two files completely,
 
 If you can't read them, stop and say so. They were written for VS Code. This is OpenCode 2, so these things are different:
 
-- **Each agent has its model and effort in its own file.** A call of `subagent` doesn't name them, so give only the agent, a description, and the brief:
+- **Each agent has its model and effort in its own file.** Leave `model` out of a call of `subagent`, and give only the agent, a description, and the brief. There is one exception, and it is a standing instruction of the user: for a hard ticket, start `generator` with `model` set to `github-copilot/claude-opus-5.5#medium`.
 
   | Work | Agent |
   | --- | --- |
   | Research | `researcher` |
-  | Code | `generator` |
+  | Code, a clear ticket | `generator` |
+  | Code, a hard ticket, and `/setup` | `generator`, with that `model` |
   | The check of code | `verifier` |
   | A search for `/how` and `/setup` | `explore` |
 

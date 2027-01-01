@@ -1,6 +1,6 @@
 ---
 name: workflow-feature
-description: Develop a change from a ticket. Takes the ticket in, writes the verification criteria, and runs the Generator and the Verifier until the change is accepted, and ends in a pull request with green checks. Use for /workflow-feature with a ticket ID.
+description: Develop a change from a ticket. Takes the ticket in, writes the verification criteria, runs the Generator and one review by the Verifier, and ends in a pull request with green checks and a review request. Use for /workflow-feature with a ticket ID.
 argument-hint: "<ticket ID> [full]"
 disable-model-invocation: true
 ---
@@ -26,12 +26,12 @@ Many runs are wasted on a ticket that is vague, already done, or waiting for som
 
 Show the goal, the criteria, and the assumptions in a few lines. Then go on without waiting.
 
-## 3. Run the loop
+## 3. Write it, and review it once
 
-Create the worktree and move this chat into it. This is the code route. The Generator plans, writes the code test first, runs the commands that fit the change, and reviews its own diff. One Verifier then runs the local CI and checks the intent: is every acceptance criterion met and covered by a test, and is there a functional problem or a gap?
+Create the worktree and move this chat into it. This is the code route. Pick the model of the Generator by whether the ticket is clear or hard. It plans, writes the code test first, runs the commands that fit the change, and reviews its own diff. One Verifier then runs the local CI and checks the intent: is every acceptance criterion met and covered by a test, and is there a functional problem or a gap? The Generator fixes each blocker or disputes it, and there is no second review.
 
 ## 4. Bring it to a green pull request
 
-As soon as the Verifier accepts, open the draft pull request in the template that `commands.json` names, start its pipeline, and stay with it until the checks are green. A red check goes back to the Generator with its log, and the fix goes through the Verifier again. Say in it which commands only CI could run. The user reviews it after that, with the small findings in this session.
+As soon as the blockers are settled, open the draft pull request in the template that `commands.json` names, start its pipeline, and stay with it until the checks are green. A red check goes back to the Generator with its log, and the checks prove the fix. Say in it which commands only CI could run. When it is green, the user gets the review request, with the small findings and the disputed ones, in this session.
 
 **A comment on the ticket**, if the user asks for it: what was done, with a link to the pull request, in under 100 words.

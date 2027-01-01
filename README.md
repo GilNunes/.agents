@@ -1,6 +1,6 @@
 # .agents
 
-Global agents for the VS Code Agents window and OpenCode that take a ticket, a defect, or a pull request to a verified result in any repository. The pattern is [Orchestrator-subagent with a Generator-verifier loop](https://claude.com/resources/articles/multi-agent-coordination-patterns): the Orchestrator takes a request in and distributes it. Code goes to the Generator, with a Verifier from another vendor, and ends in a draft pull request with green checks before you review it. Everything else goes to the Researcher, who shows you the finished text or the plan. After your review, it is created remotely or locally. Nothing but that draft leaves your machine until you ask for it.
+Global agents for the VS Code Agents window and OpenCode that take a ticket, a defect, or a pull request to a verified result in any repository. The pattern is [Orchestrator-subagent](https://claude.com/resources/articles/multi-agent-coordination-patterns): the Orchestrator takes a request in and distributes it, like a PO. Code goes to the Generator, gets one review by a Verifier from another vendor, and ends in a draft pull request. When its checks are green, you get a review request. Everything else goes to the Researcher, who shows you the finished text or the plan. After your review, it is created remotely or locally. Nothing but that draft leaves your machine until you ask for it.
 
 ```mermaid
 flowchart LR
@@ -12,11 +12,13 @@ flowchart LR
   orc --> review(PR review)
   orc --> html(HTML/POC)
   feature --> gen[Generator]
-  gen <--> ver[Verifier]
-  ver --> draft([Draft PR])
+  gen --> ver[Verifier]
+  ver --> fix[Generator fixes]
+  fix --> draft([Draft PR])
   draft --> green([Green checks])
-  green --> you1([Your review])
-  green --> gen
+  green --> fix
+  green --> request([Review request])
+  request --> you1([Your review])
   ticket --> res[Researcher]
   defect --> res
   replies --> res
@@ -32,34 +34,26 @@ flowchart LR
   classDef researcher fill:#1F1F1F,stroke:#CCA700,stroke-width:2px,color:#CCA700
   classDef type fill:#1F1F1F,stroke:#CCCCCC,stroke-width:1px,color:#CCCCCC
   class intake,you1,you2 user
-  class orc,draft,green,paste,comment orchestrator
-  class gen generator
+  class orc,draft,green,request,paste,comment orchestrator
+  class gen,fix generator
   class ver verifier
   class res researcher
   class feature,ticket,defect,replies,review,html type
 ```
 
-| Agent | Indicated model | Credit use |
-| --- | --- | --- |
-| **Orchestrator** | **Claude Opus 5.6, medium (default when available)** | **14%** |
-| | **Claude Opus 5.5, medium (default until then)** | **25%** |
-| | Claude Opus 5.6, low | 12% |
-| | Claude Opus 5.5, low | 10% |
-| **Generator** | **Claude Opus 5.6, medium (default when available)** | **14%** |
-| | **Claude Opus 5.5, medium (default until then)** | **25%** |
-| | Claude Sonnet 5.6, medium | 6% |
-| | Claude Sonnet 5.5, high | 17% |
-| **Verifier** | **GPT-6.2 Sol, medium (default)** | **4%** |
-| | Gemini 4 Neon, medium | 19% |
-| **Researcher** | **GPT-6.2 Sol, medium (default)** | **4%** |
-| | Gemini 4 Neon, medium | 19% |
-| **`explore`**, only for `/how` and `/setup` | **Claude Sonnet 5.6, medium (default when available)** | **6%** |
-| | **Claude Sonnet 5.5, medium (default until then)** | **8%** |
-| Reference | Claude Opus 5.6, max | 100% |
+| Role | Model | Effort | Quality | Cost |
+| --- | --- | --- | --- | --- |
+| **Orchestrator** (PO) | GPT-6.2 Sol | medium | 108% | 17% |
+| **Generator** (coder), clear ticket | Claude Sonnet 5.5 | high | 94% | 50% |
+| **Generator** (coder), hard ticket | Claude Opus 5.5 | medium | 100% | 100% |
+| **Verifier** (reviewer) | GPT-6.2 Sol | high | 116% | 56% |
+| **Researcher** | GPT-6.2 Sol | medium | not compared | not compared |
 
-The agents run on the default in bold. In VS Code they take the 5.6 models by themselves once your subscription has them. In OpenCode, change the `model:` lines from 5.5 to 5.6 when `opencode models` lists them. The others are for comparison, or step in when a default is refused.
+Claude Opus 5.5 in the same role is 100%. Each role has a benchmark of its own, so the numbers don't add up to the cost of a ticket: a [general index](https://agentspulse.github.io/tutorials/claude-opus-5-5-pricing/) for the Orchestrator, [SWE-bench Pro](https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence) for clear tickets, and [matches with human review comments](https://qodex.ai/blog/best-ai-model-for-code-review) for the Verifier, measured at medium effort. Read on 1 January 2027.
 
-The percentage says how many Copilot credits a task costs, compared with the reference. That takes about 1,160 credits, so 1% is about 12. It is the average cost per task on the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/leaderboards/models) v5.1, with all tokens at the prices of [Copilot](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing), on 30 December 2026. A ticket adds up the runs of all its agents, and `.agents/runs/log.md` has what yours took.
+The Orchestrator picks the coder for each ticket. On [hard tasks](https://claudefa.st/blog/models/claude-sonnet-vs-opus) Sonnet drops to 75%, and a second try on Opus then costs more than starting there.
+
+`explore`, which only `/how` and `/setup` use, runs on Claude Sonnet 5.5 at medium. If GPT-6.2 Sol is refused in VS Code, Gemini 4 Neon reviews and researches, and Claude Sonnet orchestrates. VS Code takes Claude 5.6 by itself once your subscription has it. In OpenCode, change 5.5 to 5.6 in `opencode/agents/` when `opencode models` lists it.
 
 ## Setup
 
@@ -77,10 +71,12 @@ Per repository, in VS Code in a session on `{repo path}/<repo>` with **Branch** 
 
 | Activity | Type | Agent responsible | What you get |
 | --- | --- | --- | --- |
-| Develop a feature from a ticket | `/workflow-feature <ticket>` | Generator, Verifier | A draft PR with green checks, the small findings, and a table of the timings |
+| Develop a feature from a ticket | `/workflow-feature <ticket>` | Generator, Verifier | A review request for a draft PR with green checks, the small and the disputed findings, and a table of the timings |
+| Choose the model of the coder yourself | code with `on Opus` or `on Sonnet` | Generator | The same, on that model |
 | Take the draft away after your review | `mark it ready` | Orchestrator | A PR that others can review |
-| Fix one of the small findings | `fix 2` | Generator, Verifier | A new commit, and green checks again |
-| Ask for a change | feedback on a line in **Changes**, or a message | Generator, Verifier | A new commit, and green checks again |
+| Fix one of the findings | `fix 2` | Generator | A new commit, green checks, and a new review request |
+| Ask for a change | feedback on a line in **Changes**, or a message | Generator | The same |
+| Have the new commits reviewed as well | `verify` | Verifier | Its findings on them |
 | Write a ticket | `/workflow-ticket <what it is about>` | Researcher | The ticket ready to paste, and then in the tracker |
 | Find the root cause of a defect | `/workflow-defect <ticket>` | Researcher | The defect comment ready to paste, with its confidence in percent |
 | Find it and fix it | `/workflow-defect <ticket> fix` | Researcher, then Generator and Verifier | The same, and a draft PR as for a feature |
@@ -94,7 +90,7 @@ Per repository, in VS Code in a session on `{repo path}/<repo>` with **Branch** 
 | Run every command that can run here | code with `full` | Generator | The same, for all of `commands.json` |
 | Leave out the Verifier | code with `no verify` | Generator | `not verified`, and the question whether to open the draft PR |
 | Go on after a lost or closed chat | the same command again | Orchestrator | The state from `.agents/runs/<ticket>.md` |
-| See what the loop costs and finds | open `.agents/runs/log.md` | You | One row for each finished ticket |
+| See what the tickets cost and what the review finds | open `.agents/runs/log.md` | You | One row for each finished ticket |
 | Ask how code works | `/how <question>` | Orchestrator, `explore` | An explanation |
 | Ask why it is that way | `/why <question>` | Orchestrator | The reasons, from the Git history, PRs, and tickets |
 | Research a question without the agents | `/deep-research <question>` | The agent of the chat | An answer with its sources |

@@ -1,8 +1,8 @@
 ---
 description: "Writes the code of one unit of work from a written brief. Commits locally, and never pushes or posts."
 mode: subagent
-model: github-copilot/claude-opus-5.5
-variant: medium
+model: github-copilot/claude-sonnet-5.5
+variant: high
 permission:
   "*": deny
   read: allow
