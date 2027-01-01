@@ -36,7 +36,7 @@ This file is for agents that change this repository. It is installed at `~/.agen
 
 The reader is a software engineer. Leave out what they know, such as how to update a clone.
 
-- One diagram, the table of the models with one percentage each, a short setup, the daily usage as a table without text around it, and the references. No images, no other documentation, and no `docs/` folder.
+- One diagram, the table of the models with one percentage each, a short setup, the daily usage as a table without text around it, the references, and at the very end the commands that link the files. No images, no other documentation, and no `docs/` folder.
 - `/ux` is not in it.
 - The table of the models has three columns: agent, indicated model with its effort, and credit use. The default of each agent is in bold and says `(default)`. Where a newer model is named that the subscription may not have yet, both are in bold and say when they hold. It is the model and effort that the agent files and the Orchestrator name. Below it come the alternatives. The credit use is the cost per task that Artificial Analysis measured on its Intelligence Index at that effort, divided by that of Claude Opus 5.6 at max, which is 100%. It holds for Copilot as long as the prices of a token are the same, cached input included, so compare them first. Take all of them from one version of the index, and write its version and the date below the table. Never estimate one.
 - The diagram shows the flow that the Orchestrator applies, step by step and in the same order as the definitions. When one changes, change the other, and compare each arrow with the file that does it: `agents/orchestrator.agent.md`, and the workflow of each type. It goes from the intake to the Orchestrator, to the type of the task, and to the one who follows it up. The types are Feature, Ticket creation, Defect analysis, Reply to PR comments, PR review, and HTML/POC. The fix of a defect and the changes for PR comments also take the code route, but aren't drawn. The arrow from the checks back to the Generator is the way of a red check, without a box of its own. All arrows look the same, because an arrow carries no meaning of its own. It is a Mermaid flowchart from left to right, with a few words in each box. No sentences, no labels on the arrows, and no `/setup`.
@@ -68,10 +68,12 @@ Measured on 29 December 2026 on the Copilot runtime 1.0.129, and read in the sou
 
 ## What OpenCode does
 
-Measured on 30 December 2026 with OpenCode 1.19.6 and scripted models. V2 wasn't tried. Its documentation says that it still reads this form of the header.
+Measured on 30 December 2026 and 1 January 2027 with OpenCode 1.19.6 and scripted models. V2 is the current release, in the npm package `@opencode/cli`, and wasn't tried. Its documentation says that it still reads this form of the header, and that `task` is now `subagent` and `bash` is `shell`.
 
 - A link to a file of `agents/` stops OpenCode from starting, because `model` and `tools` are lists there.
-- It reads `~/.agents/skills` by itself, and each skill is a slash command.
+- It reads `~/.agents/skills` by itself, and each skill is a slash command. It ignores `disable-model-invocation`, so the descriptions of all skills are in every chat of an agent that may use `skill`, such as `build`. The documentation of V2 says that V2 follows it. A `deny` for `skill` in `opencode.json` hides them, and the slash commands still work.
+- There is no `websearch` with Copilot as the provider until `OPENCODE_ENABLE_EXA=1` is set, whatever `permission` says.
+- A command is stopped after 120 seconds, unless the call has a longer `timeout`.
 - The `task` tool can't name a model. A call with the `task_id` of a finished subagent wakes it with its memory.
 - A model that isn't available makes the call fail with "Model not found". It doesn't fall back.
 - The last rule that matches wins, so the order of the lines under `permission` matters. A subagent is refused a push. The Orchestrator may push a branch, open a draft pull request, add a label, and comment `recheck`. A push to `main` or `master`, a force push, any other comment, and marking a pull request ready ask the user. `opencode run` refuses whatever would ask.
