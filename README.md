@@ -63,23 +63,9 @@ The percentage says how many Copilot credits a task costs, compared with the ref
 
 ## Setup
 
-For VS Code:
+Link the files once, with the commands at the [end of this page](#links).
 
-```bash
-mkdir -p ~/.copilot/agents
-ln -sf ~/.agents/agents/*.agent.md ~/.copilot/agents/
-ln -sf ~/.agents/instructions.md ~/.copilot/copilot-instructions.md
-```
-
-For OpenCode, with GitHub Copilot as the provider:
-
-```bash
-mkdir -p ~/.config/opencode/agents
-ln -sf ~/.agents/opencode/agents/*.md ~/.config/opencode/agents/
-ln -sf ~/.agents/instructions.md ~/.config/opencode/AGENTS.md
-```
-
-Start `opencode` in the repository, and pick **orchestrator** with Tab. It finds the skills by itself, and the commands below are the same. With another provider, change the `model:` lines. `opencode models` lists what you have. Don't start it with `--auto`, because that answers yes to every question.
+In OpenCode, start `opencode` in the repository, and pick **orchestrator** with Tab. It finds the skills by itself, and the commands below are the same. With another provider, change the `model:` lines. `opencode models` lists what you have. Don't start it with `--auto`, because that answers yes to every question. OpenCode 1 has no web search until you start it with `OPENCODE_ENABLE_EXA=1`, which sends the searches to Exa.
 
 Per repository, in VS Code in a session on `{repo path}/<repo>` with **Branch** and the **orchestrator** agent, like every later session:
 
@@ -125,3 +111,21 @@ Per repository, in VS Code in a session on `{repo path}/<repo>` with **Branch** 
 - **Verification by another model:** [Three Agents Are Not Three Verifiers](https://neurips.cc/virtual/2026/171491), [When Does a Second Model Help?](https://arxiv.org/pdf/2610.01471), [What Do Explanations and Fixes Add to LLM Code Review?](https://arxiv.org/pdf/2611.39209), [Is Agentic Code Review Helpful?](https://arxiv.org/abs/2607.03316)
 - **Root cause and context files:** [LLM reasoning failures in cloud root cause analysis](https://uwaterloo.ca/waterloo-intelligent-systems-engineering-lab/projects/llm-reasoning-failures-cloud-root-cause-analysis), [Evaluating AGENTS.md](https://arxiv.org/abs/2602.11988)
 - **Jira and skills:** [Atlassian's MCP server](https://github.com/atlassian/atlassian-mcp-server), [Agent Skills](https://agentskills.io)
+
+## Links
+
+For VS Code:
+
+```bash
+mkdir -p ~/.copilot/agents
+ln -sf ~/.agents/agents/*.agent.md ~/.copilot/agents/
+ln -sf ~/.agents/instructions.md ~/.copilot/copilot-instructions.md
+```
+
+For OpenCode, with GitHub Copilot as the provider:
+
+```bash
+mkdir -p ~/.config/opencode/agents
+ln -sf ~/.agents/opencode/agents/*.md ~/.config/opencode/agents/
+ln -sf ~/.agents/instructions.md ~/.config/opencode/AGENTS.md
+```
