@@ -1,5 +1,7 @@
 # <ID>: <what is different afterwards, in the words of the code>
 
+**Goal:** <the one thing that is different afterwards, and for whom>
+
 Worktree `<full path>`, branch `<ID>`, base `<full commit hash>`
 
 ## Ticket
@@ -15,6 +17,10 @@ Worktree `<full path>`, branch `<ID>`, base `<full commit hash>`
 - `<file>`, `<function or type>`: <what changes there>
 - Copy the pattern of `<file>`
 - Called by `<file>`
+
+## Find out
+
+- <A question whose answer decides the approach, and what depends on it>
 
 ## Words
 

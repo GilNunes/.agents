@@ -75,7 +75,8 @@ It is the last thing in every message, from the first one on, so that the user a
 | Step | Who | State | Result | Time |
 | --- | --- | --- | --- | --- |
 | Prompt | PO | done | 3 criteria, 1 assumption | 15:02, 3 min |
-| Code | coder, `<model>` | **running** | | 15:05 |
+| Plan | coder, `<model>` | done | retries stop after 3, shown by `retry_test` | 15:05, 4 min |
+| Code | coder | **running** | | 15:09 |
 | Review | reviewer, `<model>` | | | |
 | Findings | coder | | | |
 | Draft PR | PO | | | |
@@ -102,28 +103,32 @@ A subagent runs in the background, and its report wakes you. After you start one
 
    If the worktree has no `AGENTS.md`, link the one of the main clone into it. Then move this session there with `execute`: `return await tools.opencode.session.move({ directory: "<full path>" })`. Everything after that, the subagents included, runs in the worktree. In the next call, run the `prepare` command of `AGENTS.md`, if there is one.
 4. **The code.** Find the places that change, their tests, and one good example to copy. This is a quick search and not a study. Give a wide one to `explore`.
-5. **The prompt.** Fill in the template `coding-prompt.md`. Use the names that the code uses, and not the words of the ticket: search for each file, type, and function that you name, and leave out what you don't find. Every criterion is a line that a test or a command can fail.
+5. **The prompt.** Fill in the template `coding-prompt.md`. The coder starts from nothing else, so it always gets one, also for a small change. Use the names that the code uses, and not the words of the ticket: search for each file, type, and function that you name, and leave out what you don't find. Every criterion is a line that a test or a command can fail. Under "Find out" goes each question whose answer decides the approach and that you didn't settle: how a part of the code works, why it is that way, or what a library does. The coder gives them to the researcher. Write `nothing` only if the whole change fits in one sentence.
 
 A template is in `.agents/templates/` of the main clone, or else in `~/.agents/templates/`. Read it with `cat`. A worktree doesn't have the ones that Git doesn't track.
 
-## 2. Code
+## 2. Plan
 
-Start `coder` with the prompt. It answers `DONE <commit>` or `BLOCKED <reason>`. Resolve a block yourself if the ticket or the code has the answer, and send it to the same `sessionID`.
+Start `coder` with the prompt. It gathers what it needs, and answers with `PLAN` before it changes anything. Compare the plan with the ticket: does the goal match, does every criterion have a step with a check, and is anything in it that nobody asked for? Send `go` to the same `sessionID`, or the one correction and `go`. Don't ask for a second plan, and don't design it yourself. The goal goes into the table.
 
-## 3. Review
+## 3. Code
+
+It implements the plan, and answers `DONE <commit>` or `BLOCKED <reason>`. Resolve a block yourself if the ticket or the code has the answer, and send it to the same `sessionID`.
+
+## 4. Review
 
 Start `reviewer` with the ticket word for word, the criteria, the assumptions, the base and the commit, and the tests that the coder ran. Don't add your opinion.
 
-## 4. Findings
+## 5. Findings
 
 Send each `must fix` to the coder word for word, in the same `sessionID`. It fixes it, or declines it with its reason. There is one round, and no second review. Without a `must fix`, this step is `skipped`. Keep the notes and the declined ones for the user.
 
-## 5. Draft PR
+## 6. Draft PR
 
 1. Run `git push -u origin <ID>`.
 2. Open the PR with `gh pr create --draft --base <base> --title "..." --body "..."`, with `--draft` first. Use `pull-request.md` of the main clone's `.agents/templates/`, or else the PR template of the repository, or else the one in `~/.agents/templates/`. If the branch has a PR already, the push is enough.
 
-## 6. Quality gates
+## 7. Quality gates
 
 1. Start them the way `Deliver` says: by themselves, with a label, or with the comment `recheck`.
 2. Run `sleep 120 && gh pr checks <PR> --watch` with `background: true`. Its end wakes you. If it finds no checks, they haven't started: start them once more, and then tell the user.
