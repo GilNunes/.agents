@@ -21,6 +21,8 @@ flowchart LR
 | `coder` | The PO | Writes the code, red-green where it is relevant, and runs only the affected tests | Claude Opus 5.5, medium |
 | `researcher` | The coder | Answers one technical question, with its sources | GPT-6.2 Sol, medium |
 
+All of them, and every other OpenCode session, work by the principles in [`instructions.md`](instructions.md).
+
 ## Install
 
 Clone this branch to `~/.agents`, and run this once:
@@ -31,6 +33,9 @@ find ~/.config/opencode -maxdepth 2 -xtype l -lname '*/.agents/*' -delete
 
 mkdir -p ~/.config/opencode/agents
 ln -sf ~/.agents/agents/*.md ~/.config/opencode/agents/
+
+# the principles, for every agent in every session, unless you have a global AGENTS.md
+[ -e ~/.config/opencode/AGENTS.md ] || ln -s ~/.agents/instructions.md ~/.config/opencode/AGENTS.md
 
 # the models of the subagents
 opencode api PATCH /api/experimental/config --data '{"agents": {
@@ -60,3 +65,7 @@ Start `opencode` in the main clone of a repository, and pick the agent with Tab.
 - The PO asks nothing on the way. It pushes the ticket's branch, opens the draft, and starts the gates. Everything else that others see waits for your yes.
 - There is one review and one round of findings. If the gates turn red, the coder gets one try.
 - To change a template for one repository, put your version into its `.agents/templates/`.
+
+## Credits
+
+The principles are from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, under the [MIT license](LICENSE-pstack.txt).
